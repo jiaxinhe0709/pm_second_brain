@@ -13,6 +13,10 @@ Start with [SPEC048 — Shared error handling and operational support](SPEC-SEI-
 | Invoice lifecycle and reporting | [SPEC052 — Invoice lifecycle and reporting error handling](SPEC-SEI-052-invoice-lifecycle-and-reporting-error-handling.md) | SPEC029/030/041 |
 | Offboarding, disconnection and exit recovery | [SPEC053 — Customer offboarding error handling](SPEC-SEI-053-customer-offboarding-error-handling.md) | SPEC032/033 |
 
+## ERP use-case evaluation
+
+[NOTE-SEI-004 — ERP error-handling coverage review](NOTE-SEI-004-erp-error-handling-coverage-review.md) maps all 195 explicit error rows in the 369-row ERP table. It separates documented recovery patterns, partial specifications and fiscal-domain gaps.
+
 ## Existing epic and feature-plan coverage
 
 [PRD107 — onboarding recovery](../../prds/PRD-SEI-107-public-onboarding-failure-recovery.md#functional-requirements), [PRD215 — shared resilience](../../prds/PRD-SEI-215-resilience-recovery-reconciliation-structured-review.md#overview) and [PRD225 — operational support](../../prds/PRD-SEI-225-operations-resilience-support-reconciliation.md#functional-requirements) already establish the requirement areas. The earlier ERP use-case list repeats credential, validation, platform and service failures through ON, company MCS, CII, CIL, SIR and SIL. The new stakeholder note makes investigation, historical search, versions and self-service/bulk recovery explicit. [SPEC048 §3](SPEC-SEI-048-shared-error-handling-and-operational-support.md#3-stakeholder-request-coverage) maps those requests without copying raw notes.
