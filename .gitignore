@@ -8,4 +8,5 @@ __pycache__/
 .idea/
 .vscode/
 .confluence-manifest.local.json
+.jira-story-review.local/
 

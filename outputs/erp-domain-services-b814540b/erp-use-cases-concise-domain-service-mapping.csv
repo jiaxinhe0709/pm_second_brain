@@ -1,0 +1,1193 @@
+﻿"EPIC","PHASE","USE CASE","DESCRIPTION","NEXT STEP","REQUIRED SERVICES","DOMAIN SERVICES UNDERSTANDING"
+"ONBOARDING","1","ON.1.1","Enable eInvoicing for a company connected to SXS","Continue configuring the company","","Setup is documented. An SXS connection alone does not establish sending or receiving readiness.
+Service allocation: ERP entry and E-Invoice setup coordination (SPEC037 section 4; SPEC038 ONB-01/10). Blank does not mean no Domain Service involvement.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.2.1","Enable eInvoicing for a company that is not connected to SXS","Connect the company to SXS","","SXS mapping is a documented prerequisite. The exact local product integration still needs confirmation.
+Service allocation: ERP/SXS integration prerequisite; exact mapping API ownership remains open (SPEC038 ONB-10). Do not infer Connections Service ownership from the word connected.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.3.1","Start public platform setup for the company","Upload certificate","Connections service","Public-platform checks are documented. Reuse suitable protected credentials; do not assume a new upload or SPFE enrolment is required.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.3.2","Handle uploading certificate error","Platform not configured","Connections service","Credential recovery is documented. Exact API errors, provider authentication and ERP messages still need mapping.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.3.3","Connect to the public platform","Continue configuring","eInvoicing service","Readiness checks are documented. Connection setup and route activation remain separate; provider support needs qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.3.4","Handle platform connection error","Platform not configured","eInvoicing service","Connection recovery is documented. Preserve valid setup and reconcile uncertain changes before retrying; readiness still needs confirmation.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.3.5","Set the platform usage to sending and receiving","Platform configuration finished","","Direction-specific readiness is documented. A saved connection does not activate both sending and receiving.
+Service allocation: E-Invoice coordinates setup; routing/invoice-feature owners control authorised platform use (SPEC037 section 4; SPEC038 ONB-07). This is not only an ERP preference.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.4.1","Start private platform setup for the company that uses login credentials authentication","Configure login credentials","Connections service","Private-platform setup is documented. Provider authentication and certificate choices still need qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.4.2","Handle credential configuration error","Platform not configured","Connections service","Credential recovery is documented. Exact API errors, provider authentication and ERP messages still need mapping.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.4.3","Connect to the private platform","Continue configuring","eInvoicing service","Readiness checks are documented. Connection setup and route activation remain separate; provider support needs qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.4.4","Handle platform connection error","Platform not configured","eInvoicing service","Connection recovery is documented. Preserve valid setup and reconcile uncertain changes before retrying; readiness still needs confirmation.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.4.5","Set the platform usage to sending, receiving, or both","Platform configuration finished","","Direction-specific readiness is documented. A saved connection does not activate both sending and receiving.
+Service allocation: E-Invoice coordinates setup; routing/invoice-feature owners control authorised platform use (SPEC037 section 4; SPEC038 ONB-07). This is not only an ERP preference.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.5.1","Start private platform setup for the company that uses certificate authentication","Upload certificate","Connections service","Private-platform setup is documented. Provider authentication and certificate choices still need qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.5.2","Handle uploading certificate error","Platform not configured","Connections service","Credential recovery is documented. Exact API errors, provider authentication and ERP messages still need mapping.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.5.3","Connect to the private platform","Continue configuring","eInvoicing service","Readiness checks are documented. Connection setup and route activation remain separate; provider support needs qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.5.4","Handle platform connection error","Platform not configured","eInvoicing service","Connection recovery is documented. Preserve valid setup and reconcile uncertain changes before retrying; readiness still needs confirmation.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.5.5","Set the platform usage to sending, receiving, or both","Platform configuration finished","","Direction-specific readiness is documented. A saved connection does not activate both sending and receiving.
+Service allocation: E-Invoice coordinates setup; routing/invoice-feature owners control authorised platform use (SPEC037 section 4; SPEC038 ONB-07). This is not only an ERP preference.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.6.1","Start private platform setup for the company that uses certificate or login credentials authentication","Upload certificate or Define login credentials","Connections service","Private-platform setup is documented. Provider authentication and certificate choices still need qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.6.2","Handle uploading certificate or credential configuration error","Platform not configured","Connections service","Credential recovery is documented. Exact API errors, provider authentication and ERP messages still need mapping.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.6.3","Connect to the private platform","Continue configuring","eInvoicing service","Readiness checks are documented. Connection setup and route activation remain separate; provider support needs qualification.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.6.4","Handle platform connection error","Platform not configured","eInvoicing service","Connection recovery is documented. Preserve valid setup and reconcile uncertain changes before retrying; readiness still needs confirmation.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.6.5","Set the platform usage to sending, receiving, or both","Platform configuration finished","","Direction-specific readiness is documented. A saved connection does not activate both sending and receiving.
+Service allocation: E-Invoice coordinates setup; routing/invoice-feature owners control authorised platform use (SPEC037 section 4; SPEC038 ONB-07). This is not only an ERP preference.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.7.1","Activate automatic invoice submission for the company","Continue configuring the company","","Partially specified. Automatic sending is documented; ERP activation, effective time and pending-invoice handling remain open.
+Service allocation: ERP setting plus sending/collection capability. Setting persistence, scheduler/API ownership and effective change remain open; do not assign either service as confirmed (SPEC023 decisions; SPEC026 decisions; NOTE004 G1).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"ONBOARDING","1","ON.8.1","Configure automatic pulling invoices status and supplier invoices","Continue configuring customers","","Collection is documented. Frequency, configurable options, business/platform identification and certificate selection remain open.
+Service allocation: ERP setting plus sending/collection capability. Setting persistence, scheduler/API ownership and effective change remain open; do not assign either service as confirmed (SPEC023 decisions; SPEC026 decisions; NOTE004 G1).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"ONBOARDING","1","ON.8.2","Handle automatic pulling configuration error","Provide tools to complete the configuration successfully","","Partially specified. Polling options, effective settings and recovery after an uncertain save remain open.
+Service allocation: ERP setting plus sending/collection capability. Setting persistence, scheduler/API ownership and effective change remain open; do not assign either service as confirmed (SPEC023 decisions; SPEC026 decisions; NOTE004 G1).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"ONBOARDING","1","ON.9.1","Customers: Enable electronic invoice sending and set public platform as sending platform","Customer configured","","Direction-specific readiness is documented. Local customer/supplier fields and defaults need ERP detail.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","1","ON.9.2","Suppliers: Enable electronic invoice receiving and set public platform as receiving platform","Onboarding finished","","Direction-specific readiness is documented. Local customer/supplier fields and defaults need ERP detail.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.10.1","Customers: Enable electronic invoice sending and set private platform as sending platform","Define destination platform and eInvoice format for customers with private platform as sending platform","","Partially specified. Platform roles are documented; customer/supplier fields, defaults, format choices and validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"ONBOARDING","2","ON.10.2","Suppliers: Enable electronic invoice receiving and set private platform as receiving platform","Define source platform for suppliers with private platform as receiving platform. Onboarding finished","","Partially specified. Platform roles are documented; customer/supplier fields, defaults, format choices and validation need ERP rules.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","1","MCS.1.1","Change certificate configured for public platform connection","Certificate changed","Connections service","Credential changes are documented. Preserve version history and recheck affected functions; distinguish certificate and login changes.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","1","MCS.1.2","Handle error changing certificate","Certificate not changed","Connections service","Credential-change recovery is documented. Confirm the active version and recheck affected functions before retrying.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","1","MCS.2.1","Remove public platform configuration (Offboarding)","Reconfigure customers and Suppliers","eInvoicing service","Scoped removal is documented. Confirm traffic, access, records and unfinished duties separately.
+Summary (SPEC-SEI-031): https://confluence.sage.com/pages/viewpage.action?pageId=923861391
+Logical spec (SPEC-SEI-032): https://confluence.sage.com/pages/viewpage.action?pageId=958536719"
+"MODIFYING COMPANY SETTINGS","1","MCS.2.2","Handle error when removing platform configuration","Platform configuration not removed","eInvoicing service","Removal recovery is documented. Confirm the actual configuration before retrying; an error does not prove removal failed.
+Summary (SPEC-SEI-031): https://confluence.sage.com/pages/viewpage.action?pageId=923861391
+Logical spec (SPEC-SEI-032): https://confluence.sage.com/pages/viewpage.action?pageId=958536719"
+"MODIFYING COMPANY SETTINGS","2","MCS.3.1","Change certificate configured for private platform connection","Certificate changed","Connections service","Credential changes are documented. Preserve version history and recheck affected functions; distinguish certificate and login changes.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","2","MCS.3.2","Handle error changing certificate","Certificate not changed","Connections service","Credential-change recovery is documented. Confirm the active version and recheck affected functions before retrying.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","2","MCS.4.1","Change credentials configured for private platform connection","Certificate changed","Connections service","Credential changes are documented. Preserve version history and recheck affected functions; distinguish certificate and login changes.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","2","MCS.4.2","Handle error changing credentials","Certificate not changed","Connections service","Credential-change recovery is documented. Confirm the active version and recheck affected functions before retrying.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","2","MCS.5.1","Change how the public platform is used","Reconfigure customers and suppliers, invoice status retrieval, supplier invoice receipt, and customer invoice submission","","Change controls are documented. Preserve earlier invoice context; local settings and save behaviour remain open.
+Service allocation: E-Invoice coordinates setup; routing/invoice-feature owners control authorised platform use (SPEC037 section 4; SPEC038 ONB-07). This is not only an ERP preference.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","2","MCS.6.1","Change how the private platform is used","Reconfigure customers and suppliers, invoice status retrieval, supplier invoice receipt, and customer invoice submission","","Change controls are documented. Preserve earlier invoice context; local settings and save behaviour remain open.
+Service allocation: E-Invoice coordinates setup; routing/invoice-feature owners control authorised platform use (SPEC037 section 4; SPEC038 ONB-07). This is not only an ERP preference.
+Summary (SPEC-SEI-037): https://confluence.sage.com/pages/viewpage.action?pageId=923861390
+Logical spec (SPEC-SEI-038): https://confluence.sage.com/pages/viewpage.action?pageId=936509725"
+"MODIFYING COMPANY SETTINGS","2","MCS.7.1","Remove private platform configuration (Offboarding)","Reconfigure customers and Suppliers","eInvoicing service","Scoped removal is documented. Confirm traffic, access, records and unfinished duties separately.
+Summary (SPEC-SEI-031): https://confluence.sage.com/pages/viewpage.action?pageId=923861391
+Logical spec (SPEC-SEI-032): https://confluence.sage.com/pages/viewpage.action?pageId=958536719"
+"MODIFYING COMPANY SETTINGS","2","MCS.7.2","Handle error when removing platform configuration","Platform configuration not removed","eInvoicing service","Removal recovery is documented. Confirm the actual configuration before retrying; an error does not prove removal failed.
+Summary (SPEC-SEI-031): https://confluence.sage.com/pages/viewpage.action?pageId=923861391
+Logical spec (SPEC-SEI-032): https://confluence.sage.com/pages/viewpage.action?pageId=958536719"
+"MODIFYING COMPANY SETTINGS","1","MCS.8.1","Change the polling frequency for invoice statuses and supplier invoices","Polling frequency updated","","Partially specified. Polling options, effective settings and recovery after an uncertain save remain open.
+Service allocation: ERP setting plus sending/collection capability. Setting persistence, scheduler/API ownership and effective change remain open; do not assign either service as confirmed (SPEC023 decisions; SPEC026 decisions; NOTE004 G1).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING COMPANY SETTINGS","1","MCS.8.2","Handle an error when changing the polling frequency","Polling frequency not updated","","Partially specified. Polling options, effective settings and recovery after an uncertain save remain open.
+Service allocation: ERP setting plus sending/collection capability. Setting persistence, scheduler/API ownership and effective change remain open; do not assign either service as confirmed (SPEC023 decisions; SPEC026 decisions; NOTE004 G1).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING COMPANY SETTINGS","1","MCS.9.1","Disable eInvoicing for the company","Remove the configuration for platforms, customers, suppliers, status updates, etc.","eInvoicing service, Connections service","Disabling and exit are distinct. Continued receiving/viewing is required; the proposed 90-day scope and expiry remain unagreed.
+Summary (SPEC-SEI-031): https://confluence.sage.com/pages/viewpage.action?pageId=923861391
+Logical spec (SPEC-SEI-032): https://confluence.sage.com/pages/viewpage.action?pageId=958536719"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.1","Post an invoice for a customer configured to send invoices through the public platform","Generate the UBL file for the invoice and validate its structure","Transformation service","Invoice preparation and validation are documented. DTS is the preferred reuse candidate; Spain mappings and build support need evidence.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.2","Handle a UBL validation error","Prevent the invoice from being sent","Transformation service","Validation failure handling is documented. Hold sending and identify corrections; issued fiscal content needs the governed correction process.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.3","Send the invoice to the platform","Invoice sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.4","Handle an invalid or expired certificate","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.5","Handle invalid saved platform login credentials","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.6","Handle the rejection of an invalid UBL document","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.7","Handle a platform outage","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.1.8","Handle service outage","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.2.1","Post an invoice for a customer configured to send invoices through a private platform","Generate the UBL file for the invoice and validate its structure","Transformation service","Invoice preparation and validation are documented. DTS is the preferred reuse candidate; Spain mappings and build support need evidence.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.2.2","Send the invoice to platform X through platform Y, according to the customer configuration","Invoice sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.2.3","Handle an invalid or expired certificate","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.2.4","Handle invalid saved platform login credentials","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.2.5","Handle the rejection of an invalid UBL document","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.2.6","Handle a platform outage","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.2.7","Handle service outage","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.1","Post an invoice using a template for a customer configured to send invoices through a private platform","Generate the UBL file for the invoice using the template and validate its structure","Transformation service","Partially specified. Template selection, versioning and format contracts remain open; DTS reuse needs implementation evidence.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.2","Send the invoice to platform X through platform Y, according to the customer configuration","Invoice sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.3","Handle an invalid or expired certificate","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.4","Handle invalid saved platform login credentials","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.5","Handle the rejection of an invalid UBL document","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.6","Handle a platform outage","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.3.7","Handle service outage","Invoice not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.1","Post multiple invoices for customers configured to send invoices through the public platform","Generate a UBL file for each invoice and validate its structure","Transformation service","Invoice preparation and validation are documented. DTS is the preferred reuse candidate; Spain mappings and build support need evidence.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.2","Handle a UBL validation error","Prevent the invoice from being sent","Transformation service","Validation failure handling is documented. Hold sending and identify corrections; issued fiscal content needs the governed correction process.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.3","Send the invoices to the public platform","Invoices sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.4","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.5","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.6","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.7","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.4.8","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.1","Post multiple invoices for customers configured to send invoices through public and private platforms","Generate a UBL file for each invoice and validate its structure","Transformation service","Invoice preparation and validation are documented. DTS is the preferred reuse candidate; Spain mappings and build support need evidence.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.2","Handle a UBL validation error","Prevent the invoice from being sent","Transformation service","Validation failure handling is documented. Hold sending and identify corrections; issued fiscal content needs the governed correction process.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.3","Send invoices to the public platform for customers that use it as their sending platform","Invoices sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.4","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.5","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.6","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.7","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.8","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.9","Send invoices through private platforms according to each customer's configuration.
+Send each invoice to the configured sending platform with instructions to forward it to the destination platform.
+Example: Send invoice 1 to platform A (the sending platform) with instructions to forward it to platform B (the destination platform).","Invoices sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.10","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.11","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.12","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.13","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.5.14","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.1","Post multiple invoices for customers configured to use public or private sending platforms, including customers with invoice templates","Generate a UBL file for each invoice and validate its structure.
+Use the default UBL format for customers without a template and the assigned template for customers with one.","Transformation service","Partially specified. Template selection, versioning and format contracts remain open; DTS reuse needs implementation evidence.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.2","Handle a UBL validation error","Prevent the invoice from being sent","Transformation service","Validation failure handling is documented. Hold sending and identify corrections; issued fiscal content needs the governed correction process.
+Service allocation: DTS is the preferred preparation/conversion reuse candidate, not proof of build support or complete validation ownership. ERP owns issuance; template and validation contracts need qualification (SPEC022 sections 4/5; SPEC023; SPEC008).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.3","Send invoices to the public platform for customers that use it as their sending platform","Invoices sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.4","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.5","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.6","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.7","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.8","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.9","Send invoices through private platforms according to each customer's configuration.
+Send each invoice to the configured sending platform with instructions to forward it to the destination platform.
+Example: Send invoice 1 to platform A (the sending platform) with instructions to forward it to platform B (the destination platform).","Invoices sent","eInvoicing service","Sending is documented. Delivery, public-copy and PDF outcomes are separate; provider support and ERP result meanings need qualification.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.10","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.11","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.12","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.13","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.6.14","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.7.1","Automatically send pending invoices for customers that use the public platform as their sending platform","Invoices sent","eInvoicing service","Automatic sending is documented. Preserve per-invoice results and recover failed work only; local scheduling controls remain open.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.7.2","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.7.3","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.7.4","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.7.5","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","1","CII.7.6","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.1","Automatically send pending invoices through public and private platforms","Send each invoice through the appropriate platform according to the customer configuration","eInvoicing service","Automatic sending is documented. Preserve per-invoice results and recover failed work only; local scheduling controls remain open.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.2","Automatically send pending invoices for customers that use the public platform as their sending platform","Invoices sent","eInvoicing service","Automatic sending is documented. Preserve per-invoice results and recover failed work only; local scheduling controls remain open.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.3","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.4","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.5","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.6","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.7","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.8","Automatically send pending invoices for customers that use a private sending platform.
+Send each invoice to the configured sending platform with instructions to forward it to the customer's destination platform.
+Example: Send invoice 1 to platform A (the sending platform) with instructions to forward it to platform B (the destination platform).","Invoices sent","eInvoicing service","Automatic sending is documented. Preserve per-invoice results and recover failed work only; local scheduling controls remain open.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.9","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.10","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.11","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.12","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","2","CII.8.13","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.1","Automatically send pending invoices through public and private platforms using UBL files generated from templates","Send each invoice through the appropriate platform according to the customer configuration","eInvoicing service","Sending is documented. Template preparation and the ERP Phase 3 scope need separate agreement.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.2","Automatically send pending invoices for customers that use the public platform as their sending platform","Invoices sent","eInvoicing service","Sending is documented. Template preparation and the ERP Phase 3 scope need separate agreement.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.3","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.4","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.5","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.6","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.7","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.8","Automatically send pending invoices for customers that use a private sending platform.
+Send each invoice to the configured sending platform with instructions to forward it to the customer's destination platform.
+Example: Send invoice 1 to platform A (the sending platform) with instructions to forward it to platform B (the destination platform).","Invoices sent","eInvoicing service","Sending is documented. Template preparation and the ERP Phase 3 scope need separate agreement.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.9","Handle an invalid or expired certificate","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.10","Handle invalid saved platform login credentials","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Authentication recovery is documented. Provider methods and ERP messages need qualification; public-platform password applicability is not established.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.11","Handle the rejection of an invalid UBL document","Invoice not sent due to a UBL error; provide tools to resolve the issue","eInvoicing service","Technical rejection recovery is documented. Preserve source errors and issued fiscal facts; this is not commercial rejection.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.12","Handle a platform outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE ISSUANCE","3","CII.9.13","Handle service outage","Invoices not sent; provide tools to resolve the issue","eInvoicing service","Sending recovery is documented. Establish the original result before retrying; an outage can leave the outcome unknown.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.1","Manually query an invoice status using the public platform configured as the receiving platform","Update the invoice status based on the status received","eInvoicing service","Status queries and history are documented. Use the configured platform for the invoice direction and preserve the original route.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.2","Handle an error when querying the invoice status","Status not updated","eInvoicing service","Query recovery is documented. Preserve the last evidenced status and original route; distinguish a failed query from invoice status.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.3","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Sent","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.4","If four or more days have passed since the issue date","Invoice status: Accepted","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.5","If the customer has reported paying the invoice","Invoice status: Payment received. Post the receipt or mark the invoice as paid.","eInvoicing service","Payment evidence handling is documented. ERP receipt posting and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.6","If the customer has rejected the invoice","Invoice status: Rejected. Create a corrective invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.7","If the customer has rejected the invoice","Invoice status: Rejected. Cancel the invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.1.8","If the customer has cancelled the invoice payment status","Invoice status: Payment receipt cancelled. Reverse the receipt posting or remove the paid status.","eInvoicing service","Payment-report cancellation is documented. ERP receipt reversal and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.1","Manually query an invoice status using the private platform configured as the receiving platform","Update the invoice status based on the status received","eInvoicing service","Status queries and history are documented. Use the configured platform for the invoice direction and preserve the original route.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.2","Handle an error when querying the invoice status","Status not updated","eInvoicing service","Query recovery is documented. Preserve the last evidenced status and original route; distinguish a failed query from invoice status.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.3","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Sent","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.4","If four or more days have passed since the issue date","Invoice status: Accepted","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.5","If the customer has reported paying the invoice","Invoice status: Payment received. Post the receipt or mark the invoice as paid.","eInvoicing service","Payment evidence handling is documented. ERP receipt posting and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.6","If the customer has rejected the invoice","Invoice status: Rejected. Create a corrective invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.7","If the customer has rejected the invoice","Invoice status: Rejected. Cancel the invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.2.8","If the customer has cancelled the invoice payment status","Invoice status: Payment receipt cancelled. Reverse the receipt posting or remove the paid status.","eInvoicing service","Payment-report cancellation is documented. ERP receipt reversal and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.1","Manually query an invoice status when the public platform and one or more private platforms are configured as receiving platforms","Update the invoice status based on the status received from one of the platforms","eInvoicing service","Status queries and history are documented. Use the configured platform for the invoice direction and preserve the original route.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.2","Handle an error when querying the invoice status","Status not updated","eInvoicing service","Query recovery is documented. Preserve the last evidenced status and original route; distinguish a failed query from invoice status.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.3","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Sent","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.4","If four or more days have passed since the issue date","Invoice status: Accepted","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.5","If the customer has reported paying the invoice","Invoice status: Payment received. Post the receipt or mark the invoice as paid.","eInvoicing service","Payment evidence handling is documented. ERP receipt posting and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.6","If the customer has rejected the invoice","Invoice status: Rejected. Create a corrective invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.7","If the customer has rejected the invoice","Invoice status: Rejected. Cancel the invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.3.8","If the customer has cancelled the invoice payment status","Invoice status: Payment receipt cancelled. Reverse the receipt posting or remove the paid status.","eInvoicing service","Payment-report cancellation is documented. ERP receipt reversal and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.1","Automatically query invoice statuses using the public platform configured as the receiving platform","Update the invoice status based on the status received","eInvoicing service","Status queries and history are documented. Use the configured platform for the invoice direction and preserve the original route.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.2","Handle an error when querying the invoice status","Status not updated","eInvoicing service","Query recovery is documented. Preserve the last evidenced status and original route; distinguish a failed query from invoice status.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.3","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Sent","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.4","If four or more days have passed since the issue date","Invoice status: Accepted","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.5","If the customer has reported paying the invoice","Invoice status: Payment received. Post the receipt or mark the invoice as paid.","eInvoicing service","Payment evidence handling is documented. ERP receipt posting and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.6","If the customer has rejected the invoice","Invoice status: Rejected. Create a corrective invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.7","If the customer has rejected the invoice","Invoice status: Rejected. Cancel the invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.4.8","If the customer has cancelled the invoice payment status","Invoice status: Payment receipt cancelled. Reverse the receipt posting or remove the paid status.","eInvoicing service","Payment-report cancellation is documented. ERP receipt reversal and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.1","Automatically query invoice statuses using the private platform configured as the company's receiving platform","Update the invoice status based on the status received","eInvoicing service","Status queries and history are documented. Use the configured platform for the invoice direction and preserve the original route.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.2","Handle an error when querying the invoice status","Status not updated","eInvoicing service","Query recovery is documented. Preserve the last evidenced status and original route; distinguish a failed query from invoice status.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.3","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Sent","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.4","If four or more days have passed since the issue date","Invoice status: Accepted","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.5","If the customer has reported paying the invoice","Invoice status: Payment received. Post the receipt or mark the invoice as paid.","eInvoicing service","Payment evidence handling is documented. ERP receipt posting and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.6","If the customer has rejected the invoice","Invoice status: Rejected. Create a corrective invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.7","If the customer has rejected the invoice","Invoice status: Rejected. Cancel the invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.5.8","If the customer has cancelled the invoice payment status","Invoice status: Payment receipt cancelled. Reverse the receipt posting or remove the paid status.","eInvoicing service","Payment-report cancellation is documented. ERP receipt reversal and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.1","Automatically query invoice statuses using the public platform and one or more private platforms configured as the company's receiving platforms","Update the invoice status based on the status received from one of the platforms","eInvoicing service","Status queries and history are documented. Use the configured platform for the invoice direction and preserve the original route.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.2","Handle an error when querying the invoice status","Status not updated","eInvoicing service","Query recovery is documented. Preserve the last evidenced status and original route; distinguish a failed query from invoice status.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.3","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Sent","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.4","If four or more days have passed since the issue date","Invoice status: Accepted","eInvoicing service","Open decision. The four-day timer, start event and calendar are unverified; source conditions overlap at exactly four days.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.5","If the customer has reported paying the invoice","Invoice status: Payment received. Post the receipt or mark the invoice as paid.","eInvoicing service","Payment evidence handling is documented. ERP receipt posting and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.6","If the customer has rejected the invoice","Invoice status: Rejected. Create a corrective invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.7","If the customer has rejected the invoice","Invoice status: Rejected. Cancel the invoice.","eInvoicing service","Rejection handling is documented. Commercial rejection alone does not authorise invoice cancellation or rectification.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","2","CIL.6.8","If the customer has cancelled the invoice payment status","Invoice status: Payment receipt cancelled. Reverse the receipt posting or remove the paid status.","eInvoicing service","Payment-report cancellation is documented. ERP receipt reversal and paid-status changes require local accounting rules.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.7.1","Cancel a customer invoice when the public platform is configured as the sending platform","Send the cancellation","eInvoicing service","Cancellation conditions are documented as proposed behaviour. Check the exact original/copy action; provider and wire support remain unqualified.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.7.2","Handle an error when sending the invoice cancellation","Cancellation not sent","eInvoicing service","Cancellation recovery is documented. Check eligibility and the original attempt before retrying; an error does not prove cancellation failed.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.8.1","Cancel a customer invoice when a private platform is configured as the sending platform.
+Send the cancellation to the sending platform for forwarding to the destination platform.","Send the cancellation","eInvoicing service","Cancellation conditions are documented as proposed behaviour. Check the exact original/copy action; provider and wire support remain unqualified.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.8.2","Handle an error when sending the invoice cancellation","Cancellation not sent","eInvoicing service","Cancellation recovery is documented. Check eligibility and the original attempt before retrying; an error does not prove cancellation failed.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.9.1","Void a customer invoice (TBAI/VERIFACTU) when the public platform is configured as the sending platform","Send the cancellation","eInvoicing service","Separate analysis required. TBAI/VERI*FACTU voiding contracts and recovery cannot be inferred from SPFE cancellation.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.9.2","Handle an error when sending the cancellation for a voided invoice (TBAI/VERIFACTU)","Cancellation not sent","eInvoicing service","Separate analysis required. TBAI/VERI*FACTU voiding contracts and recovery cannot be inferred from SPFE cancellation.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.10.1","Void a customer invoice (TBAI/VERIFACTU) when a private platform is configured as the sending platform.
+Send the cancellation to the sending platform for forwarding to the destination platform.","Send the cancellation","eInvoicing service","Separate analysis required. TBAI/VERI*FACTU voiding contracts and recovery cannot be inferred from SPFE cancellation.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"CUSTOMER INVOICE LIFECYCLE","1","CIL.10.2","Handle an error when sending the cancellation for a voided invoice (TBAI/VERIFACTU)","Cancellation not sent","eInvoicing service","Separate analysis required. TBAI/VERI*FACTU voiding contracts and recovery cannot be inferred from SPFE cancellation.
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.1","Automatically retrieve supplier invoices and invoice statuses from the public platform","New invoices and statuses received","eInvoicing service","Automatic collection and ERP handoff are documented. Scheduling controls and provider transfer contracts remain open.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.2","Handle an invalid or expired certificate","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.3","Handle a platform outage","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.4","Handle service outage","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.5","Receive a new invoice or a status update for an invoice already received","Display the information to the user","eInvoicing service","Authorised viewing is documented. Viewing does not prove acceptance or ERP import.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.6","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Received","eInvoicing service","Open decision. The four-day acceptance timer is unverified; receipt alone does not prove acceptance or an ERP payable state.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.7","If four or more days have passed since the issue date","Invoice status: Accepted, awaiting payment","eInvoicing service","Open decision. The four-day acceptance timer is unverified; receipt alone does not prove acceptance or an ERP payable state.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.8","If the supplier has reported receiving payment for the invoice","Invoice status: Paid","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.9","If the supplier cancels the payment receipt for an invoice","Invoice status: Accepted, awaiting payment","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.10","If the supplier reports the invoice as unpaid","Invoice status: Unpaid, awaiting payment","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","1","SIR.1.11","If the supplier cancels the unpaid status of an invoice","Invoice status: Accepted, awaiting payment","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.1","Automatically retrieve incoming invoices from a private platform","New invoices received","eInvoicing service","Automatic collection and ERP handoff are documented. Scheduling controls and provider transfer contracts remain open.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.2","Handle an invalid or expired certificate","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.3","Handle invalid platform login credentials","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.4","Handle a platform outage","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.5","Handle service outage","Retrieval failed; provide tools to resolve the issue","eInvoicing service","Collection recovery is documented. Preserve files and progress; a failed query is not an empty result.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.6","Receive a new invoice or a status update for an invoice already received","Display the information to the user","eInvoicing service","Authorised viewing is documented. Viewing does not prove acceptance or ERP import.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.7","If the reported status is still the initial status and no more than four days have passed since the issue date","Invoice status: Received","eInvoicing service","Open decision. The four-day acceptance timer is unverified; receipt alone does not prove acceptance or an ERP payable state.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.8","If four or more days have passed since the issue date","Invoice status: Accepted, awaiting payment","eInvoicing service","Open decision. The four-day acceptance timer is unverified; receipt alone does not prove acceptance or an ERP payable state.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.9","If the supplier has reported receiving payment for the invoice","Invoice status: Paid","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.10","If the supplier cancels the payment receipt for an invoice","Invoice status: Accepted, awaiting payment","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.11","If the supplier reports the invoice as unpaid","Invoice status: Unpaid, awaiting payment","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE RECEIPT","2","SIR.2.12","If the supplier cancels the unpaid status of an invoice","Invoice status: Accepted, awaiting payment","eInvoicing service","Lifecycle evidence handling is documented. Keep source reports separate from buyer accounting and payment facts.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.1.1","Download the UBL file for an invoice received from the public platform","UBL file downloaded","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.1.2","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.1.3","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.1.4","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.2.1","Report an invoice rejection to the public platform","Invoice rejected on the public platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.2.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.2.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.2.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.3.1","Report the cancellation of an invoice rejection to the public platform","Invoice rejection cancelled on the public platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.3.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.3.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.3.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.4.1","Report payment of the invoice to the public platform","Invoice payment reported to the public platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.4.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.4.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.4.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.5.1","Report the cancellation of the paid status to the public platform","Invoice payment report cancelled on the public platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.5.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.5.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.5.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.1","Import an invoice from the public platform as a journal entry","Download the UBL file","eInvoicing service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.2","Download the UBL file for an invoice received from the public platform","Create a new journal entry for the invoice","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.3","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.4","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.5","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.6","Create a new journal entry for the invoice","Journal entry created for the invoice","Transformation service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.6.7","Handle an invoice import error","Journal entry not created; provide tools to resolve the issue","Transformation service","Partially specified. Platform handoff is documented; ERP validation, matching, partial creation and safe import recovery need local rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.1","Import an invoice from the public platform as a supplier invoice","Download the UBL file","eInvoicing service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.2","Download the UBL file for an invoice received from the public platform","Create a new journal entry for the invoice","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.3","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.4","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.5","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.6","Create a new supplier invoice","Supplier invoice created","Transformation service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.7.7","Handle an invoice import error","Invoice not created; provide tools to resolve the issue","Transformation service","Partially specified. Platform handoff is documented; ERP validation, matching, partial creation and safe import recovery need local rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.1","Import an invoice from the public platform to invoice delivery notes","Download the UBL file","eInvoicing service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.2","Download the UBL file for an invoice received from the public platform","Create a new supplier invoice from delivery notes","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.3","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.4","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.5","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.6","Create a new supplier invoice from delivery notes","Supplier invoice created","Transformation service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.8.7","Handle an invoice import error","Invoice not created; provide tools to resolve the issue","Transformation service","Partially specified. Platform handoff is documented; ERP validation, matching, partial creation and safe import recovery need local rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.9.1","Report the rejection of an imported invoice to the public platform","Invoice rejected on the public platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.9.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.9.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.9.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.10.1","Report the cancellation of an imported invoice rejection to the public platform","Invoice rejection cancelled on the public platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.10.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.10.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.10.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.11.1","Report payment of an imported invoice to the public platform","Invoice payment reported to the public platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.11.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.11.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.11.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.12.1","Report the cancellation of an imported invoice's paid status to the public platform","Invoice payment report cancelled on the public platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.12.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.12.3","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","1","SIL.12.4","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.13.1","Download the UBL file for an invoice received from the private platform","UBL file downloaded","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.13.2","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.13.3","Handle invalid platform login credentials","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.13.4","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.13.5","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.14.1","Download attachments from a private platform","Attachments downloaded","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.14.2","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.14.3","Handle invalid platform login credentials","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.14.4","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.14.5","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.15.1","Report an invoice rejection to the private platform","Invoice rejected on the private platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.15.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.15.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.15.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.15.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.16.1","Report the cancellation of an invoice rejection to the private platform","Invoice rejection cancelled on the private platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.16.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.16.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.16.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.16.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.17.1","Report payment of the invoice to the private platform","Invoice payment reported to the private platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.17.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.17.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.17.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.17.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.18.1","Report the cancellation of the paid status to the private platform","Invoice payment report cancelled on the private platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.18.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.18.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.18.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.18.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.1","Import an invoice from the private platform as a journal entry","Download the UBL file","eInvoicing service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.2","Download the UBL file for an invoice received from the private platform","Create a new journal entry for the invoice","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.3","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.4","Handle invalid platform login credentials","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.5","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.6","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.7","Create a new journal entry for the invoice","Journal entry created for the invoice","Transformation service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.19.8","Handle an invoice import error","Journal entry not created; provide tools to resolve the issue","Transformation service","Partially specified. Platform handoff is documented; ERP validation, matching, partial creation and safe import recovery need local rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.1","Import an invoice from the private platform as a supplier invoice","Download the UBL file","eInvoicing service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.2","Download the UBL file for an invoice received from the private platform","Create a new journal entry for the invoice","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.3","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.4","Handle invalid platform login credentials","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.5","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.6","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.7","Create a new supplier invoice","Supplier invoice created","Transformation service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.20.8","Handle an invoice import error","Invoice not created; provide tools to resolve the issue","Transformation service","Partially specified. Platform handoff is documented; ERP validation, matching, partial creation and safe import recovery need local rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.1","Import an invoice from the private platform to invoice delivery notes","Download the UBL file","eInvoicing service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.2","Download the UBL file for an invoice received from the private platform","Create a new supplier invoice from delivery notes","eInvoicing service","File access is documented. Preserve source and original/copy labels; download does not prove ERP creation or acceptance.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.3","Handle an invalid or expired certificate","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.4","Handle invalid platform login credentials","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.5","Handle a platform outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.6","Handle service outage","Download failed; provide tools to resolve the issue","eInvoicing service","Download recovery is documented. Retry only the failed transfer; do not repeat completed capture or ERP creation.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.7","Create a new supplier invoice from delivery notes","Supplier invoice created","Transformation service","Partially specified. ERP handoff is documented; journal/invoice creation and delivery-note matching require local ERP rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.21.8","Handle an invoice import error","Invoice not created; provide tools to resolve the issue","Transformation service","Partially specified. Platform handoff is documented; ERP validation, matching, partial creation and safe import recovery need local rules.
+Service allocation: Source allocation is unsupported: ERP accounting creation, matching and import recovery need local ERP ownership. DTS conversion is not accounting creation (SPEC026 RCV-06/07; NOTE004 G2).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.22.1","Report the rejection of an imported invoice to the private platform","Invoice rejected on the private platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.22.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.22.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.22.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.22.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.23.1","Report the cancellation of an imported invoice rejection to the private platform","Invoice rejection cancelled on the private platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.23.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.23.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.23.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.23.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.24.1","Report payment of an imported invoice to the private platform","Invoice payment reported to the private platform","eInvoicing service","Reporting is documented. Check actor, authority and each destination; ERP import alone does not prove eligibility or full payment.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.24.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.24.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.24.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.24.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Reporting recovery is documented. Preserve business facts and destination results; reconcile uncertain delivery before retrying.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.25.1","Report the cancellation of an imported invoice's paid status to the private platform","Invoice payment report cancelled on the private platform","eInvoicing service","Report cancellation is documented. Target the original communication; do not automatically cancel the invoice or reverse accounting.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.25.2","Handle an invalid or expired certificate","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.25.3","Handle invalid platform login credentials","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.25.4","Handle a platform outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"SUPPLIER INVOICE LIFECYCLE","2","SIL.25.5","Handle service outage","Communication failed; provide tools to resolve the issue","eInvoicing service","Report-cancellation recovery is documented. Reconcile the original attempt and retain business facts before a replacement report.
+Summary (SPEC-SEI-028): https://confluence.sage.com/pages/viewpage.action?pageId=923861398
+Logical spec (SPEC-SEI-029): https://confluence.sage.com/pages/viewpage.action?pageId=937965384"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.1.1","Company sending platforms: Public and Private.
+Change the customer's sending platform from Public to Private.","Set the destination platform","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.1.2","Set the destination platform","Set the electronic invoice file format","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.1.3","Set the electronic invoice file format","Send invoices to the new platform, specifying the format required by the customer","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.2.1","Company sending platforms: Public and Private.
+Change the customer's sending platform from Private to Public.","A destination platform cannot be specified","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.2.2","Hide or disable the option to set a destination platform","The electronic invoice file format cannot be specified","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP display-only action; no direct Domain Service call is established. Keep blank for this step, not for subsequent sending. The field rule still needs ERP agreement (NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.2.3","Hide or disable the option to set the electronic invoice file format","Send invoices to the new platform without specifying a format, or explicitly specifying UBL","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP display-only action; no direct Domain Service call is established. Keep blank for this step, not for subsequent sending. The field rule still needs ERP agreement (NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.3.1","Company sending platforms: Public and Private.
+Change the customer's electronic invoice format (only available when the customer uses a private sending platform).","Send invoices to the new platform, specifying the format required by the customer","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.4.1","Company sending platforms: Private 1 and Private 2.
+Change the customer's sending platform from Private 1 to Private 2.","Use Private 1 to send the invoice to the customer's configured destination platform","","Partially specified. Ready-connection selection is documented; default saves and in-flight handling need ERP rules. The source next step names the old sender.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.5.1","Company sending platforms: Private 1 and Private 2.
+Change the customer's sending platform from Private 2 to Private 1.","Use Private 2 to send the invoice to the customer's configured destination platform","","Partially specified. Ready-connection selection is documented; default saves and in-flight handling need ERP rules. The source next step names the old sender.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.6.1","Customer and company sending platform: Private 1.
+Change the customer's destination platform from Private 1 to Private 2.","Use Private 1 to send the invoice to Private 2","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.7.1","Customer and company sending platform: Private 1.
+Change the customer's destination platform from Private 2 to Private 1.","Use Private 1 to send the invoice to Private 1","","Partially specified. Platform roles are documented; customer defaults, formats, visibility and save validation need ERP rules.
+Service allocation: ERP customer default plus E-Invoice sender/destination qualification at send time. Default-save ownership remains open; do not assume a Connections Service call (SPEC023 OUT-00/10; NOTE004 section 4).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING CUSTOMER SETTINGS","2","MCS.8.1","Disable electronic invoice sending for a customer","Do not generate or send electronic invoices for the customer","","ERP rules required. Define effects on future and pending sending while preserving issued history and outstanding duties.
+Service allocation: ERP preference scope remains open. Any effect on sending/collection needs qualified E-Invoice controls; preserve pending invoices and earlier duties (NOTE004 section 4; SPEC023/SPEC026).
+Summary (SPEC-SEI-022): https://confluence.sage.com/pages/viewpage.action?pageId=923861395
+Logical spec (SPEC-SEI-023): https://confluence.sage.com/pages/viewpage.action?pageId=937951484"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.1.1","Company receiving platforms: Public and Private.
+Change the supplier's receiving platform from Public to Private.","Set the source platform","","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.1.2","Show or enable the option to set a source platform.
+Set the source platform to the same platform configured for receiving invoices.","Receive supplier invoices from the platform configured as both the receiving and source platform","eInvoicing service","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.2.1","Company receiving platforms: Public and Private.
+Change the supplier's receiving platform from Public to Private.","Set the source platform","","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.2.2","Show or enable the option to set a source platform.
+Set the source platform to a different platform from the one configured for receiving invoices.","Receive supplier invoices from the supplier's source platform through the configured receiving platform","eInvoicing service","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.3.1","Company receiving platforms: Public and Private.
+Change the supplier's receiving platform from Private to Public.","Set the source platform","","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.3.2","Hide or disable the option to set a source platform","Receive supplier invoices from the public platform","eInvoicing service","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.4.1","Company receiving platforms: Public and Private 1.
+Change the supplier's receiving platform from Public to Private 1.","Set the source platform","","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.4.2","Show or enable the option to set a source platform.
+Set Private 2 as the source platform.","Receive supplier invoices from Private 2 through Private 1","eInvoicing service","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.5.1","Company receiving platforms: Private 1 and Private 2.
+Change the supplier's receiving platform from Private 1 to Private 2.","Set the source platform","","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.5.2","Set platform 2 as the source platform","Receive supplier invoices from the platform configured as both the receiving and source platform","eInvoicing service","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.6.1","Company receiving platforms: Private 1 and Private 2.
+Change the supplier's receiving platform from Private 1 to Private 2.","Set the source platform","","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Service allocation: ERP supplier default plus E-Invoice receiving-access checks. A supplier source is not the buyer receiving connection; save/API ownership remains open (SPEC026 retrieval setup; NOTE004 section 4).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.6.2","Set platform 1 as the source platform","Receive supplier invoices from the supplier's source platform (Platform 1) through the configured receiving platform (Platform 2)","eInvoicing service","Partially specified. Receiving access is documented; supplier defaults and interconnection paths need qualification.
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"
+"MODIFYING SUPPLIER SETTINGS","2","MSS.7.1","Disable electronic invoice receipt for a supplier","Do not receive electronic invoices from the supplier","","ERP rules required. Distinguish disabling import, collection and a supplier preference; preserve incoming files and historical duties.
+Service allocation: ERP preference scope remains open. Any effect on sending/collection needs qualified E-Invoice controls; preserve pending invoices and earlier duties (NOTE004 section 4; SPEC023/SPEC026).
+Summary (SPEC-SEI-025): https://confluence.sage.com/pages/viewpage.action?pageId=933331276
+Logical spec (SPEC-SEI-026): https://confluence.sage.com/pages/viewpage.action?pageId=943980648"

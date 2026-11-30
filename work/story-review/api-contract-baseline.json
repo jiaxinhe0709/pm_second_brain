@@ -1,0 +1,19 @@
+{
+  "repository": "Sage/ds-eInvoicing",
+  "branch": "feature/OpenAPI-changes",
+  "commit": "c2dfbd0cbe65d89fea138fef0cfb854851c49793",
+  "committed_at": "2026-11-30T09:08:50Z",
+  "reviewed_on": "2026-11-30",
+  "status": "feature-branch contract evidence; implementation and deployment not established",
+  "documents": {
+    "spain": {"path":"doc/spain-einvoicing.api.yaml","git_blob":"3991f4e1ea07dc68e07d8c8bb4d2a4fe7545897c","url":"https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/spain-einvoicing.api.yaml"},
+    "shared": {"path":"doc/eInvoicingApi.yaml","git_blob":"d6b84c7f8b60d9dbb0e0dafb08e979154f719fec","url":"https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/eInvoicingApi.yaml"},
+    "webhooks": {"path":"doc/webhooks-einvoicing-external.yaml","git_blob":"66556ff60870c1972dc36eb56115f16f782bcf8c","url":"https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/webhooks-einvoicing-external.yaml"}
+  },
+  "limits": [
+    "The existing spec source-baseline files are not changed or accepted again by this new contract reference.",
+    "Public SPFE transport evidence remains the reviewed baseline in assets/regulatory/spain/spfe/source-manifest.json.",
+    "A generic error response does not establish a specific business error code, retry policy or downstream effect.",
+    "API contract changes and differences from older specs need owner review before Jira publication."
+  ]
+}

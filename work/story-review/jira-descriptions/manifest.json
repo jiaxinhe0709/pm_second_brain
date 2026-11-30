@@ -1,0 +1,12 @@
+{
+  "status": "draft; description text only; not approved for Jira writes",
+  "descriptions": {
+    "EIM-6744": {"file":"EIM-6744-public-onboarding.md","sources":["STORY-SEI-ONB-001","STORY-SEI-ONB-006","STORY-SEI-ONB-008"]},
+    "EIM-6746": {"file":"EIM-6746-certificates.md","sources":["STORY-SEI-ONB-004"]},
+    "EIM-6745": {"file":"EIM-6745-public-sending.md","sources":["STORY-SEI-SND-001","STORY-SEI-SND-002","STORY-SEI-SND-003","STORY-SEI-SND-004","STORY-SEI-SND-005","STORY-SEI-SND-006","STORY-SEI-SND-007","STORY-SEI-SND-008","STORY-SEI-SND-009"]},
+    "EIM-6747": {"file":"EIM-6747-received-invoice-consultation.md","sources":["STORY-SEI-RCV-001","STORY-SEI-RCV-006","STORY-SEI-RCV-007"]},
+    "EIM-6748": {"file":"EIM-6748-ubl-download.md","sources":["STORY-SEI-RCV-008"]},
+    "EIM-6758": {"file":"EIM-6758-lifecycle-receipt.md","sources":["STORY-SEI-LIF-001","STORY-SEI-LIF-002"]},
+    "EIM-6749": {"file":"EIM-6749-lifecycle-reporting.md","sources":["STORY-SEI-LIF-003","STORY-SEI-LIF-004","STORY-SEI-LIF-005","STORY-SEI-LIF-006"]}
+  }
+}

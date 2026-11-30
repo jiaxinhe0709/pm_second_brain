@@ -1,0 +1,33 @@
+{
+  "schema_version":1,
+  "journey":"Offboarding",
+  "programme_phase":1,
+  "structure_confirmed":false,
+  "publication_enabled":false,
+  "jira_epic_key":null,
+  "erp_source":"outputs/erp-domain-services-b814540b/erp-use-cases-concise-domain-service-mapping.csv",
+  "assessment_source":"specs/offboarding/SPEC-SEI-033-customer-offboarding-sequence-and-reuse-assessment.md",
+  "shared_sources":[
+    "specs/offboarding/SPEC-SEI-031-customer-offboarding-solution-summary.md",
+    "specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md",
+    "specs/offboarding/SPEC-SEI-033-customer-offboarding-sequence-and-reuse-assessment.md",
+    "context/GLO-SEI-001-e-invoicing-terminology.md",
+    "context/RES-SEI-002-spain-public-platform-technical-evidence.md",
+    "assets/regulatory/spain/spfe/source-manifest.json",
+    "context/WSDL servicios web - PRE_23_11_26/DownloadInvoicesByID.wsdl"
+  ],
+  "excluded":[
+    {"candidate":"Private-platform switching","reason":"Phases 2-3. These drafts end selected Sage public access; they do not enable public-to-private or private-to-private switching."},
+    {"candidate":"SPFE deregistration API","reason":"The reviewed contracts define no public customer-offboarding operation. Ending Sage access is not SPFE deregistration."},
+    {"candidate":"Fixed exit periods","reason":"The proposed 30/90-day periods are unapproved. No support, retention, archive or deletion duration is assigned."}
+  ],
+  "stories":[
+    {"id":"STORY-SEI-OFF-001","candidate":"OFF01","capability":"Agree the selected public exit scope","file":"STORY-SEI-OFF-001-exit-scope.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-03","GAP-05","GAP-06"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"1-scope-actors-and-observable-outcomes","ids":"OFF-01/02; OFF-S01/06-10; OFF-R17"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.1"},{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.9.1"}],"coverage_limit":"Request, authority, inventory and customer statement only; disabling a preference is not completed exit."},
+    {"id":"STORY-SEI-OFF-002","candidate":"OFF02","capability":"Keep earlier duties assigned and accessible","file":"STORY-SEI-OFF-002-earlier-work.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-03","GAP-05","GAP-06"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"2-state-invariants-and-workflow","ids":"OFF-03/05; OFF-S01/09; OFF-A25/26/28"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.1"},{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.9.1"}],"coverage_limit":"Handover only. Receiving R12 owns saved historical reads; Lifecycle owns actual reporting and recovery."},
+    {"id":"STORY-SEI-OFF-003","candidate":"OFF03","capability":"Stop new public work at a confirmed boundary","file":"STORY-SEI-OFF-003-stop-new-work.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-01","GAP-02","GAP-06"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"3-what-stops-at-cutoff","ids":"OFF-04; OFF-R11; OFF-A14/15"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.1"},{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.9.1"}],"coverage_limit":"No switch to another platform. In-flight work keeps its original evidenced plan unless a separately authorised safe change is proved."},
+    {"id":"STORY-SEI-OFF-004","candidate":"OFF04","capability":"Remove only selected Sage public access","file":"STORY-SEI-OFF-004-release-public-access.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-01","GAP-02","GAP-03","GAP-06"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"2-state-invariants-and-workflow","ids":"OFF-06; OFF-S01/07; OFF-A20/23/26"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.1"},{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.2"}],"coverage_limit":"No proven SPFE offboarding endpoint or automatic mandate/contract termination. Manual steps require authority, owner and evidence."},
+    {"id":"STORY-SEI-OFF-005","candidate":"OFF05","capability":"Provide the agreed evidence handover","file":"STORY-SEI-OFF-005-evidence-handover.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-03","GAP-04","GAP-05"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"5-export-and-evidence-handover","ids":"OFF-07; OFF-R13/14; OFF-A18/19/21/25"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.1"}],"coverage_limit":"Adjacent exit row only; no exact export/accepted-custody ERP case. Qualify existing Records work before creating implementation."},
+    {"id":"STORY-SEI-OFF-006","candidate":"OFF06","capability":"Agree post-exit access and record handling","file":"STORY-SEI-OFF-006-post-exit-access.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-03","GAP-04","GAP-05"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"4-support-access-and-expiry-controls","ids":"OFF-R12/14/15; OFF-Q01/03/06"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.9.1"}],"coverage_limit":"Approved exit terms only. R12 and shared Records implement reads/holds; proposed numeric periods are not commitments."},
+    {"id":"STORY-SEI-OFF-007","candidate":"OFF07","capability":"Recover uncertain exit or contain unsafe access","file":"STORY-SEI-OFF-007-exit-recovery.md","applicable_phases":[1],"suggested_release":null,"target_version":null,"jira_key":null,"review_status":"pending","gates":["GAP-02","GAP-03","GAP-05"],"refs":[{"path":"specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md","anchor":"2-state-invariants-and-workflow","ids":"OFF-08; OFF-S10; OFF-A22/23"}],"erp_cases":[{"epic":"MODIFYING COMPANY SETTINGS","id":"MCS.2.2"}],"coverage_limit":"Original exit-effect recovery. Incident authority does not approve switching or prove historical continuity."}
+  ]
+}

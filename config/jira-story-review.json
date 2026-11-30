@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "base_url": "https://jira.sage.com",
+  "project_key": "EIM",
+  "epic_key": "EIM-6909",
+  "component_name": "Spain Connector",
+  "issue_type": "Story",
+  "publication_enabled": false,
+  "max_visible_issues": 20000,
+  "known_review_issues": {
+    "onboarding": ["EIM-6876", "EIM-6921", "EIM-6933", "EIM-6191", "EIM-6192"],
+    "sending": ["EIM-6930", "EIM-6876", "EIM-6921"],
+    "receiving": ["EIM-6876", "EIM-6921"],
+    "lifecycle": ["EIM-6611", "EIM-6956", "EIM-6876", "EIM-6921"],
+    "offboarding": []
+  },
+  "scope_reviews": [
+    {
+      "stories": ["STORY-SEI-ONB-001", "STORY-SEI-ONB-006", "STORY-SEI-ONB-008"],
+      "issues": ["EIM-6744"],
+      "relation": "overlap",
+      "assessment": "Existing public-onboarding draft includes connection-error handling. Review enriching or splitting it before creating another setup/readiness/recovery story. Its brief description does not prove all current acceptance checks are implemented."
+    },
+    {
+      "stories": ["STORY-SEI-ONB-004"],
+      "issues": ["EIM-6746"],
+      "relation": "overlap",
+      "assessment": "Existing certificate-management draft includes certificate errors. Reuse or refine the existing issue where scope matches; separate production gaps from the completed certificate PoC/design."
+    },
+    {
+      "stories": ["STORY-SEI-ONB-007"],
+      "issues": ["EIM-6743"],
+      "relation": "dependency",
+      "assessment": "Existing mock onboarding API mentions usage and credential/connection errors. It is related prototype work, not evidence that production setup results or platform activation are complete."
+    },
+    {
+      "stories": ["STORY-SEI-SND-001", "STORY-SEI-SND-002", "STORY-SEI-SND-003", "STORY-SEI-SND-004", "STORY-SEI-SND-005", "STORY-SEI-SND-006", "STORY-SEI-SND-007", "STORY-SEI-SND-008", "STORY-SEI-SND-009"],
+      "issues": ["EIM-6745"],
+      "relation": "overlap",
+      "assessment": "Existing production public-sending placeholder has no description. Agree whether to refine it or split delivery increments before adding this sending set. EIM-6930 is mock work and must not be treated as production completion."
+    },
+    {
+      "stories": ["STORY-SEI-RCV-001", "STORY-SEI-RCV-006", "STORY-SEI-RCV-007"],
+      "issues": ["EIM-6747"],
+      "relation": "overlap",
+      "assessment": "Existing received-invoice consultation draft says to consult the public platform for invoices. Confirm collection versus list/detail boundaries and refine or split the existing issue rather than creating duplicate consultation work."
+    },
+    {
+      "stories": ["STORY-SEI-RCV-008"],
+      "issues": ["EIM-6748"],
+      "relation": "overlap",
+      "assessment": "Existing public UBL-download draft is a close scope match. Prefer refining or linking it after owner review, not creating another download story. The empty description does not prove acceptance coverage."
+    },
+    {
+      "stories": ["STORY-SEI-LIF-001", "STORY-SEI-LIF-002"],
+      "issues": ["EIM-6758"],
+      "relation": "overlap",
+      "assessment": "Existing mandatory lifecycle-receipt placeholder has no description or Fix Version. Review its evidence-collection and history scope before adding new receipt stories."
+    },
+    {
+      "stories": ["STORY-SEI-LIF-003", "STORY-SEI-LIF-004", "STORY-SEI-LIF-005", "STORY-SEI-LIF-006"],
+      "issues": ["EIM-6749"],
+      "relation": "overlap",
+      "assessment": "Existing mandatory lifecycle-sending placeholder has no description. Agree payment, rejection, report correction and recovery splits; do not assume one placeholder implements the complete reporting set."
+    },
+    {
+      "stories": ["STORY-SEI-ONB-002", "STORY-SEI-ONB-004", "STORY-SEI-SND-001", "STORY-SEI-SND-004"],
+      "issues": ["EIM-6750"],
+      "relation": "dependency",
+      "assessment": "Demo Connector work adds es.nif, a connection reference and UBL 2.5 compatibility. Review as an enabling dependency; it does not prove business authority, certificate readiness or complete production mapping."
+    },
+    {
+      "stories": ["STORY-SEI-LIF-002", "STORY-SEI-LIF-003", "STORY-SEI-LIF-004", "STORY-SEI-LIF-005", "STORY-SEI-LIF-006"],
+      "issues": ["EIM-6611", "EIM-6956"],
+      "relation": "dependency",
+      "assessment": "The descriptions concern Sovos Connector calls to the lifecycle API rather than complete Spain public reporting. Reuse proven integration/test work without treating it as a duplicate of every Spain lifecycle story."
+    }
+  ]
+}

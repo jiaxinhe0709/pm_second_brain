@@ -5,6 +5,10 @@ specification, and sequence/reuse assessment. Their combined predecessors are
 retained in the archive. Follow the folder links to their detailed rules,
 inventories, decisions and acceptance mappings when needed.
 
+## ERP use case questions
+
+[NOTE-SEI-005 — ERP use case questions and answers](NOTE-SEI-005-erp-use-case-questions-and-answers.md#question-matrix) records the six stakeholder questions, related use cases, Jiaxin's clarifications, supporting documents and open decisions. It includes the unconfirmed retrieval settings and Peppol model, and the required receiving/viewing period after disconnection whose duration remains open.
+
 ## Feature reading routes
 
 For stage-specific investigation and recovery, use the [error handling and operational support index](error-handling/README.md). SPEC048 owns common support controls; SPEC004 and SPEC049–053 cover the six stages. New documents are unpublished drafts.

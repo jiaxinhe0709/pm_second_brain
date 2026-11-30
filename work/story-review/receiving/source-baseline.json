@@ -1,0 +1,15 @@
+{
+  "captured_on": "2026-11-27T14:02:43.779Z",
+  "git_revision": "687a1a4b4d870a5d94500c5c0cd0d894a260d4d0",
+  "note": "Content hashes include current uncommitted files. This is an initial review baseline, not approval or a clean-Git claim. ERP input location updated to the surviving output CSV after SHA-256 equality verification; no input content was accepted or changed.",
+  "files": {
+    "outputs/erp-domain-services-b814540b/erp-use-cases-concise-domain-service-mapping.csv": "7859568b7517652edc4e3533d58f7f8e0a4912c1cb4d9ab879b570e9a4af7ed6",
+    "specs/invoice-receiving/SPEC-SEI-025-invoice-retrieval-solution-summary.md": "6afb11d9e5dbbd2c299ad731286e7ec291088c7a6b1533bed5275dd62059310b",
+    "specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md": "c09d00bc58c28b29f814660b9eb7e356fc5fd58a3fe67f0f8c7639c6385ec762",
+    "specs/invoice-receiving/SPEC-SEI-027-invoice-retrieval-sequence-and-reuse-assessment.md": "6fdae60bc5f9f61fbebc90802f39b9955724e2bc89c576139e6f5736f36437b6",
+    "specs/invoice-receiving/api-reference/SPEC-SEI-042-existing-e-invoice-retrieval-api-reference.md": "6873a2fc9857649cf8d18a4df747e2679cc059c27f3706b87e525e5542998efd",
+    "context/GLO-SEI-001-e-invoicing-terminology.md": "c9221cbccabf68d09b03430efb5b51c22edf60bc6c115d5fcf428da8a593c053",
+    "context/RES-SEI-002-spain-public-platform-technical-evidence.md": "3ee7c1c8808074f18abd5ac6d5bde0104860635ec677fb4e1f58fb8b29be6448",
+    "assets/regulatory/spain/spfe/source-manifest.json": "426448c7752fad4cd78d3b10a4866f346f80361e72687b06093f9bad17d829db"
+  }
+}

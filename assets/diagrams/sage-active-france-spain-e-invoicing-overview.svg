@@ -1,0 +1,143 @@
+<svg aria-label="France Sage PA product route compared with the three Spain platform phases" xmlns="http://www.w3.org/2000/svg" width="1440" height="1380" viewBox="0 0 1440 1380" role="img">
+  <title>Sage Active e-invoicing: France and Spain platform models</title>
+  <desc>France: the Sage ERP customer sends and receives through Sage PA. Spain: Phase 1 SPFE public access, Phase 2 six selected external private providers to retain customers, Phase 3 a Sage private platform similar in proposition to France. Supporting components appear below. Delivery readiness remains subject to qualification.</desc>
+  <rect width="1440" height="1380" fill="#FFFFFF" />
+  <text font-family="Arial, sans-serif" font-size="28" text-anchor="start" fill="#222222" font-weight="normal" x="28" y="39">Sage Active e-invoicing — France and Spain</text>
+  <text font-family="Arial, sans-serif" font-size="17" text-anchor="start" fill="#222222" font-weight="normal" x="28" y="75">France: Sage PA with Sage ERP. Spain: public access, selected private providers, then a Sage private platform.</text>
+  <text font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#24634D" font-weight="normal" x="40" y="160">FRANCE · SAGE PA MODEL</text>
+  <text font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#245C7A" font-weight="normal" x="390" y="160">SPAIN · ONE ERP EXPERIENCE, THREE DELIVERY PHASES</text>
+  <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#555555" font-weight="normal" x="28" y="116">Product model clarified by Jiaxin He · Lines show platform connections for sending and receiving.</text>
+  <a href="../../prds/PRD-SEI-210-sage-private-platform-reuse-and-operator-expansion.md">
+    <path stroke-width="1.5" d="M390,840 H1350 L1370,860 V950 H390 Z M1350,840 V860 H1370" fill="#FAFAFA" stroke="#888888" />
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="408" y="868">LATER PHASES ADD CUSTOMER CHOICE</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="408" y="894">Phase 2 keeps the customer in Sage ERP while allowing a selected external private provider.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="408" y="915">Phase 3 adds Sage’s own Spain platform. Customers are not automatically moved between platforms.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="408" y="936">These are delivery phases, not confirmation that every integration or operator function is live.</text>
+  </a>
+  <path d="M 150,325 L 150,570" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M150,570 L154.0,562.0 L146.0,562.0 Z" fill="#555555" />
+  <path d="M 210,570 L 210,325" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M210,325 L206.0,333.0 L214.0,333.0 Z" fill="#555555" />
+  <path d="M 880,325 L 880,385" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M880,385 L884.0,377.0 L876.0,377.0 Z" fill="#555555" />
+  <path d="M 880,485 L 880,525 L 540,525 L 540,570" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M540,570 L544.0,562.0 L536.0,562.0 Z" fill="#555555" />
+  <path d="M 880,485 L 880,570" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M880,570 L884.0,562.0 L876.0,562.0 Z" fill="#555555" />
+  <path d="M 880,485 L 880,525 L 1220,525 L 1220,570" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M1220,570 L1224.0,562.0 L1216.0,562.0 Z" fill="#555555" />
+  <a aria-label="FRANCE · SAGE CUSTOMER: Use Sage ERP" href="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" id="fr-erp">
+    <title>FRANCE · SAGE CUSTOMER | Use Sage ERP | Send and receive e-invoices. | The Sage product route described here</title>
+    <rect x="40" y="215" width="280" height="110" rx="8" fill="#E6F4F1" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="180.0" y="238">FRANCE · SAGE CUSTOMER</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="180.0" y="264">Use Sage ERP</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="180.0" y="289">Send and receive e-invoices.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="180.0" y="313">The Sage product route described here</text>
+  </a>
+  <a aria-label="FRANCE · SAGE PA: Sage PA" href="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" id="fr-pa">
+    <title>FRANCE · SAGE PA | Sage PA | Within Sage ERP, the customer | uses Sage PA to send and receive. |  | Sage provides the platform. | Sage PA is the only platform in this ERP model.</title>
+    <rect x="40" y="570" width="280" height="235" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="180.0" y="593">FRANCE · SAGE PA</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="180.0" y="619">Sage PA</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="180.0" y="644">Within Sage ERP, the customer</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="180.0" y="663">uses Sage PA to send and receive.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="180.0" y="682" />
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="180.0" y="701">Sage provides the platform.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="180.0" y="793">Sage PA is the only platform in this ERP model.</text>
+  </a>
+  <a aria-label="SPAIN · SAGE CUSTOMER: Stay in Sage ERP" href="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" id="es-erp">
+    <title>SPAIN · SAGE CUSTOMER | Stay in Sage ERP | Send and receive in one workflow. | Platform options expand by phase.</title>
+    <rect x="730" y="215" width="300" height="110" rx="8" fill="#E6F4F1" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="238">SPAIN · SAGE CUSTOMER</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="880.0" y="264">Stay in Sage ERP</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="289">Send and receive in one workflow.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="313">Platform options expand by phase.</text>
+  </a>
+  <a aria-label="SHARED E-INVOICE SERVICE: Connect the chosen platform" href="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" id="es-service">
+    <title>SHARED E-INVOICE SERVICE | Connect the chosen platform | Sending, receiving and status. | Reuse the shared service where suitable.</title>
+    <rect x="730" y="385" width="300" height="100" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="408">SHARED E-INVOICE SERVICE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="880.0" y="434">Connect the chosen platform</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="459">Sending, receiving and status.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="473">Reuse the shared service where suitable.</text>
+  </a>
+  <a aria-label="PHASE 1 · SPAIN: SPFE public platform" href="../../prds/PRD-SEI-101-public-platform-onboarding.md" id="phase-1">
+    <title>PHASE 1 · SPAIN | SPFE public platform | Connect Sage ERP to SPFE. | Send and receive through | Spain’s public-platform route. | Sage ERP integrates with the public platform.</title>
+    <rect x="390" y="570" width="300" height="235" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="540.0" y="593">PHASE 1 · SPAIN</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="540.0" y="619">SPFE public platform</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="540.0" y="644">Connect Sage ERP to SPFE.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="540.0" y="663">Send and receive through</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="540.0" y="682">Spain’s public-platform route.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="540.0" y="793">Sage ERP integrates with the public platform.</text>
+  </a>
+  <a aria-label="PHASE 2 · SPAIN: Selected private platforms" href="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" id="phase-2">
+    <title>PHASE 2 · SPAIN | Selected private platforms | EDICOM · SERES · Banqup | B2B Router · ZeroComa · Sovos |  | Keep a supported private provider | and continue using Sage ERP. | Business goal: retain the Sage customer.</title>
+    <rect x="730" y="570" width="300" height="235" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="593">PHASE 2 · SPAIN</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="880.0" y="619">Selected private platforms</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="644">EDICOM · SERES · Banqup</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="663">B2B Router · ZeroComa · Sovos</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="682" />
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="701">Keep a supported private provider</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="720">and continue using Sage ERP.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="793">Business goal: retain the Sage customer.</text>
+  </a>
+  <a aria-label="PHASE 3 · SPAIN: Sage private platform" href="../../prds/PRD-SEI-210-sage-private-platform-reuse-and-operator-expansion.md" id="phase-3">
+    <title>PHASE 3 · SPAIN | Sage private platform | Offer Sage’s own Spain platform. |  | Similar product proposition | to Sage PA in France. | Apply Spain rules and operator responsibilities.</title>
+    <rect x="1070" y="570" width="300" height="235" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="1220.0" y="593">PHASE 3 · SPAIN</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="1220.0" y="619">Sage private platform</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1220.0" y="644">Offer Sage’s own Spain platform.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1220.0" y="663" />
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1220.0" y="682">Similar product proposition</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1220.0" y="701">to Sage PA in France.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="1220.0" y="793">Apply Spain rules and operator responsibilities.</text>
+  </a>
+  <a aria-label="SXS: Identify the business" href="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" id="sxs">
+    <title>SXS | Identify the business | Use its saved dataset ID. | Confirm Spain NIF (tax ID) mapping.</title>
+    <rect x="40" y="1010" width="300" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="190.0" y="1033">SXS</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="190.0" y="1059">Identify the business</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="190.0" y="1084">Use its saved dataset ID.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="190.0" y="1118">Confirm Spain NIF (tax ID) mapping.</text>
+  </a>
+  <a aria-label="TAX API / CONNECTIONS SERVICE: Manage certificate access" href="../../specs/SPEC-SEI-001-certificate-management-solution-specification.md" id="certificate">
+    <title>TAX API / CONNECTIONS SERVICE | Manage certificate access | Reuse suitable certificates | where accepted for the purpose. | Each platform still needs separate setup.</title>
+    <rect x="390" y="1010" width="300" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="540.0" y="1033">TAX API / CONNECTIONS SERVICE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="540.0" y="1059">Manage certificate access</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="540.0" y="1084">Reuse suitable certificates</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="540.0" y="1103">where accepted for the purpose.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="540.0" y="1118">Each platform still needs separate setup.</text>
+  </a>
+  <a aria-label="DTS + VALIDATION: Create and check files" href="../../specs/SPEC-SEI-008-spain-ubl-mapper-migration-to-dts-solution-specification.md" id="dts">
+    <title>DTS + VALIDATION | Create and check files | Apply the selected Spain profile. | Qualify existing DTS reuse.</title>
+    <rect x="730" y="1010" width="300" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="1033">DTS + VALIDATION</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="880.0" y="1059">Create and check files</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="880.0" y="1084">Apply the selected Spain profile.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="880.0" y="1118">Qualify existing DTS reuse.</text>
+  </a>
+  <a aria-label="PUBLIC / PRIVATE CONNECTORS: Link each platform" href="../../prds/PRD-SEI-213-private-platform-connectivity-structured-review.md" id="connectors">
+    <title>PUBLIC / PRIVATE CONNECTORS | Link each platform | Use its supported interface. | Confirm each provider’s support.</title>
+    <rect x="1070" y="1010" width="300" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="1220.0" y="1033">PUBLIC / PRIVATE CONNECTORS</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="1220.0" y="1059">Link each platform</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1220.0" y="1084">Use its supported interface.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="1220.0" y="1118">Confirm each provider’s support.</text>
+  </a>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#555555" font-weight="normal" x="40" y="454">Sage PA only</text>
+  <text font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#444444" font-weight="normal" x="40" y="982">SUPPORTING COMPONENTS FOR SPAIN · REUSE WHERE SUITABLE</text>
+  <text font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#444444" font-weight="normal" x="40" y="1185">CUSTOMER WORKFLOW IN SAGE ERP</text>
+  <text font-family="Arial, sans-serif" font-size="17" text-anchor="start" fill="#222222" font-weight="normal" x="40" y="1218">Set up → Send or receive → Track invoice and public-copy results → Report when required</text>
+  <a href="sage-active-france-spain-e-invoicing-process-components.svg">
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#245C7A" font-weight="normal" x="40" y="1270">Detailed Spain process and component handoffs</text>
+  </a>
+  <a href="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model">
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#245C7A" font-weight="normal" x="730" y="1270">Product clarification, source references and open checks</text>
+  </a>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1310">Selected providers: EDICOM, SERES, Banqup, B2B Router, ZeroComa and Sovos. Selection does not establish completed integration.</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1334">The France restriction describes the Sage ERP product model. The Phase 3 analogy does not transfer France rules or approvals to Spain.</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1358">Detailed Spain controls, public-copy duties and source limits remain in the linked process and specifications. Local PRE baseline: 23 November 2026.</text>
+</svg>

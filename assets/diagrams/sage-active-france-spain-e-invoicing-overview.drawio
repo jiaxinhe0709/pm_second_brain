@@ -1,0 +1,362 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17">
+  <diagram id="sage-active-france-spain-e-invoicing-overview" name="France vs Spain phases">
+    <mxGraphModel page="1" pageWidth="1440" pageHeight="1380" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Sage Active e-invoicing — France and Spain" style="text;html=0;align=left;verticalAlign=middle;fontSize=28;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="11" width="1387" height="38" />
+        </mxCell>
+        <mxCell id="subtitle" value="France: Sage PA with Sage ERP. Spain: public access, selected private providers, then a Sage private platform." style="text;html=0;align=left;verticalAlign=middle;fontSize=17;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="58" width="1387" height="27" />
+        </mxCell>
+        <mxCell id="fr-heading" value="FRANCE · SAGE PA MODEL" style="text;html=0;align=left;verticalAlign=middle;fontSize=18;fontColor=#24634D;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="142" width="1375" height="28" />
+        </mxCell>
+        <mxCell id="es-heading" value="SPAIN · ONE ERP EXPERIENCE, THREE DELIVERY PHASES" style="text;html=0;align=left;verticalAlign=middle;fontSize=18;fontColor=#245C7A;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="390" y="142" width="1025" height="28" />
+        </mxCell>
+        <mxCell id="model-key" value="Product model clarified by Jiaxin He · Lines show platform connections for sending and receiving." style="text;html=0;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="102" width="1387" height="24" />
+        </mxCell>
+        <object id="choices" link="../../prds/PRD-SEI-210-sage-private-platform-reuse-and-operator-expansion.md" label="LATER PHASES ADD CUSTOMER CHOICE&#10;&#10;Phase 2 keeps the customer in Sage ERP while allowing a selected external private provider.&#10;Phase 3 adds Sage’s own Spain platform. Customers are not automatically moved between platforms.&#10;These are delivery phases, not confirmation that every integration or operator function is live.">
+          <mxCell vertex="1" parent="1" style="shape=note;size=20;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontSize=14;fillColor=#FAFAFA;strokeColor=#888888;">
+            <mxGeometry as="geometry" x="390" y="840" width="980" height="110" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-0" source="fr-erp" target="fr-pa" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.39285714285714285;exitY=1.0;entryX=0.39285714285714285;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" source="fr-pa" target="fr-erp" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.6071428571428571;exitY=0.0;entryX=0.6071428571428571;entryY=1.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" source="es-erp" target="es-service" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" source="es-service" target="phase-1" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="880" y="525" />
+              <mxPoint x="540" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" source="es-service" target="phase-2" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" source="es-service" target="phase-3" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="880" y="525" />
+              <mxPoint x="1220" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <object id="fr-erp" link="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;FRANCE · SAGE CUSTOMER&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Use Sage ERP&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Send and receive e-invoices.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;The Sage product route described here&lt;/div&gt;&lt;/div&gt;" tooltip="Send and receive e-invoices.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="40" y="215" width="280" height="110" />
+          </mxCell>
+        </object>
+        <object id="fr-pa" link="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;FRANCE · SAGE PA&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Sage PA&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Within Sage ERP, the customer&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;uses Sage PA to send and receive.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;Sage provides the platform.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Sage PA is the only platform in this ERP model.&lt;/div&gt;&lt;/div&gt;" tooltip="Within Sage ERP, the customer | uses Sage PA to send and receive. |  | Sage provides the platform.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="40" y="570" width="280" height="235" />
+          </mxCell>
+        </object>
+        <object id="es-erp" link="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SPAIN · SAGE CUSTOMER&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Stay in Sage ERP&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Send and receive in one workflow.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Platform options expand by phase.&lt;/div&gt;&lt;/div&gt;" tooltip="Send and receive in one workflow.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="730" y="215" width="300" height="110" />
+          </mxCell>
+        </object>
+        <object id="es-service" link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SHARED E-INVOICE SERVICE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Connect the chosen platform&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Sending, receiving and status.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Reuse the shared service where suitable.&lt;/div&gt;&lt;/div&gt;" tooltip="Sending, receiving and status.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="730" y="385" width="300" height="100" />
+          </mxCell>
+        </object>
+        <object id="phase-1" link="../../prds/PRD-SEI-101-public-platform-onboarding.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;PHASE 1 · SPAIN&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;SPFE public platform&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Connect Sage ERP to SPFE.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;Send and receive through&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;Spain’s public-platform route.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Sage ERP integrates with the public platform.&lt;/div&gt;&lt;/div&gt;" tooltip="Connect Sage ERP to SPFE. | Send and receive through | Spain’s public-platform route.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="390" y="570" width="300" height="235" />
+          </mxCell>
+        </object>
+        <object id="phase-2" link="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;PHASE 2 · SPAIN&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Selected private platforms&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;EDICOM · SERES · Banqup&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;B2B Router · ZeroComa · Sovos&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;Keep a supported private provider&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;and continue using Sage ERP.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Business goal: retain the Sage customer.&lt;/div&gt;&lt;/div&gt;" tooltip="EDICOM · SERES · Banqup | B2B Router · ZeroComa · Sovos |  | Keep a supported private provider | and continue using Sage ERP.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="730" y="570" width="300" height="235" />
+          </mxCell>
+        </object>
+        <object id="phase-3" link="../../prds/PRD-SEI-210-sage-private-platform-reuse-and-operator-expansion.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;PHASE 3 · SPAIN&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Sage private platform&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Offer Sage’s own Spain platform.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;Similar product proposition&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;to Sage PA in France.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Apply Spain rules and operator responsibilities.&lt;/div&gt;&lt;/div&gt;" tooltip="Offer Sage’s own Spain platform. |  | Similar product proposition | to Sage PA in France.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="1070" y="570" width="300" height="235" />
+          </mxCell>
+        </object>
+        <object id="sxs" link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SXS&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Identify the business&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Use its saved dataset ID.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Confirm Spain NIF (tax ID) mapping.&lt;/div&gt;&lt;/div&gt;" tooltip="Use its saved dataset ID.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="40" y="1010" width="300" height="120" />
+          </mxCell>
+        </object>
+        <object id="certificate" link="../../specs/SPEC-SEI-001-certificate-management-solution-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;TAX API / CONNECTIONS SERVICE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Manage certificate access&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Reuse suitable certificates&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;where accepted for the purpose.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Each platform still needs separate setup.&lt;/div&gt;&lt;/div&gt;" tooltip="Reuse suitable certificates | where accepted for the purpose.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="390" y="1010" width="300" height="120" />
+          </mxCell>
+        </object>
+        <object id="dts" link="../../specs/SPEC-SEI-008-spain-ubl-mapper-migration-to-dts-solution-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;DTS + VALIDATION&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Create and check files&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Apply the selected Spain profile.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Qualify existing DTS reuse.&lt;/div&gt;&lt;/div&gt;" tooltip="Apply the selected Spain profile.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="730" y="1010" width="300" height="120" />
+          </mxCell>
+        </object>
+        <object id="connectors" link="../../prds/PRD-SEI-213-private-platform-connectivity-structured-review.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;PUBLIC / PRIVATE CONNECTORS&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Link each platform&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Use its supported interface.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Confirm each provider’s support.&lt;/div&gt;&lt;/div&gt;" tooltip="Use its supported interface.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="1070" y="1010" width="300" height="120" />
+          </mxCell>
+        </object>
+        <mxCell id="fr-route" value="Sage PA only" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="441" width="1375" height="23" />
+        </mxCell>
+        <mxCell id="component-heading" value="SUPPORTING COMPONENTS FOR SPAIN · REUSE WHERE SUITABLE" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="966" width="1375" height="26" />
+        </mxCell>
+        <mxCell id="common-heading" value="CUSTOMER WORKFLOW IN SAGE ERP" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="1169" width="1375" height="26" />
+        </mxCell>
+        <mxCell id="common-flow" value="Set up → Send or receive → Track invoice and public-copy results → Report when required" style="text;html=0;align=left;verticalAlign=middle;fontSize=17;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="1201" width="1375" height="27" />
+        </mxCell>
+        <object id="process-link" link="sage-active-france-spain-e-invoicing-process-components.svg" label="Detailed Spain process and component handoffs">
+          <mxCell vertex="1" parent="1" style="text;html=0;align=left;fontSize=14;fontColor=#245C7A;">
+            <mxGeometry as="geometry" x="40" y="1252" width="650" height="28" />
+          </mxCell>
+        </object>
+        <object id="source-link" link="../../work/sage-active-france-spain-e-invoicing-overview.html#product-model" label="Product clarification, source references and open checks">
+          <mxCell vertex="1" parent="1" style="text;html=0;align=left;fontSize=14;fontColor=#245C7A;">
+            <mxGeometry as="geometry" x="730" y="1252" width="650" height="28" />
+          </mxCell>
+        </object>
+        <mxCell id="boundary-0" value="Selected providers: EDICOM, SERES, Banqup, B2B Router, ZeroComa and Sovos. Selection does not establish completed integration." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1297" width="1387" height="23" />
+        </mxCell>
+        <mxCell id="boundary-1" value="The France restriction describes the Sage ERP product model. The Phase 3 analogy does not transfer France rules or approvals to Spain." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1321" width="1387" height="23" />
+        </mxCell>
+        <mxCell id="boundary-2" value="Detailed Spain controls, public-copy duties and source limits remain in the linked process and specifications. Local PRE baseline: 23 November 2026." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1345" width="1387" height="23" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sage-active-france-spain-e-invoicing-process-components" name="Spain process and components">
+    <mxGraphModel page="1" pageWidth="1440" pageHeight="1760" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Sage Active — Spain process and components" style="text;html=0;align=left;verticalAlign=middle;fontSize=28;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="11" width="1387" height="38" />
+        </mxCell>
+        <mxCell id="subtitle" value="Sage Active helps a business send, receive and track e-invoices through its chosen platforms." style="text;html=0;align=left;verticalAlign=middle;fontSize=18;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="56" width="1387" height="28" />
+        </mxCell>
+        <mxCell id="journey" value="Read the box titles first: Set up → Send or receive → Track results → Report when required." style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="95" width="1387" height="26" />
+        </mxCell>
+        <mxCell id="roles" value="SXS: business ID · Connections Service: certificates · DTS: file conversion · Connectors: platform links · SPFE: Spain public platform" style="text;html=0;align=left;verticalAlign=middle;fontSize=14;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="129" width="1387" height="24" />
+        </mxCell>
+        <mxCell id="country-legend" value="Then compare: green FR = supplied France pattern · blue ES = Spain change · Solid: normal steps · Dashed: selected or conditional work" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="157" width="1387" height="23" />
+        </mxCell>
+        <object id="multiplatform" link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md#platform-onboarding-and-certificate-reuse" label="EXAMPLE · TWO PLATFORMS&#10;&#10;Send through platform A.&#10;Receive through platform B.&#10;Set up each platform separately.">
+          <mxCell vertex="1" parent="1" style="shape=note;size=20;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontSize=14;fillColor=#FAFAFA;strokeColor=#888888;">
+            <mxGeometry as="geometry" x="40" y="380" width="300" height="110" />
+          </mxCell>
+        </object>
+        <object id="recovery" link="../../specs/error-handling/SPEC-SEI-048-shared-error-handling-and-operational-support.md" label="IF SOMETHING FAILS&#10;&#10;Keep successful results.&#10;Show the next step and responsible team.&#10;Check unknown results before trying again.">
+          <mxCell vertex="1" parent="1" style="shape=note;size=20;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontSize=14;fillColor=#FAFAFA;strokeColor=#888888;">
+            <mxGeometry as="geometry" x="1050" y="1240" width="350" height="140" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-0" source="sxs" target="setup" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-1" source="certificate" target="setup" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-2" source="setup" target="prepare" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="450" />
+              <mxPoint x="360" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" source="setup" target="collect" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="450" />
+              <mxPoint x="1105" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-4" source="prepare" target="send" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" source="collect" target="import" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" source="send" target="history" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="360" y="995" />
+              <mxPoint x="720" y="995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-7" source="import" target="history" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1105" y="995" />
+              <mxPoint x="720" y="995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" source="history" target="report" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-9" source="businessfact" target="report" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.42857142857142855;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-10" source="history" target="result" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0.0;dashed=1;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1010" y="1110" />
+              <mxPoint x="1010" y="1430" />
+              <mxPoint x="720" y="1430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-11" source="report" target="result" edge="1" parent="1" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <object id="sxs" link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SXS · BUSINESS IDENTIFICATION&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Identify the business in Sage&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Use its saved business ID (dataset ID).&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;ES: confirm NIF (tax ID) mapping&lt;/div&gt;&lt;/div&gt;" tooltip="Use its saved business ID (dataset ID).">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="40" y="250" width="350" height="120" />
+          </mxCell>
+        </object>
+        <object id="setup" link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;E-INVOICE API / E-INVOICE SERVICE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Set up Spain e-invoicing&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR pattern: connect and check platform setup.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES: several platforms; check NIF, permission and access.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Set up each chosen platform separately.&lt;/div&gt;&lt;/div&gt;" tooltip="FR pattern: connect and check platform setup. | ES: several platforms; check NIF, permission and access.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="470" y="250" width="500" height="120" />
+          </mxCell>
+        </object>
+        <object id="certificate" link="../../specs/SPEC-SEI-001-certificate-management-solution-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;TAX API / CONNECTIONS SERVICE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Manage the certificate&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Shared: reuse certificate management.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;ES: reuse where accepted; check each platform.&lt;/div&gt;&lt;/div&gt;" tooltip="Shared: reuse certificate management.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;dashed=1;">
+            <mxGeometry as="geometry" x="1050" y="250" width="350" height="120" />
+          </mxCell>
+        </object>
+        <object id="prepare" link="../../specs/SPEC-SEI-015-invoice-creation-solution-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SAGE ACTIVE + DTS / VALIDATION&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Prepare and issue the invoice&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR guide: UBL 2.1 or Factur-X.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES change: Spain types, tax rules and public UBL 2.5 profile.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Sage Active issues; assess existing DTS for Spain conversion.&lt;/div&gt;&lt;/div&gt;" tooltip="FR guide: UBL 2.1 or Factur-X. | ES change: Spain types, tax rules and public UBL 2.5 profile.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="60" y="540" width="600" height="120" />
+          </mxCell>
+        </object>
+        <object id="send" link="../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;E-INVOICE SERVICE + CONNECTORS&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Deliver the invoice and track the public copy&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR pattern: submit files and read processing results.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES public: SPFE original; no extra public copy.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES private: original to buyer + faithful public copy to SPFE.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES: sender and recipient platforms may differ.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Proposed: one ready sender platform per invoice; no duplicate delivery.&lt;/div&gt;&lt;/div&gt;" tooltip="FR pattern: submit files and read processing results. | ES public: SPFE original; no extra public copy. | ES private: original to buyer + faithful public copy to SPFE. | ES: sender and recipient platforms may differ.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="60" y="760" width="600" height="165" />
+          </mxCell>
+        </object>
+        <object id="collect" link="../../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;CONNECTORS + E-INVOICE SERVICE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Get invoices from connected platforms&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR pattern: notifications, invoice list and file access.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES: collect from configured receiving platforms.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Sending and receiving choices can differ.&lt;/div&gt;&lt;/div&gt;" tooltip="FR pattern: notifications, invoice list and file access. | ES: collect from configured receiving platforms.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="810" y="540" width="590" height="120" />
+          </mxCell>
+        </object>
+        <object id="import" link="../../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;E-INVOICE SERVICE + DTS → SAGE ACTIVE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Keep original files and import the invoice&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR pattern: use existing file-access capabilities.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES change: distinguish original and faithful public copy.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#444444&quot;&gt;Convert if needed; Sage Active controls import.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Link proven copies to one invoice; recover missing originals.&lt;/div&gt;&lt;/div&gt;" tooltip="FR pattern: use existing file-access capabilities. | ES change: distinguish original and faithful public copy. | Convert if needed; Sage Active controls import.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="810" y="760" width="590" height="165" />
+          </mxCell>
+        </object>
+        <object id="history" link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;E-INVOICE SERVICE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Save results and invoice updates&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR pattern: invoice status updates and history.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES: keep the source platform and separate copy / report results.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Keep successful actions when another action fails.&lt;/div&gt;&lt;/div&gt;" tooltip="FR pattern: invoice status updates and history. | ES: keep the source platform and separate copy / report results.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="470" y="1050" width="500" height="120" />
+          </mxCell>
+        </object>
+        <object id="businessfact" link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SAGE ACTIVE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Record a decision or payment&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Shared: record what happened.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;ES: apply buyer / seller reporting rules.&lt;/div&gt;&lt;/div&gt;" tooltip="Shared: record what happened.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="40" y="1240" width="350" height="120" />
+          </mxCell>
+        </object>
+        <object id="report" link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;E-INVOICE SERVICE + DTS / CONNECTORS&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;Send Spain reports when required&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#24634D&quot;&gt;FR pattern: assess the existing status-change API.&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#245C7A&quot;&gt;ES: payment, rejection, collection and non-payment reports.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Check party, permission and each destination result.&lt;/div&gt;&lt;/div&gt;" tooltip="FR pattern: assess the existing status-change API. | ES: payment, rejection, collection and non-payment reports.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;dashed=1;">
+            <mxGeometry as="geometry" x="470" y="1240" width="500" height="140" />
+          </mxCell>
+        </object>
+        <object id="result" link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="&lt;div style=&quot;font-family:Arial&quot;&gt;&lt;div style=&quot;font-size:12px;color:#555555&quot;&gt;SAGE ACTIVE&lt;/div&gt;&lt;div style=&quot;font-size:18px;margin:8px 0&quot;&gt;View invoice, status and next action&lt;/div&gt;&lt;div style=&quot;font-size:14px;color:#444444&quot;&gt;&lt;span style=&quot;color:#444444&quot;&gt;Shared experience: files, status and outstanding work.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;font-size:11px;color:#555555;margin-top:7px&quot;&gt;Use Spain status meanings and report results.&lt;/div&gt;&lt;/div&gt;" tooltip="Shared experience: files, status and outstanding work.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=80;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;">
+            <mxGeometry as="geometry" x="470" y="1480" width="500" height="110" />
+          </mxCell>
+        </object>
+        <mxCell id="edge-label-8" value="When required" style="text;html=0;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="737" y="1192" width="145" height="22" />
+        </mxCell>
+        <mxCell id="edge-label-10" value="No report needed" style="text;html=0;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1030" y="1182" width="145" height="22" />
+        </mxCell>
+        <mxCell id="prerequisites" value="Before use: Sage Active integrates SXS and Tax API / Connections Service. Reuse existing integrations where suitable." style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="179" width="1375" height="26" />
+        </mxCell>
+        <mxCell id="send-heading" value="SENDING" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="494" width="1355" height="26" />
+        </mxCell>
+        <mxCell id="receive-heading" value="RECEIVING" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="810" y="494" width="605" height="26" />
+        </mxCell>
+        <mxCell id="independent" value="Sending and receiving are separate journeys." style="text;html=0;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="810" y="399" width="605" height="24" />
+        </mxCell>
+        <object id="detail-correction" link="../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md" label="Correct / cancel an invoice">
+          <mxCell vertex="1" parent="1" style="text;html=0;align=left;fontSize=14;fontColor=#245C7A;">
+            <mxGeometry as="geometry" x="40" y="1612" width="425" height="28" />
+          </mxCell>
+        </object>
+        <object id="detail-pdf" link="../../prds/PRD-SEI-246-spain-invoice-preparation-and-outbound-flow.md#transitional-pdf-product-rule" label="PDF to the recipient, where required">
+          <mxCell vertex="1" parent="1" style="text;html=0;align=left;fontSize=14;fontColor=#245C7A;">
+            <mxGeometry as="geometry" x="510" y="1612" width="425" height="28" />
+          </mxCell>
+        </object>
+        <object id="detail-exit" link="../../specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md" label="Change platform / stop a service">
+          <mxCell vertex="1" parent="1" style="text;html=0;align=left;fontSize=14;fontColor=#245C7A;">
+            <mxGeometry as="geometry" x="1010" y="1612" width="425" height="28" />
+          </mxCell>
+        </object>
+        <mxCell id="boundary-0" value="FR patterns come from supplied documentation. Confirm actual Spain API support, DTS mappings, rules and provider responsibilities." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1657" width="1387" height="23" />
+        </mxCell>
+        <mxCell id="boundary-1" value="Public copy = faithful UBL copy sent to SPFE for private exchange. Qualify the provider copy capability; Sage operator duties apply separately." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1680" width="1387" height="23" />
+        </mxCell>
+        <mxCell id="boundary-2" value="SPFE = Spain public e-invoicing platform. DTS = Document Transformation Service. Keep Spain rules separate from France rules." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1703" width="1387" height="23" />
+        </mxCell>
+        <mxCell id="boundary-3" value="Linked specs retain detailed journeys and source limits. Reviewed local PRE baseline: 23 November 2026. No live product audit is implied." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="1726" width="1387" height="23" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

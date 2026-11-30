@@ -1,0 +1,165 @@
+<svg aria-label="Sage Active Spain e-invoicing process and component handoffs" xmlns="http://www.w3.org/2000/svg" width="1440" height="1760" viewBox="0 0 1440 1760" role="img">
+  <title>Sage Active: overall Spain e-invoicing flow and components</title>
+  <desc>An onboarding-style process diagram with SXS and certificate integration prerequisites, independent sending and receiving flows, and later Spain reporting. ES labels mark Spain-specific behaviour. Component reuse remains subject to qualification.</desc>
+  <rect width="1440" height="1760" fill="#FFFFFF" />
+  <text font-family="Arial, sans-serif" font-size="28" text-anchor="start" fill="#222222" font-weight="normal" x="28" y="39">Sage Active — Spain process and components</text>
+  <text font-family="Arial, sans-serif" font-size="18" text-anchor="start" fill="#222222" font-weight="normal" x="28" y="74">Sage Active helps a business send, receive and track e-invoices through its chosen platforms.</text>
+  <text font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#222222" font-weight="normal" x="28" y="111">Read the box titles first: Set up → Send or receive → Track results → Report when required.</text>
+  <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="143">SXS: business ID · Connections Service: certificates · DTS: file conversion · Connectors: platform links · SPFE: Spain public platform</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#555555" font-weight="normal" x="28" y="170">Then compare: green FR = supplied France pattern · blue ES = Spain change · Solid: normal steps · Dashed: selected or conditional work</text>
+  <a href="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md#platform-onboarding-and-certificate-reuse">
+    <path stroke-width="1.5" d="M40,380 H320 L340,400 V490 H40 Z M320,380 V400 H340" fill="#FAFAFA" stroke="#888888" />
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="58" y="408">EXAMPLE · TWO PLATFORMS</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="58" y="434">Send through platform A.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="58" y="455">Receive through platform B.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="58" y="476">Set up each platform separately.</text>
+  </a>
+  <a href="../../specs/error-handling/SPEC-SEI-048-shared-error-handling-and-operational-support.md">
+    <path stroke-width="1.5" d="M1050,1240 H1380 L1400,1260 V1380 H1050 Z M1380,1240 V1260 H1400" fill="#FAFAFA" stroke="#888888" />
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="1068" y="1268">IF SOMETHING FAILS</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="1068" y="1294">Keep successful results.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="1068" y="1315">Show the next step and responsible team.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#444444" font-weight="normal" x="1068" y="1336">Check unknown results before trying again.</text>
+  </a>
+  <path d="M 390,310 L 470,310" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M470,310 L462.0,306.0 L462.0,314.0 Z" fill="#555555" />
+  <path d="M 1050,310 L 970,310" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M970,310 L978.0,314.0 L978.0,306.0 Z" fill="#555555" />
+  <path d="M 720,370 L 720,450 L 360,450 L 360,540" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M360,540 L364.0,532.0 L356.0,532.0 Z" fill="#555555" />
+  <path d="M 720,370 L 720,450 L 1105,450 L 1105,540" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M1105,540 L1109.0,532.0 L1101.0,532.0 Z" fill="#555555" />
+  <path d="M 360,660 L 360,760" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M360,760 L364.0,752.0 L356.0,752.0 Z" fill="#555555" />
+  <path d="M 1105,660 L 1105,760" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M1105,760 L1109.0,752.0 L1101.0,752.0 Z" fill="#555555" />
+  <path d="M 360,925 L 360,995 L 720,995 L 720,1050" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M720,1050 L724.0,1042.0 L716.0,1042.0 Z" fill="#555555" />
+  <path d="M 1105,925 L 1105,995 L 720,995 L 720,1050" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M720,1050 L724.0,1042.0 L716.0,1042.0 Z" fill="#555555" />
+  <path d="M 720,1170 L 720,1240" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M720,1240 L724.0,1232.0 L716.0,1232.0 Z" fill="#555555" />
+  <path d="M 390,1300 L 470,1300" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M470,1300 L462.0,1296.0 L462.0,1304.0 Z" fill="#555555" />
+  <path d="M 970,1110 L 1010,1110 L 1010,1430 L 720,1430 L 720,1480" fill="none" stroke="#555555" stroke-width="1.8" stroke-dasharray="6 4" />
+  <path d="M720,1480 L724.0,1472.0 L716.0,1472.0 Z" fill="#555555" />
+  <path d="M 720,1380 L 720,1480" fill="none" stroke="#555555" stroke-width="1.8" />
+  <path d="M720,1480 L724.0,1472.0 L716.0,1472.0 Z" fill="#555555" />
+  <a aria-label="SXS · BUSINESS IDENTIFICATION: Identify the business in Sage" href="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" id="sxs">
+    <title>SXS · BUSINESS IDENTIFICATION | Identify the business in Sage | Use its saved business ID (dataset ID). | ES: confirm NIF (tax ID) mapping</title>
+    <rect x="40" y="250" width="350" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="215.0" y="273">SXS · BUSINESS IDENTIFICATION</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="215.0" y="299">Identify the business in Sage</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="215.0" y="324">Use its saved business ID (dataset ID).</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="215.0" y="358">ES: confirm NIF (tax ID) mapping</text>
+  </a>
+  <a aria-label="E-INVOICE API / E-INVOICE SERVICE: Set up Spain e-invoicing" href="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" id="setup">
+    <title>E-INVOICE API / E-INVOICE SERVICE | Set up Spain e-invoicing | FR pattern: connect and check platform setup. | ES: several platforms; check NIF, permission and access. | Set up each chosen platform separately.</title>
+    <rect x="470" y="250" width="500" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="273">E-INVOICE API / E-INVOICE SERVICE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="720.0" y="299">Set up Spain e-invoicing</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="720.0" y="324">FR pattern: connect and check platform setup.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="720.0" y="343">ES: several platforms; check NIF, permission and access.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="358">Set up each chosen platform separately.</text>
+  </a>
+  <a aria-label="TAX API / CONNECTIONS SERVICE: Manage the certificate" href="../../specs/SPEC-SEI-001-certificate-management-solution-specification.md" id="certificate">
+    <title>TAX API / CONNECTIONS SERVICE | Manage the certificate | Shared: reuse certificate management. | ES: reuse where accepted; check each platform.</title>
+    <rect x="1050" y="250" width="350" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="1225.0" y="273">TAX API / CONNECTIONS SERVICE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="1225.0" y="299">Manage the certificate</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1225.0" y="324">Shared: reuse certificate management.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="1225.0" y="358">ES: reuse where accepted; check each platform.</text>
+  </a>
+  <a aria-label="SAGE ACTIVE + DTS / VALIDATION: Prepare and issue the invoice" href="../../specs/SPEC-SEI-015-invoice-creation-solution-specification.md" id="prepare">
+    <title>SAGE ACTIVE + DTS / VALIDATION | Prepare and issue the invoice | FR guide: UBL 2.1 or Factur-X. | ES change: Spain types, tax rules and public UBL 2.5 profile. | Sage Active issues; assess existing DTS for Spain conversion.</title>
+    <rect x="60" y="540" width="600" height="120" rx="8" fill="#E6F4F1" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="360.0" y="563">SAGE ACTIVE + DTS / VALIDATION</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="360.0" y="589">Prepare and issue the invoice</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="360.0" y="614">FR guide: UBL 2.1 or Factur-X.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="360.0" y="633">ES change: Spain types, tax rules and public UBL 2.5 profile.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="360.0" y="648">Sage Active issues; assess existing DTS for Spain conversion.</text>
+  </a>
+  <a aria-label="E-INVOICE SERVICE + CONNECTORS: Deliver the invoice and track the public copy" href="../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md" id="send">
+    <title>E-INVOICE SERVICE + CONNECTORS | Deliver the invoice and track the public copy | FR pattern: submit files and read processing results. | ES public: SPFE original; no extra public copy. | ES private: original to buyer + faithful public copy to SPFE. | ES: sender and recipient platforms may differ. | Proposed: one ready sender platform per invoice; no duplicate delivery.</title>
+    <rect x="60" y="760" width="600" height="165" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="360.0" y="783">E-INVOICE SERVICE + CONNECTORS</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="360.0" y="809">Deliver the invoice and track the public copy</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="360.0" y="834">FR pattern: submit files and read processing results.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="360.0" y="853">ES public: SPFE original; no extra public copy.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="360.0" y="872">ES private: original to buyer + faithful public copy to SPFE.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="360.0" y="891">ES: sender and recipient platforms may differ.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="360.0" y="913">Proposed: one ready sender platform per invoice; no duplicate delivery.</text>
+  </a>
+  <a aria-label="CONNECTORS + E-INVOICE SERVICE: Get invoices from connected platforms" href="../../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md" id="collect">
+    <title>CONNECTORS + E-INVOICE SERVICE | Get invoices from connected platforms | FR pattern: notifications, invoice list and file access. | ES: collect from configured receiving platforms. | Sending and receiving choices can differ.</title>
+    <rect x="810" y="540" width="590" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="1105.0" y="563">CONNECTORS + E-INVOICE SERVICE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="1105.0" y="589">Get invoices from connected platforms</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="1105.0" y="614">FR pattern: notifications, invoice list and file access.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="1105.0" y="633">ES: collect from configured receiving platforms.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="1105.0" y="648">Sending and receiving choices can differ.</text>
+  </a>
+  <a aria-label="E-INVOICE SERVICE + DTS → SAGE ACTIVE: Keep original files and import the invoice" href="../../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md" id="import">
+    <title>E-INVOICE SERVICE + DTS → SAGE ACTIVE | Keep original files and import the invoice | FR pattern: use existing file-access capabilities. | ES change: distinguish original and faithful public copy. | Convert if needed; Sage Active controls import. | Link proven copies to one invoice; recover missing originals.</title>
+    <rect x="810" y="760" width="590" height="165" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="1105.0" y="783">E-INVOICE SERVICE + DTS → SAGE ACTIVE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="1105.0" y="809">Keep original files and import the invoice</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="1105.0" y="834">FR pattern: use existing file-access capabilities.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="1105.0" y="853">ES change: distinguish original and faithful public copy.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="1105.0" y="872">Convert if needed; Sage Active controls import.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="1105.0" y="913">Link proven copies to one invoice; recover missing originals.</text>
+  </a>
+  <a aria-label="E-INVOICE SERVICE: Save results and invoice updates" href="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" id="history">
+    <title>E-INVOICE SERVICE | Save results and invoice updates | FR pattern: invoice status updates and history. | ES: keep the source platform and separate copy / report results. | Keep successful actions when another action fails.</title>
+    <rect x="470" y="1050" width="500" height="120" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="1073">E-INVOICE SERVICE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="720.0" y="1099">Save results and invoice updates</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="720.0" y="1124">FR pattern: invoice status updates and history.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="720.0" y="1143">ES: keep the source platform and separate copy / report results.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="1158">Keep successful actions when another action fails.</text>
+  </a>
+  <a aria-label="SAGE ACTIVE: Record a decision or payment" href="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" id="businessfact">
+    <title>SAGE ACTIVE | Record a decision or payment | Shared: record what happened. | ES: apply buyer / seller reporting rules.</title>
+    <rect x="40" y="1240" width="350" height="120" rx="8" fill="#E6F4F1" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="215.0" y="1263">SAGE ACTIVE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="215.0" y="1289">Record a decision or payment</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="215.0" y="1314">Shared: record what happened.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="215.0" y="1348">ES: apply buyer / seller reporting rules.</text>
+  </a>
+  <a aria-label="E-INVOICE SERVICE + DTS / CONNECTORS: Send Spain reports when required" href="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" id="report">
+    <title>E-INVOICE SERVICE + DTS / CONNECTORS | Send Spain reports when required | FR pattern: assess the existing status-change API. | ES: payment, rejection, collection and non-payment reports. | Check party, permission and each destination result.</title>
+    <rect x="470" y="1240" width="500" height="140" rx="8" fill="#F0EBFA" stroke="#333333" stroke-width="1.5" stroke-dasharray="6 4" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="1263">E-INVOICE SERVICE + DTS / CONNECTORS</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="720.0" y="1289">Send Spain reports when required</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#24634D" font-weight="normal" x="720.0" y="1314">FR pattern: assess the existing status-change API.</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#245C7A" font-weight="normal" x="720.0" y="1333">ES: payment, rejection, collection and non-payment reports.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="1368">Check party, permission and each destination result.</text>
+  </a>
+  <a aria-label="SAGE ACTIVE: View invoice, status and next action" href="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" id="result">
+    <title>SAGE ACTIVE | View invoice, status and next action | Shared experience: files, status and outstanding work. | Use Spain status meanings and report results.</title>
+    <rect x="470" y="1480" width="500" height="110" rx="50" fill="#E6F4F1" stroke="#333333" stroke-width="1.5" />
+    <text font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="1503">SAGE ACTIVE</text>
+    <text font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#222222" font-weight="normal" x="720.0" y="1529">View invoice, status and next action</text>
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#444444" font-weight="normal" x="720.0" y="1554">Shared experience: files, status and outstanding work.</text>
+    <text font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#555555" font-weight="normal" x="720.0" y="1578">Use Spain status meanings and report results.</text>
+  </a>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#222222" font-weight="normal" x="737" y="1208">When required</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#222222" font-weight="normal" x="1030" y="1198">No report needed</text>
+  <text font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#444444" font-weight="normal" x="40" y="195">Before use: Sage Active integrates SXS and Tax API / Connections Service. Reuse existing integrations where suitable.</text>
+  <text font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#555555" font-weight="normal" x="60" y="510">SENDING</text>
+  <text font-family="Arial, sans-serif" font-size="16" text-anchor="start" fill="#555555" font-weight="normal" x="810" y="510">RECEIVING</text>
+  <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#555555" font-weight="normal" x="810" y="413">Sending and receiving are separate journeys.</text>
+  <a href="../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md">
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#245C7A" font-weight="normal" x="40" y="1630">Correct / cancel an invoice</text>
+  </a>
+  <a href="../../prds/PRD-SEI-246-spain-invoice-preparation-and-outbound-flow.md#transitional-pdf-product-rule">
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#245C7A" font-weight="normal" x="510" y="1630">PDF to the recipient, where required</text>
+  </a>
+  <a href="../../specs/offboarding/SPEC-SEI-032-customer-offboarding-logical-feature-specification.md">
+    <text font-family="Arial, sans-serif" font-size="14" text-anchor="start" fill="#245C7A" font-weight="normal" x="1010" y="1630">Change platform / stop a service</text>
+  </a>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1670">FR patterns come from supplied documentation. Confirm actual Spain API support, DTS mappings, rules and provider responsibilities.</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1693">Public copy = faithful UBL copy sent to SPFE for private exchange. Qualify the provider copy capability; Sage operator duties apply separately.</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1716">SPFE = Spain public e-invoicing platform. DTS = Document Transformation Service. Keep Spain rules separate from France rules.</text>
+  <text font-family="Arial, sans-serif" font-size="13" text-anchor="start" fill="#444444" font-weight="normal" x="28" y="1739">Linked specs retain detailed journeys and source limits. Reviewed local PRE baseline: 23 November 2026. No live product audit is implied.</text>
+</svg>

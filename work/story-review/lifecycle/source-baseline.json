@@ -1,0 +1,17 @@
+{
+  "captured_on": "2026-11-30T10:15:50.174Z",
+  "git_revision": "687a1a4b4d870a5d94500c5c0cd0d894a260d4d0",
+  "note": "Content hashes include current uncommitted files. This is an initial review baseline, not approval or a clean-Git claim.",
+  "files": {
+    "outputs/erp-domain-services-b814540b/erp-use-cases-concise-domain-service-mapping.csv": "7859568b7517652edc4e3533d58f7f8e0a4912c1cb4d9ab879b570e9a4af7ed6",
+    "specs/invoice-lifecycle/SPEC-SEI-028-invoice-lifecycle-solution-summary.md": "69f874ac2475c2e73325a3c431612546e955a7b25610ab5060d63d2e626d9ab6",
+    "specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md": "4a726b801bcaee0b59868c3f31189de331c34125b09a8deb4b6c6341cb6f8cdc",
+    "specs/invoice-lifecycle/SPEC-SEI-030-invoice-lifecycle-sequence-and-reuse-assessment.md": "da3f17572a25fbb64bf0fc4796246341d12cdf4c59d659f100600cae4f132ee8",
+    "specs/invoice-lifecycle/api-reference/SPEC-SEI-041-existing-e-invoice-lifecycle-api-reference.md": "baee1193d79e8d066a5c36efee0632ce99e67f74e72a40b0b54fbaf83864f59e",
+    "context/GLO-SEI-001-e-invoicing-terminology.md": "c9221cbccabf68d09b03430efb5b51c22edf60bc6c115d5fcf428da8a593c053",
+    "context/RES-SEI-002-spain-public-platform-technical-evidence.md": "3ee7c1c8808074f18abd5ac6d5bde0104860635ec677fb4e1f58fb8b29be6448",
+    "assets/regulatory/spain/spfe/source-manifest.json": "426448c7752fad4cd78d3b10a4866f346f80361e72687b06093f9bad17d829db",
+    "context/WSDL servicios web - PRE_23_11_26/CustomerInvoiceEvents.wsdl": "69fe0e5ca0f21670a2188e97e91545eb4ee40ee01e5c66a8f50692378c32fa92",
+    "context/WSDL servicios web - PRE_23_11_26/SupplierInvoiceEvents.wsdl": "1eeb0c8886c6c5171948e607480e184f1835dc03ae82c9454215fa848cf77262"
+  }
+}
