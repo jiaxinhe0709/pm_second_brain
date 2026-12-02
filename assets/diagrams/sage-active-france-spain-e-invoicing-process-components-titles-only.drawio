@@ -1,0 +1,160 @@
+<mxfile host="65bd71144e">
+    <diagram id="sage-active-france-spain-e-invoicing-process-components" name="Spain process — titles only">
+        <mxGraphModel dx="1953" dy="1605" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1760" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=28;fontColor=#222222;" value="Sage Active — Spain process and components" vertex="1">
+                    <mxGeometry height="38" width="1387" x="28" y="11" as="geometry"/>
+                </mxCell>
+                <object link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md#platform-onboarding-and-certificate-reuse" label="EXAMPLE · TWO PLATFORMS" id="multiplatform">
+                    <mxCell parent="1" style="shape=note;size=20;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontSize=14;fillColor=#FAFAFA;strokeColor=#888888;" vertex="1">
+                        <mxGeometry height="110" width="300" x="40" y="380" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/error-handling/SPEC-SEI-048-shared-error-handling-and-operational-support.md" label="IF SOMETHING FAILS" id="recovery">
+                    <mxCell parent="1" style="shape=note;size=20;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=16;fontSize=14;fillColor=#FAFAFA;strokeColor=#888888;" vertex="1">
+                        <mxGeometry height="140" width="350" x="1050" y="1240" as="geometry"/>
+                    </mxCell>
+                </object>
+                <mxCell id="edge-0" edge="1" parent="1" source="sxs" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" target="setup">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-1" edge="1" parent="1" source="certificate" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;dashed=1;" target="setup">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-2" edge="1" parent="1" source="setup" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;" target="prepare">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="720" y="450"/>
+                            <mxPoint x="360" y="450"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-3" edge="1" parent="1" source="setup" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;" target="collect">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="720" y="450"/>
+                            <mxPoint x="1105" y="450"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-4" edge="1" parent="1" source="prepare" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="send">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-5" edge="1" parent="1" source="collect" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="import">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-6" edge="1" parent="1" source="send" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="history">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="360" y="995"/>
+                            <mxPoint x="720" y="995"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-7" edge="1" parent="1" source="import" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="history">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1105" y="995"/>
+                            <mxPoint x="720" y="995"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-8" edge="1" parent="1" source="history" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;dashed=1;" target="report">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-9" edge="1" parent="1" source="businessfact" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.42857142857142855;dashed=1;" target="report">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-10" edge="1" parent="1" source="history" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=1.0;exitY=0.5;entryX=0.5;entryY=0.0;dashed=1;" target="result">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1010" y="1110"/>
+                            <mxPoint x="1010" y="1430"/>
+                            <mxPoint x="720" y="1430"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="edge-11" edge="1" parent="1" source="report" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#555555;strokeWidth=1.8;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" target="result">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points"/>
+                    </mxGeometry>
+                </mxCell>
+                <object link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" label="Identify the business in Sage" id="sxs">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="350" x="40" y="250" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/onboarding-and-connectivity/SPEC-SEI-038-customer-onboarding-and-connectivity-logical-feature-specification.md" label="Set up Spain e-invoicing" id="setup">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="500" x="470" y="250" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/SPEC-SEI-001-certificate-management-solution-specification.md" label="Manage the certificate" id="certificate">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;dashed=1;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="350" x="1050" y="250" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/SPEC-SEI-015-invoice-creation-solution-specification.md" label="Prepare and issue the invoice" id="prepare">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="600" x="60" y="540" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md" label="Deliver the invoice and track the public copy" id="send">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="165" width="600" x="60" y="760" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md" label="Get invoices from connected platforms" id="collect">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="590" x="810" y="540" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md" label="Keep original files and import the invoice" id="import">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="165" width="590" x="810" y="760" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="Save results and invoice updates" id="history">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="500" x="470" y="1050" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="Record a decision or payment" id="businessfact">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="120" width="350" x="40" y="1240" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="Send Spain reports when required" id="report">
+                    <mxCell parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#F0EBFA;strokeColor=#333333;strokeWidth=1.5;spacing=8;dashed=1;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="140" width="500" x="470" y="1240" as="geometry"/>
+                    </mxCell>
+                </object>
+                <object link="../../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md" label="View invoice, status and next action" id="result">
+                    <mxCell parent="1" style="rounded=1;arcSize=80;whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fillColor=#E6F4F1;strokeColor=#333333;strokeWidth=1.5;spacing=8;fontFamily=Arial;fontSize=18;" vertex="1">
+                        <mxGeometry height="110" width="500" x="470" y="1480" as="geometry"/>
+                    </mxCell>
+                </object>
+                <mxCell id="send-heading" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#555555;" value="SENDING" vertex="1">
+                    <mxGeometry height="26" width="1355" x="60" y="494" as="geometry"/>
+                </mxCell>
+                <mxCell id="receive-heading" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#555555;" value="RECEIVING" vertex="1">
+                    <mxGeometry height="26" width="605" x="810" y="494" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

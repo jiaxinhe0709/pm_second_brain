@@ -461,11 +461,11 @@ What normal and peak batch sizes must we support at month end?</p>
 <details><summary>How to update this view</summary><p>Edit the source table, then run <code>python3 tools/render_onboarding_question_log.py</code>.</p></details>
 <article id="onb-q31-1">
 <h3>Q31.1. Company and dataset</h3>
-<span class="badge open">Open</span>
-<p class="question">Does one dataset represent one company and NIF, several business locations, or another relationship? Can the same NIF be registered through two datasets on the same platform, one for sending and one for receiving? Confirm the permitted business arrangement and access separation.</p>
-<p class="answer"><strong>Current understanding:</strong> The ERP identifies the selected company, its dataset and its NIF. The current API scopes address uniqueness to dataset and platform; this is separate from the permitted business arrangement.</p>
-<p class="evidence"><strong>Decision or evidence:</strong> Original discussion: 18 November, <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r1">R1</a>. José added the same-platform/two-dataset question at 09:08 on 1 December; see <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r8">R8</a>. Example: <code>NIF-DEMO-01</code>, Provider A, <code>DS-001-SEND</code> and <code>DS-001-RECEIVE</code>. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r5">R5</a> establishes API uniqueness scope, not the approved ERP/provider business policy. No answer to this added question is recorded here.</p>
-<p class="followup"><strong>Suggested owner and next action:</strong> ERP/Product and Architecture: confirm the allowed arrangement. Identity and E-Invoice/Provider Integration: verify per-dataset authority and provider constraints.</p>
+<span class="badge partial">Partly answered</span>
+<p class="question">Which dataset/NIF combinations and sending/receiving roles are permitted on the same platform? Confirm access separation and provider constraints. Other company/location relationships also need ERP evidence.</p>
+<p class="answer"><strong>Current understanding:</strong> A single Sage 50 setup uses one dataset for sending and receiving. Different products or installations can require several datasets for the same business NIF.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> Nestor explained the single Sage 50 case; Sharon raised accountant/client products; Ronald and José retained the multiple-product or installation case. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r13">R13</a>, 25:40–29:46. This partly answers José&#x27;s original question, <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r8">R8</a>. A suggested registration key was not an agreed schema. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r5">R5</a> establishes API uniqueness scope, not the full business policy.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> ERP/Product and Architecture: document the permitted arrangements. Identity and E-Invoice/Provider Integration: verify authority for each dataset and provider constraints. Owner and date not assigned in the meeting.</p>
 <p class="details"><strong>Affected specs or diagrams:</strong> SPEC038 business identity; SPEC039 GAP-01/02; shared-prerequisites diagram.</p>
 <p class="evidence"><a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#q31-1">Source entry Q31.1</a></p>
 </article>
@@ -551,21 +551,21 @@ What normal and peak batch sizes must we support at month end?</p>
 </article>
 <article id="onb-q08-1">
 <h3>Q08.1. Set up an account with a private platform</h3>
-<span class="badge open">Open</span>
-<p class="question">For each provider, what must the customer do, what access details are needed, and how do we know setup is complete? What happens if setup stops or fails?</p>
-<p class="answer"><strong>Current understanding:</strong> Each provider may use a website, an API, a manual process or a combination. Having a provider account does not mean Sage is connected to it.</p>
-<p class="evidence"><strong>Decision or evidence:</strong> ONB-05 already separates the provider account from the Sage connection. Each provider process still needs checking. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r1">R1</a></p>
-<p class="followup"><strong>Suggested owner and next action:</strong> Provider Integration and Product teams: confirm each provider process with Architecture and Engineering.</p>
+<span class="badge partial">Partly answered</span>
+<p class="question">For each selected provider, how do we confirm the correct business account and requested functions? What customer authorisation is needed, and what happens if linking stops or fails?</p>
+<p class="answer"><strong>Current understanding:</strong> Initial private-provider onboarding starts with an existing provider account. Contracting and provider registration take place outside the Sage application. Having an account does not itself confirm Sage access.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> Ronald proposed the initial scope; the room and Xavier agreed. Sage links the business after the provider recognises it. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r13">R13</a>, 12:07–14:44; S03. This settles where initial provider registration takes place. Provider-specific access and completion evidence remain open.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> Provider Integration and Product: confirm account recognition, access and recovery with each provider. Named owner and date not assigned in the meeting.</p>
 <p class="details"><strong>Affected specs or diagrams:</strong> SPEC038 ONB-05; SPEC039 GAP-02/06/08; private-setup diagram.</p>
 <p class="evidence"><a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#q08-1">Source entry Q08.1</a></p>
 </article>
 <article id="onb-q08-2">
 <h3>Q08.2. Extra setup fields for a private platform</h3>
-<span class="badge open">Open</span>
-<p class="question">Which fields are required? Which saved values can we reuse, and which must the customer enter? Flag this in the diagram. Confirm the fields against the provider API or setup instructions.</p>
-<p class="answer"><strong>Current understanding:</strong> A private platform may need extra or different setup fields compared with SPFE. Check each provider separately.</p>
-<p class="evidence"><strong>Decision or evidence:</strong> Suggested on 19 November for Architecture and Engineering review. No specific fields or diagram changes are approved here. PROPOSAL: See <a href="../specs/provider-connectors/SPEC-SEI-046-provider-connector-api-sequences-and-reuse-assessment.md#private-platforms-integrating-as-connectors">SPEC-SEI-046 — Private platforms integrating as connectors</a>: connector credentials and dataset permissions remain OPEN.</p>
-<p class="followup"><strong>Suggested owner and next action:</strong> Architecture, Engineering and Provider Integration teams: confirm the fields and the setup step that uses them.</p>
+<span class="badge partial">Partly answered</span>
+<p class="question">Which customer inputs and authorisations does each provider require, for what purpose? Which values can be reused? Confirm the provider contract and supported Connections Service operations before finalising fields or diagrams.</p>
+<p class="answer"><strong>Current understanding:</strong> Working direction: distinguish Sage-to-provider authentication from credentials needed for customer actions. Collect extra customer inputs only where the provider requires them. Connections Service is intended to hold required credentials.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> Ronald and José described the authentication direction, 3:32–10:46; José confirmed Connections Service in response to Nestor, 14:52–15:18. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r13">R13</a>. The exact provider requirements and fields remain open. A reported B2B Router customer-certificate use does not establish certificate API authentication. See S03 and <a href="../specs/provider-connectors/SPEC-SEI-046-provider-connector-api-sequences-and-reuse-assessment.md#private-platforms-integrating-as-connectors">SPEC046 connector assessment</a>.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> Architecture, Engineering and Provider Integration: obtain each provider contract and confirm inputs, credential purpose and implementation support. Named owner and date not assigned in the meeting.</p>
 <p class="details"><strong>Affected specs or diagrams:</strong> SPEC038 ONB-05; SPEC039 GAP-02/08; private-setup diagram.</p>
 <p class="evidence"><a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#q08-2">Source entry Q08.2</a></p>
 </article>
