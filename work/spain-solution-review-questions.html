@@ -12,7 +12,7 @@ body{font:16px/1.55 system-ui,sans-serif;color:#222;margin:0;background:#f5f5f5}
 <h1>Spain e-invoicing questions and decisions</h1>
 <p class="intro">Keep each question as a record. Strike through an answered question and record the decision below it. Keep remaining questions and work visible.</p>
 <p class="notice"><strong>Onboarding topic log:</strong> <a href="#onboarding-topic-log">11 detailed follow-ups from the 18–19 November discussion</a> are generated from <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md">NOTE-SEI-001</a>. Record their answers and decisions in that source table. Existing workshop IDs, answers and counts below are retained.</p>
-<p class="notice"><strong>20 November topic inputs:</strong> <a href="#sending-topic-log">Sending — 11 detailed entries</a> covers ERP batching, SPFE remittances, certificate/timing choices, limits, accountant work, errors/results and private-platform signing. <a href="#receiving-topic-log">Receiving — 2 detailed entries</a> records deduplication before ERP handoff and original-file preservation. These sections are generated from their canonical topic tables; they do not close existing workshop questions.</p>
+<p class="notice"><strong>Topic question registers:</strong> <a href="#sending-topic-log">Sending — 14 detailed entries</a> covers ERP batching, SPFE remittances, certificate/timing choices, limits, accountant work, errors/results and private-platform signing. <a href="#receiving-topic-log">Receiving — 2 detailed entries</a> records deduplication before ERP handoff and original-file preservation. These sections are generated from their canonical topic tables; they do not close existing workshop questions.</p>
 <p>The earlier source review was on <strong>16 October 2026</strong>. The supplied meeting recap was compared with this list on <strong>22 October 2026</strong>. RD238 Article 6 and the PDF transition, and SPFE-S02 Articles 3–5, were also checked against the live BOE texts on 22 October. Other earlier source checks are unchanged.</p>
 <p class="notice"><strong>Confirmed answers:</strong> The user confirmed <a href="#q26">Q26 PDF</a>, <a href="#q11">Q11 directory direction</a> and <a href="#q27">Q27 connection strategy</a>, and clarified <a href="#q15">Q15 separate platform views</a>, on 22 October 2026. Their questions are struck through and retained. Each decision has its own follow-up. The combined invoice view under Q15 is still a local Product question. <a href="#q28">Q28 optional statuses</a>, <a href="#q29">Q29 accountant setup</a> and <a href="#q30">Q30 batch sending</a> remain open. <a href="#USER-01">User confirmation</a> · <a href="#MEETING-01">Original recap and limits</a>.</p>
 <p class="counts">30 retained entries: 4 decisions recorded · 9 partly answered · 8 draft answers · 9 with no answer yet.</p>
@@ -462,10 +462,10 @@ What normal and peak batch sizes must we support at month end?</p>
 <article id="onb-q31-1">
 <h3>Q31.1. Company and dataset</h3>
 <span class="badge open">Open</span>
-<p class="question">Does one dataset represent one company and NIF, several business locations, or something else? The ERP team must explain this relationship. The API teams must check that their systems support it.</p>
-<p class="answer"><strong>Current understanding:</strong> The ERP identifies the selected company, its dataset and its NIF.</p>
-<p class="evidence"><strong>Decision or evidence:</strong> Discussed on 18 November. The relationship is not agreed. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r1">R1</a></p>
-<p class="followup"><strong>Suggested owner and next action:</strong> ERP and Product teams: provide examples. Ask Identity and E-Invoice teams to check them.</p>
+<p class="question">Does one dataset represent one company and NIF, several business locations, or another relationship? Can the same NIF be registered through two datasets on the same platform, one for sending and one for receiving? Confirm the permitted business arrangement and access separation.</p>
+<p class="answer"><strong>Current understanding:</strong> The ERP identifies the selected company, its dataset and its NIF. The current API scopes address uniqueness to dataset and platform; this is separate from the permitted business arrangement.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> Original discussion: 18 November, <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r1">R1</a>. José added the same-platform/two-dataset question at 09:08 on 1 December; see <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r8">R8</a>. Example: <code>NIF-DEMO-01</code>, Provider A, <code>DS-001-SEND</code> and <code>DS-001-RECEIVE</code>. <a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#r5">R5</a> establishes API uniqueness scope, not the approved ERP/provider business policy. No answer to this added question is recorded here.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> ERP/Product and Architecture: confirm the allowed arrangement. Identity and E-Invoice/Provider Integration: verify per-dataset authority and provider constraints.</p>
 <p class="details"><strong>Affected specs or diagrams:</strong> SPEC038 business identity; SPEC039 GAP-01/02; shared-prerequisites diagram.</p>
 <p class="evidence"><a href="../specs/onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#q31-1">Source entry Q31.1</a></p>
 </article>
@@ -572,11 +572,12 @@ What normal and peak batch sizes must we support at month end?</p>
 </section>
 <!-- onboarding-topic-log:end -->
 
+<p class="notice"><strong>Sending deep dive — 1 December 2026:</strong> Use the <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#sending-deep-dive-agenda">nine-case question table with Excel references</a>. The product generates the UBL; our capability provides the sending channel. Q30.9–Q30.11 now cover duplicate requests, the ready-file handoff and accepted files. Generation and templates remain upstream. For sender choice, use current SPEC023 OUT-10; Q33 retains earlier workshop wording. The linked preparation specs and diagrams still need alignment to this clarified channel scope.</p>
 <!-- sending-topic-log:start -->
 <section id="sending-topic-log" aria-labelledby="sending-topic-heading">
 <h2 id="sending-topic-heading">Sending question and decision log</h2>
 <p>Read the <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md">sending source table — NOTE-SEI-002</a>. This view shows the questions and answers from that table.</p>
-<p>These 11 entries add detail to Q06, Q20 and Q30. They are counted separately from the original workshop questions. The owner column suggests who to ask. An agreed decision does not mean the software is built or tested.</p>
+<p>These 14 entries add detail to Q06, Q20 and Q30. They are counted separately from the original workshop questions. The owner column suggests who to ask. An agreed decision does not mean the software is built or tested.</p>
 <details><summary>How to update this view</summary><p>Edit the source table, then run <code>python3 tools/render_question_logs.py</code>.</p></details>
 <article id="snd-q30-1">
 <h3>Q30.1. Select several invoices and send a package to SPFE</h3>
@@ -630,12 +631,12 @@ What normal and peak batch sizes must we support at month end?</p>
 </article>
 <article id="snd-q30-6">
 <h3>Q30.6. When must the invoices reach SPFE?</h3>
-<span class="badge open">Open</span>
-<p class="question">Does the deadline start from creation, issue, delivery or another event? What must finish, by what time and in which timezone? What happens during an outage or if the customer submits late?</p>
-<p class="answer"><strong>Current understanding:</strong> Meeting input: submission must happen on the day the invoice is created. That deadline is not yet verified.</p>
-<p class="evidence"><strong>Decision or evidence:</strong> User input from 20 November. Spain Compliance must identify the applicable published rule before we set the deadline or customer scheduling options.</p>
-<p class="followup"><strong>Suggested owner and next action:</strong> Spain Compliance and Product teams: confirm the rule and exceptions. Operations must assess recovery.</p>
-<p class="details"><strong>Affected specs or diagrams:</strong> SPEC023 timing and recovery; SPEC024 SND-G02/06/07; scheduling/result flow.</p>
+<span class="badge partial">Partly answered</span>
+<p class="question">How will each ERP coordinate issuance and copy submission? Which evidence proves the boundary, and what happens after partial failure, an outage or an already-issued late submission? Resolve the meaning of Post under <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-10">Q30.10</a>.</p>
+<p class="answer"><strong>Current understanding:</strong> The 20 November input said submission on the day of creation. Final Article 4.1 instead requires the faithful public copy alongside issuance for qualifying private exchange.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s5">S5</a>, Article 4.1, establishes the copy timing; Article 5.7 has conditional technical-incident treatment. It does not establish a general end-of-day allowance or complete operating sequence. Public-original and copy paths need their own applicable rules.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> Spain Compliance, ERP Product and E-Invoice teams: qualify the sequence and evidence. Operations must qualify applicable outage recovery.</p>
+<p class="details"><strong>Affected specs or diagrams:</strong> SPEC023 OUT-06/OUT-Q03; SPEC024 SND-G02/06/07; scheduling/result flow.</p>
 <p class="evidence"><a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-6">Source entry Q30.6</a></p>
 </article>
 <article id="snd-q30-7">
@@ -658,13 +659,43 @@ What normal and peak batch sizes must we support at month end?</p>
 <p class="details"><strong>Affected specs or diagrams:</strong> SPEC043 response proposal; SPEC024 SND-G04/05; response and result-observation sequence.</p>
 <p class="evidence"><a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-8">Source entry Q30.8</a></p>
 </article>
-<article id="snd-q20-1">
-<h3>Q20.1. Explain errors from each stage to the ERP</h3>
+<article id="snd-q30-9">
+<h3>Q30.9. Automatic submission, duplicate requests and accepted work</h3>
 <span class="badge open">Open</span>
-<p class="question">What does each error code mean, and at which stage can it occur? What result, next action and responsible team should the ERP receive? How do we link an error to a whole package or one invoice?</p>
-<p class="answer"><strong>Current understanding:</strong> A draft error list exists. Review errors from request checks, file upload, conversion, signing, transmission and platform processing with the ERP teams.</p>
-<p class="evidence"><strong>Decision or evidence:</strong> Start with the <a href="../specs/SPEC-SEI-011-public-platform-connector-solution-specification.md#spfe-response-and-error-matrix">SPFE error table</a> and <a href="../specs/invoice-sending/SPEC-SEI-024-invoice-sending-sequence-and-reuse-assessment.md#34-fr-attempt-errors-and-annex-ii-handoff">France error analysis</a>. Neither is a complete shared error list.</p>
-<p class="followup"><strong>Suggested owner and next action:</strong> API, Integration and ERP teams: review the draft, fill the gaps and prepare a versioned ERP reference. It has not been shared externally.</p>
+<p class="question">Which stable invoice/request identity prevents overlap from creating another send? After acceptance, which settings stay bound to the request, and which authority or certificate checks must run again before dispatch?</p>
+<p class="answer"><strong>Current understanding:</strong> The product supplies ready UBL through manual or automatic submission. Generation and choice of invoices to submit remain upstream.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s8">S8</a> defines the sending-channel scope. <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s6">S6</a>, CII.7–9, identifies the automatic product journeys; it does not establish a scheduler inside our sending capability.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> ERP Product, API, Identity and Operations: agree duplicate-request handling, accepted-work behaviour and safe recovery; demonstrate manual/automatic overlap.</p>
+<p class="details"><strong>Affected specs or diagrams:</strong> SPEC023 OUT-08/10/12–15; SPEC024 SND-G04/06/07/09; SPEC050 ERR-SND-06.</p>
+<p class="evidence"><a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-9">Source entry Q30.9</a></p>
+</article>
+<article id="snd-q30-10">
+<h3>Q30.10. Hand over the completed product-generated UBL</h3>
+<span class="badge partial">Partly answered</span>
+<p class="question">What metadata, business identity, sender/recipient platform details and file references must accompany the UBL? Which acceptance checks apply, and what does the immediate response confirm?</p>
+<p class="answer"><strong>Current understanding:</strong> Jiaxin confirmed on 1 December that the product generates UBL and uses our sending capability as a channel between platforms.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> Generation ownership is settled by <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s8">S8</a>. File acceptance and the exact handoff contract remain open. Earlier draft-preparation proposals are outside this sending discussion. <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-6">Q30.6</a> retains the separate copy-timing question.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> ERP Product and API/Integration: qualify the ready-file handoff and response using the existing sending flow before proposing an interface change.</p>
+<p class="details"><strong>Affected specs or diagrams:</strong> SPEC043 file intake; SPEC024 SND-G01/03/04; earlier preparation passages need alignment to S8.</p>
+<p class="evidence"><a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-10">Source entry Q30.10</a></p>
+</article>
+<article id="snd-q30-11">
+<h3>Q30.11. Accept the supplied UBL profile and accompanying files</h3>
+<span class="badge partial">Partly answered</span>
+<p class="question">Which UBL profiles, file sizes and accompanying files are accepted by each selected provider? Which checks reject or hold a request? If a file is rejected, what issue and safe next action does the product receive?</p>
+<p class="answer"><strong>Current understanding:</strong> Product generation, including template choice, is upstream. The sending capability receives completed files for the selected route.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s8">S8</a> settles UBL generation ownership. <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s6">S6</a>, CII.3/6/9 and customer format settings, identifies product-side input variation. It does not require channel transformation or a DTS call. Actual accepted contracts still need qualification.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> API/Provider Integration with ERP Product and Validation: agree the accepted-file contract, limits, error responses and provider evidence.</p>
+<p class="details"><strong>Affected specs or diagrams:</strong> SPEC043 file handling; SPEC024 SND-G02/03/07/08; generation/template analysis remains upstream.</p>
+<p class="evidence"><a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-11">Source entry Q30.11</a></p>
+</article>
+<article id="snd-q20-1">
+<h3>Q20.1. Explain sending-stage errors to the product</h3>
+<span class="badge open">Open</span>
+<p class="question">What does each channel error mean and at which stage can it occur? What result, next action and responsible team should the product receive? How is an error linked to one request, package or invoice?</p>
+<p class="answer"><strong>Current understanding:</strong> Review errors from request checks, file acceptance/upload, any required signing, transmission and platform processing. UBL generation errors belong to the product before handoff.</p>
+<p class="evidence"><strong>Decision or evidence:</strong> Start with the <a href="../specs/SPEC-SEI-011-public-platform-connector-solution-specification.md#spfe-response-and-error-matrix">SPFE error table</a> and <a href="../specs/invoice-sending/SPEC-SEI-024-invoice-sending-sequence-and-reuse-assessment.md#34-fr-attempt-errors-and-annex-ii-handoff">France error analysis</a>. Neither is a complete shared error list. Apply the scope in <a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s8">S8</a>.</p>
+<p class="followup"><strong>Suggested owner and next action:</strong> API, Integration and ERP teams: map actual sending errors and prepare the product-facing reference. Confirm which acceptance checks the channel performs.</p>
 <p class="details"><strong>Affected specs or diagrams:</strong> SPEC043 response/notification/error proposal; SPEC024 SND-G04/05/07; error-return paths.</p>
 <p class="evidence"><a href="../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q20-1">Source entry Q20.1</a></p>
 </article>

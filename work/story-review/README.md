@@ -1,51 +1,55 @@
 # Phase 1 story review
 
-This is the master review list for **44 local drafts** across the five Phase 1 journeys. Each journey index connects:
+**Local API-scenario review pending.** Start with [the local review guide](outcomes/README.md#review-guide). The revised Contexts and scenarios have not been approved or pushed to Jira; existing issue links identify the last published stories.
+
+This is the master review entry point for **19 business-outcome stories** across the five Phase 1 journeys. Start with [the current outcome index](outcomes/README.md). The 44 original component drafts remain coverage inputs, not separate delivery stories.
 
 **Capability -> spec reference -> ERP cases -> applicable phase -> target version -> Jira ticket -> review status and open gates.**
 
-| Journey | Outcome | Drafts and detailed mappings |
+| Journey | Outcome | Current stories and coverage |
 |---|---|---|
-| Onboarding | A business can establish the required connection and authority. | [8 drafts](onboarding/README.md) |
-| Sending | A business can submit invoices and understand the result. | [11 drafts](sending/README.md) |
-| Receiving | A business can access received invoices and recover gaps. | [10 drafts](receiving/README.md) |
-| Lifecycle | A business can report and inspect applicable invoice outcomes. | [8 drafts](lifecycle/README.md) |
-| Offboarding | A business can stop future activity without losing required history. | [7 drafts](offboarding/README.md) |
+| Onboarding | A business can establish the required connection and authority. | [3 outcomes](outcomes/README.md#onboarding) |
+| Sending | A business can submit invoices and understand the result. | [5 outcomes](outcomes/README.md#sending) |
+| Receiving | A business can access received invoices and recover gaps. | [4 outcomes](outcomes/README.md#receiving) |
+| Lifecycle | A business can report and inspect applicable invoice outcomes. | [4 core outcomes](outcomes/README.md#lifecycle) |
+| Offboarding | A business can stop future activity without losing required history. | [3 outcomes](outcomes/README.md#offboarding) |
 
 ## Current scope
 
-Each story is a delivery candidate for review, not approved implementation scope. Some may merge, split, map to existing work or become a dependency or investigation. The list includes conditional candidates so unresolved requirements remain visible; it is not proof of complete ERP acceptance coverage or production readiness.
+Each outcome is a draft for delivery review, not approved implementation scope or proof of production readiness. Technical steps, normal failures and recovery are acceptance scenarios or engineering subtasks within the owning outcome. Cancellation, the PDF companion and derived-state rules retain their qualification gates. Optional seller reporting remains a separate gated local candidate, not committed core Lifecycle scope.
 
-All 44 drafts have been rewritten around concrete caller actions, defined API inputs/results and individual failure or recovery scenarios. [The API evidence baseline](api-contract-baseline.json) pins the three contracts at commit c2dfbd0, 30 November 2026. A feature-branch schema is not deployment evidence and does not close business, public-platform or country-rule decisions absent from that contract.
+The outcome drafts retain all acceptance scenarios, ERP references and open gates from the original 44 components, with optional seller reporting explicitly deferred. Shared environment and report-recovery checks remain in dependent outcomes. [The API evidence baseline](api-contract-baseline.json) pins the three contracts at commit c2dfbd0, 30 November 2026. A feature-branch schema is not deployment evidence and does not close business, public-platform or country-rule decisions absent from that contract.
 
-The earlier seven-target reuse preview has [separate authored descriptions](jira-descriptions/manifest.json). It is historical for Onboarding, Sending and Receiving: those journeys now have one Jira issue per draft. Do not apply their old consolidated descriptions. Source IDs remain internal traceability; existing Jira summaries were not renamed. The explicit Correct action has its own story, EIM-7007: prepare a separately numbered rectifying invoice and use normal sending without overwriting the original. The API does not define a separate correctInvoice operation.
+The earlier seven-target descriptions and individual-story receipts are historical. The current [outcome mapping](outcomes/README.md) is authoritative for delivery review. Source IDs remain internal traceability. All 19 Jira summaries now match their outcome titles using Journey - Action and outcome, with no draft or source-ID prefixes. The explicit Correct action remains EIM-7007: prepare a separately numbered rectifying invoice and use normal sending without overwriting the original. The API does not define a separate correctInvoice operation.
 
 All drafts cover Spain public-platform work within programme Phase 1. External private-provider integration is Phase 2; the Sage private platform is Phase 3. B2C, international B2B and B2G remain future scope candidates, not commitments in these stories. Existing B2G configuration must not be changed by domestic B2B setup.
 
-The approved individual-story batches are complete under EIM-6909: **8 Onboarding**, **11 Sending**, **10 Receiving** and **7 Offboarding** issues, each with one source-story owner. Onboarding reused EIM-6744 for address setup and EIM-6746 for certificates, and created EIM-7016-7021. Sending reused EIM-6745 for submission, kept EIM-6998/EIM-6999 unchanged, and created EIM-7000-7007. Receiving reused EIM-6747 for collection and EIM-6748 for UBL download, and created EIM-7008-7015. Offboarding created EIM-7022-7028. Existing issues received only Description/Epic Link changes. All 36 issues were read back as New in their respective batches; no workflow transitions or implementation approvals were applied. See [the current Jira mapping](../../.jira-story-review.local/reuse-preview/README.md).
+The approved consolidation is complete under EIM-6909: **3 Onboarding**, **5 Sending**, **4 Receiving**, **4 Lifecycle** and **3 Offboarding** outcomes. It retained 17 existing issues and created EIM-7029 for buyer payment and EIM-7030 for buyer-report correction. All 19 outcomes were read back as New with unique source ownership. After their coverage was verified, 21 absorbed issues were resolved as Duplicate, then permanently deleted with separate explicit approval and verified absent. The deletion batch verified all 19 retained outcomes unchanged. See [the verified Jira mapping and deleted-key table](../../.jira-story-review.local/reuse-preview/README.md).
 
-The source specs, ERP CSV, local draft status, source manifests and Confluence publication are unchanged. Actual keys are recorded in the current Jira mapping and separate ignored journals. Current receipts cover [Onboarding](../../.jira-story-review.local/individual-stories/onboarding/README.md), [Sending](../../.jira-story-review.local/individual-stories/sending/README.md), [Receiving](../../.jira-story-review.local/individual-stories/receiving/README.md) and [Offboarding](../../.jira-story-review.local/individual-stories/offboarding/README.md). The initial consolidated Sending receipt is historical. Only Lifecycle remains review-only.
+The source specs, ERP CSV, original component drafts, source manifests and Confluence publication are unchanged. New outcome drafts have new permanent IDs and remain draft with publication disabled. The separately approved naming update changed only Summary on 17 retained issues; two already matched. Descriptions, statuses, releases, Components and assignees were unchanged by that update. Only the previously approved duplicate issues changed status and resolution during consolidation. No implementation approval or Confluence publication was applied.
 
-The general review tools remain read-only. [The individual-story publisher](../../tools/jira-individual-stories.mjs) is restricted to Onboarding, Sending, Receiving or Offboarding, defaults to preview and requires a separate exact live confirmation for each. It creates and verifies missing issues before narrowing existing descriptions, journals each attempt, and stops after an uncertain result. It cannot publish Lifecycle. The original three-issue [Sending publisher](../../tools/jira-push-sending.mjs) is historical; do not use it to restore the earlier consolidation. No general all-story live publisher is enabled.
+The general review tools remain read-only. [The outcome consolidation tool](../../tools/jira-consolidate-outcomes.mjs) defaults to preview, uses the [explicit source grouping](../../config/jira-outcome-consolidation.json), and journals every approved write. It verifies all outcomes before duplicate resolution and stops after an uncertain result. Its offline --reports mode refreshes the current indexes from the completed journal. Earlier publishers and the seven-target plan must not be used to restore obsolete groupings.
 
 ## Jira dry run
 
 ```sh
 node tools/jira-story-review.mjs --offline
 node tools/jira-story-review.mjs --dry-run
-node tools/jira-reuse-preview.mjs --dry-run
-node --test tests/jira-story-review.test.mjs
+node tools/jira-consolidate-outcomes.mjs
+node --test tests/jira-consolidate-outcomes.test.mjs
 ```
 
-Offline mode previews all 44 summaries and Jira-formatted descriptions without contacting Jira. The authenticated dry run reads project fields and all visible EIM issues, not just the selected epic. It creates or updates nothing in Jira. Configuration is in [config/jira-story-review.json](../../config/jira-story-review.json); keep JIRA_PAT only in the local environment or ignored .env file, never in chat or tracked configuration.
+The original review tool still inspects the 44 component inputs; its output is not the current delivery grouping. The outcome tool previews or verifies the 19 retained outcomes. Authenticated previews read all visible EIM issues, not just the selected epic, and make no Jira writes. Configuration is in [config/jira-story-review.json](../../config/jira-story-review.json); keep JIRA_PAT only in the local environment or ignored .env file, never in chat or tracked configuration.
 
 Reports are generated under the Git-ignored `.jira-story-review.local/dry-run/` directory. README.md summarises matches; report.json holds proposed payloads and reasons. A separate local scope-review.md records the human review. Reports contain no PAT or raw existing-issue descriptions. They are local review artifacts, not canonical requirements or approval to publish.
 
-The initial 30 November scan reviewed 5,963 visible issues. It found no exact title/source-ID matches, but 23 drafts overlapped in scope with existing EIM-6744/6745/6746/6747/6748/6749/6758. Fourteen further drafts had possible/shared-work matches; seven had no automatic match. The four approved journeys resolved their mappings through fresh project-wide preflights. Lifecycle still requires duplicate review and explicit approval. Offboarding shares ERP case references with EIM-7015, but ending access and services is separate from historical invoice access. Current Jira Fix Versions differ from the supplied plan and remain unchanged. EIM-6876 also needs reconciliation with the spec set's API compatibility/status decisions.
+The initial scan reviewed 5,963 visible issues. The consolidation preflight reviewed 6,010 before any consolidation writes and checked current descriptions, protected fields and duplicate transitions. Offboarding shares ERP case references with EIM-7015, but ending services is separate from historical invoice access. Jira Fix Versions remain unchanged. EIM-6876 still needs reconciliation with the spec set's API compatibility/status decisions.
 
-The preview adds no short ID to Summary. Permanent source IDs support duplicate checks. The approved batches use description markers and local journals, not new Labels values or a new custom field. Remaining groups require their own explicit approval and a plan that accounts for already-published work. Title similarity alone, a single bulk request or a successful metadata read cannot guarantee duplicate-free creation.
+The preview adds no short ID to Summary. Permanent source IDs support duplicate checks. The approved batches use description markers and local journals, not new Labels values or a new custom field. Future changes require their own explicit approval and must account for the consolidated outcomes and Duplicate dispositions. Title similarity alone does not establish duplicate scope.
 
 ## Proposed Jira and release view
+
+The release groups and component IDs below preserve the earlier planning context. They are not additional active stories. Use the outcome index above for current story counts and roll up component coverage before agreeing release allocations.
 
 The 30 November screenshots clarify that **EIM-6909, Spain Connector: E-Invoicing**, is the current public-platform (SPFE) delivery epic. Keep it unchanged while the team confirms scope. Journey folders here are review groupings, not a request to create five new Jira epics.
 
@@ -197,7 +201,9 @@ No current draft moves into a future PPFE epic just because its design can be re
 
 When Sage itself operates the private platform, its operator obligations and service chain also need proof. Shared API reuse is not proof of operator readiness. B2C, international B2B and B2G remain future/unallocated scope, not automatic Phase 3 commitments. PPFE Component and Fix Version values must follow the actual delivery area; do not reuse Spain Connector releases by default.
 
-## All stories
+## Original Component Drafts
+
+These are unchanged coverage inputs, not the current delivery backlog. Some historical Jira references below now refer to deleted duplicates. Start with [the 19 current outcomes](outcomes/README.md) and the [deleted-key mapping](../../.jira-story-review.local/reuse-preview/README.md#absorbed-issues); use these inputs only for detailed traceability or requirement review.
 
 ### Onboarding: public access and recovery
 
@@ -314,12 +320,12 @@ Do not delete the baseline to silence change warnings. Until a reviewed baseline
 
 | Decision | Current position |
 |---|---|
-| Jira hierarchy | Onboarding, Sending, Receiving and Offboarding are assigned to EIM-6909; Lifecycle awaits approval |
+| Jira hierarchy | All 19 current outcomes are assigned to EIM-6909 |
 | Classification | No new Journey or Phase field; use clear titles, existing Components and Fix Versions |
 | Target releases | Local target versions remain unassigned; existing Jira Fix Versions were preserved and new issues have none |
-| Existing tickets | Four journey mappings are verified in the current Jira mapping; Lifecycle still needs reuse/split/create/defer decisions |
+| Existing tickets | All 19 outcomes are retained; 21 created duplicates were permanently deleted and verified absent, with local source mapping preserved |
 | Story size and ownership | Capture/checks, matching and Records work may split or map to existing implementation tickets |
 | Conditional acknowledgement | Qualification may conclude that R10 needs no implementation story |
-| Review/publish approval | Four journeys are in Jira as drafts for review; Lifecycle and Confluence publication need separate approval |
+| Review/publish approval | All five journeys are in Jira as outcome drafts for review; gated capabilities and Confluence publication still need separate approval |
 
 Keep story and duplicate review in this workflow. Implementing Jira writes is a separate approval step; the read-only dry run does not authorise a batch push. No Jira connection is needed to edit the local drafts.

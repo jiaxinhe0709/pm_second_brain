@@ -1,5 +1,53 @@
 <div id="spain-einvoice-complete-explorer" data-map-route="public" data-density="comfortable" data-show-notes="true" aria-label="Complete Spain e-invoicing product and journey explorer">
   <style>
+    #hub-view-ppfe { --flow-accent: var(--hub-green); }
+    #hub-view-ppfe h1 { font-size: 30px; letter-spacing: 0; }
+    #hub-view-ppfe h2 { font-size: 18px; letter-spacing: 0; }
+    #hub-view-ppfe .ppfe-controls { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+    #hub-view-ppfe .ppfe-controls label { flex: 1 1 220px; min-width: 0; }
+    #hub-view-ppfe .ppfe-network { display: grid; grid-template-columns: minmax(0,1fr) 70px minmax(0,1fr) 70px minmax(0,1fr); align-items: center; gap: 10px; padding: 20px 0; border-block: 1px solid var(--hub-line); }
+    #hub-view-ppfe .ppfe-actor { min-height: 120px; padding: 14px; border-left: 3px solid var(--hub-line); background: var(--hub-surface); overflow-wrap: anywhere; }
+    #hub-view-ppfe .ppfe-actor[data-active="true"] { border-color: var(--flow-accent); background: color-mix(in srgb, var(--flow-accent) 7%, var(--hub-surface)); }
+    #hub-view-ppfe .ppfe-actor strong, #hub-view-ppfe .ppfe-actor span { display: block; }
+    #hub-view-ppfe .ppfe-actor span { margin-top: 8px; color: var(--hub-secondary); font-size: 12px; line-height: 18px; }
+    #hub-view-ppfe .ppfe-link { text-align: center; color: var(--hub-green); font-size: 12px; overflow-wrap: anywhere; }
+    #hub-view-ppfe .ppfe-link b { display: block; font-size: 24px; font-weight: 400; }
+    #hub-view-ppfe .ppfe-workspace { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 24px; margin-top: 22px; }
+    #hub-view-ppfe .ppfe-steps { list-style: none; padding: 0; display: grid; align-content: start; gap: 4px; }
+    #hub-view-ppfe .ppfe-steps button { width: 100%; padding: 10px; min-height: 42px; text-align: left; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--hub-secondary); cursor: pointer; font-size: 13px; }
+    #hub-view-ppfe .ppfe-steps button[aria-current="step"] { border-color: var(--flow-accent); background: var(--hub-surface); color: var(--hub-text); font-weight: 600; }
+    #hub-view-ppfe .ppfe-detail { min-width: 0; }
+    #hub-view-ppfe .ppfe-detail > p { margin: 10px 0 16px; color: var(--hub-secondary); line-height: 1.6; font-size: 14px; }
+    #hub-view-ppfe .ppfe-states { margin: 0; }
+    #hub-view-ppfe .ppfe-states > div { display: grid; grid-template-columns: minmax(120px, .7fr) minmax(0,2fr); gap: 14px; border-top: 1px solid var(--hub-line-soft); padding: 11px 0; font-size: 13px; line-height: 20px; }
+    #hub-view-ppfe dt { color: var(--hub-secondary); }
+    #hub-view-ppfe dd { margin: 0; overflow-wrap: anywhere; }
+    #hub-view-ppfe .ppfe-navigation { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0; }
+    #hub-view-ppfe .ppfe-navigation span { margin-right: auto; font-size: 12px; color: var(--hub-secondary); }
+    #hub-view-ppfe .ppfe-contracts { margin-top: 22px; border-top: 1px solid var(--hub-line); padding-top: 16px; }
+    #hub-view-ppfe .ppfe-contracts p { margin-top: 10px; font-size: 13px; line-height: 20px; color: var(--hub-secondary); }
+    #hub-view-ppfe .ppfe-live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+    #hub-view-ppfe .ppfe-live-bar p { flex: 1 1 240px; color: var(--hub-secondary); font-size: 13px; line-height: 20px; }
+    #hub-view-ppfe #ppfe-play { min-width: 150px; }
+    #hub-view-ppfe .ppfe-events { margin-top: 22px; border-top: 1px solid var(--hub-line); padding-top: 16px; }
+    #hub-view-ppfe .ppfe-event-list { list-style: none; padding: 0; margin-top: 12px; }
+    #hub-view-ppfe .ppfe-event-list li { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--hub-line-soft); font-size: 13px; line-height: 20px; }
+    #hub-view-ppfe .ppfe-event-list li:last-child { border-left: 3px solid var(--hub-green); padding-left: 10px; background: color-mix(in srgb, var(--hub-green) 5%, transparent); }
+    #hub-view-ppfe .ppfe-event-list time { color: var(--hub-secondary); }
+    #hub-view-ppfe .ppfe-event-list strong, #hub-view-ppfe .ppfe-event-list span { display: block; overflow-wrap: anywhere; }
+    #hub-view-ppfe .ppfe-event-list span { color: var(--hub-secondary); }
+    #hub-view-ppfe .ppfe-event-list [data-route="mandatory"] { color: var(--hub-blue); }
+    #hub-view-ppfe .ppfe-rule-list { margin: 12px 0 0; }
+    #hub-view-ppfe .ppfe-rule-list > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--hub-line-soft); font-size: 13px; line-height: 20px; }
+    @media (max-width: 700px) { #hub-view-ppfe .ppfe-rule-list > div { grid-template-columns: minmax(0,1fr); gap: 4px; } }
+    @media (max-width: 700px) {
+      #hub-view-ppfe .ppfe-network { grid-template-columns: minmax(0,1fr); }
+      #hub-view-ppfe .ppfe-link b { transform: rotate(90deg); }
+      #hub-view-ppfe .ppfe-actor { min-height: 88px; }
+      #hub-view-ppfe .ppfe-workspace { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      #hub-view-ppfe .ppfe-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #hub-view-ppfe .ppfe-states > div { grid-template-columns: minmax(0,1fr); gap: 3px; }
+    }
     #spain-einvoice-complete-explorer {
       --hub-page: light-dark(#f6f7f8, #0d1013);
       --hub-surface: light-dark(#ffffff, #181c20);
@@ -644,6 +692,7 @@
       <button class="hub-nav-button" type="button" role="tab" aria-selected="false" aria-controls="hub-view-exchange" data-view="exchange">Invoice exchange</button>
       <button class="hub-nav-button" id="hub-tab-example" type="button" role="tab" aria-selected="false" aria-controls="hub-view-example" data-view="example">Multi-platform example</button>
       <button class="hub-nav-button" type="button" role="tab" aria-selected="false" aria-controls="hub-view-invoice-record" data-view="invoice-record">One invoice, two files</button>
+      <button class="hub-nav-button" type="button" role="tab" aria-selected="false" aria-controls="hub-view-ppfe" data-view="ppfe">PPFE lifecycle</button>
       <button class="hub-nav-button" type="button" role="tab" aria-selected="false" aria-controls="hub-view-switch" data-view="switch">Settings</button>
       <button class="hub-nav-button" type="button" role="tab" aria-selected="false" aria-controls="hub-view-fields" data-view="fields">Field catalogue</button>
     </nav>
@@ -1595,6 +1644,228 @@
         </div>
       </section>
 
+      <section class="hub-view" id="hub-view-ppfe" role="tabpanel" hidden>
+        <div class="hub-page-head"><div class="hub-page-copy"><p class="hub-kicker">Spain / invoice exchange routes / synthetic case</p><h1>One invoice. Separate delivery and reporting.</h1><p id="ppfe-route-description"></p></div></div>
+        <div class="ppfe-controls">
+          <label class="hub-field">Exchange route<select id="ppfe-route"><option value="private-private">PPFE to PPFE</option><option value="public-private">SPFE to PPFE</option><option value="private-public">PPFE to SPFE</option></select></label>
+          <label class="hub-field">Buyer journey<select id="ppfe-scenario"><option value="paid">Accept, then pay in full</option><option value="accepted">Accept, not yet paid</option><option value="rejected">Reject for a commercial reason</option></select></label>
+          <label class="hub-field">SPFE lifecycle report result<select id="ppfe-report-outcome"><option value="success">Admitted</option><option value="failure">Confirmed failure</option><option value="unknown">Timeout / outcome unknown</option></select></label>
+          <label class="hub-field">SPFE copy result<select id="ppfe-copy-outcome"><option value="success">Admitted</option><option value="failure">Rejected / correction needed</option></select></label>
+        </div>
+        <div class="ppfe-live-bar"><button class="hub-button" id="ppfe-play" type="button" aria-pressed="false" title="Play or pause the simulated lifecycle"><span id="ppfe-play-icon"><i data-lucide="play" aria-hidden="true"></i></span><span id="ppfe-pause-icon" hidden><i data-lucide="pause" aria-hidden="true"></i></span><span id="ppfe-play-label">Play journey</span></button><p id="ppfe-play-status" role="status">Simulation paused. No external requests are sent.</p></div>
+        <p class="hub-rule"><strong>Only defined reportable events go to SPFE, not every PPFE status.</strong> Buyer rejection and full effective payment are mandatory when the duty applies. Explicit acceptance and technical progress have no corresponding public lifecycle report. Issuer collection/non-payment reports are optional; report corrections are conditional.</p>
+        <div class="ppfe-network" id="ppfe-network" aria-label="Invoice exchange route">
+          <div class="ppfe-actor" id="ppfe-seller"><strong>Seller / PPFE A</strong><span>Olivo Supplies S.L.<br>Issues and sends the original.<br>Separate faithful-copy submission to SPFE.</span></div>
+          <div class="ppfe-link" id="ppfe-first-link"><b aria-hidden="true">&#8594;</b><span>Original A to B</span></div>
+          <div class="ppfe-actor" id="ppfe-buyer"><strong>Buyer / PPFE B</strong><span>Costa Retail S.L.<br>Receives the original.<br>Records buyer decisions and payment facts.</span></div>
+          <div class="ppfe-link" id="ppfe-second-link"><b aria-hidden="true">&#8594;</b><span>Applicable reports B to SPFE</span></div>
+          <div class="ppfe-actor" id="ppfe-public"><strong>Public platform / SPFE</strong><span>Copy arrives separately from A.<br>Receives applicable lifecycle reports.<br>Answers authorised status queries.</span></div>
+        </div>
+        <p class="hub-rule" id="ppfe-route-rule"></p>
+        <div class="ppfe-workspace">
+          <ol class="ppfe-steps" aria-label="Invoice lifecycle stages" id="ppfe-steps"></ol>
+          <div class="ppfe-detail">
+            <div role="status" aria-live="polite" aria-atomic="true"><p class="hub-kicker" id="ppfe-stage-number"></p><h2 id="ppfe-stage-title"></h2><p class="hub-rule" id="ppfe-stage-description"></p></div>
+            <dl class="ppfe-states" aria-label="Independent invoice and communication outcomes">
+              <div><dt>Business invoice</dt><dd id="ppfe-business"></dd></div>
+              <div><dt>Original delivery / buyer action</dt><dd id="ppfe-private"></dd></div>
+              <div><dt id="ppfe-public-file-label">Faithful copy / SPFE</dt><dd id="ppfe-copy"></dd></div>
+              <div><dt>Lifecycle reporting / SPFE</dt><dd id="ppfe-report"></dd></div>
+              <div><dt>Last SPFE observation</dt><dd id="ppfe-observation"></dd></div>
+              <div><dt>Next action / owner</dt><dd id="ppfe-next-owner"></dd></div>
+            </dl>
+            <div class="ppfe-navigation"><span id="ppfe-progress"></span><button class="hub-button is-secondary" id="ppfe-previous" type="button" title="Previous stage"><i data-lucide="arrow-left" aria-hidden="true"></i>Previous</button><button class="hub-button" id="ppfe-next" type="button">Next<i data-lucide="arrow-right" aria-hidden="true"></i></button><button class="hub-button is-secondary" id="ppfe-reset" type="button" title="Restart this journey"><i data-lucide="rotate-ccw" aria-hidden="true"></i>Restart</button></div>
+          </div>
+        </div>
+        <section class="ppfe-events" aria-labelledby="ppfe-events-title"><h2 id="ppfe-events-title">Live event feed / INV-123</h2><ol class="ppfe-event-list" id="ppfe-event-list" aria-label="Simulated events and their SPFE routing"></ol></section>
+        <details class="ppfe-contracts" open><summary>Which PPFE changes go to SPFE?</summary>
+          <dl class="ppfe-rule-list">
+            <div><dt>Uploaded, validated, transmitted</dt><dd>Processing / transport evidence. No corresponding SPFE lifecycle report. A faithful copy is required for qualifying private-only exchange, not when SPFE handles original issuance or interconnection.</dd></div>
+            <div><dt>Received, made available, viewed</dt><dd>Private delivery / access evidence. No corresponding SPFE lifecycle report. None establishes buyer acceptance or payment.</dd></div>
+            <div><dt>Buyer explicitly accepts</dt><dd>Private business decision. No explicit ACCEPT report in the reviewed SPFE set. Preserve it separately from public presumed acceptance.</dd></div>
+            <div><dt>Buyer makes a partial payment</dt><dd>Keep the payment fact and outstanding balance. Do not send PAYMENT for a partial payment; that public action requires full effective payment.</dd></div>
+            <div><dt>Buyer pays in full</dt><dd>Mandatory when applicable: recipient PAYMENT, with required dates and evidence. Apply the qualifying prepaid-invoice exception in SPEC029 section 5.1.</dd></div>
+            <div><dt>Buyer commercially rejects</dt><dd>Mandatory when applicable: recipient REJECTION, with required date and reason. A technical or copy-submission rejection cannot generate this report.</dd></div>
+            <div><dt>Issuer records collection / non-payment</dt><dd>Optional public SETTLEMENT / DEFAULT actions, only where supported and enabled. These are issuer assertions, not interchangeable with recipient PAYMENT.</dd></div>
+            <div><dt>Earlier public report is wrong</dt><dd>Conditional correction: use the corresponding CANCELPAYMENT, CANCELREJECTION, CANCELSETTLEMENT or CANCELDEFAULT procedure. Recheck eligibility before a replacement. This does not cancel the invoice.</dd></div>
+          </dl>
+          <p>These are Spain public-reporting rules, not a universal mapping for every PPFE. Private counterparty communication duties still apply separately. Classify the business meaning and actor, not whether a provider calls its status major or final. SPEC029 owns the rules and exceptions linked below.</p>
+        </details>
+        <details class="ppfe-contracts" open><summary>Reporting direction, evidence and qualification</summary>
+          <p><strong>Application to SPFE:</strong> <code>CustomerInvoiceEvents</code> submits recipient payment or rejection reports and their report cancellations. <code>SupplierInvoiceEvents</code> submits issuer collection or non-payment reports and their report cancellations. SPFE returns a submission response; neither operation is an SPFE-initiated webhook.</p>
+          <p><strong>Read back:</strong> authorised applications consult SPFE using the documented query services, including <code>GetInvoices</code> and <code>GetRegisteredInvoice</code>. No SPFE lifecycle callback is established in the reviewed 23 November 2026 contracts. A private provider may separately offer qualified callbacks or polling. A Sage notification based on a saved SPFE query result is not a direct SPFE webhook.</p>
+          <p><strong>Acceptance is different:</strong> the reviewed public reporting set has no explicit acceptance report. SPFE presumes acceptance without rejection or a later rectifying invoice. That presumption does not prove a buyer clicked Accept, delivery, or payment. No four-day acceptance timer is assumed here.</p>
+          <p><strong>Scope:</strong> these cases assume the recipient reporting duty applies, the parties are authorised and each selected route and action is supported. Private-only exchange uses a verified original/copy relationship; mixed public/private exchange uses a public original with no separate faithful copy. The mixed-route examples assume successful original admission and authorised retrieval; the copy-failure control applies only to private-only exchange. Recipient reporting is illustrated through PPFE B for a private buyer, or an authorised buyer application using SPFE for a public buyer. Actual provider ownership, contracts, coordination, reporting deadlines, build coverage and live availability must be qualified. Private-only dispatches represent coordinated issuance and copy work, not permission to delay a required simultaneous copy. Copy rejection is not buyer rejection. Rejection does not cancel the invoice. Cancellation and separately numbered rectifying invoices use their own eligibility and recovery paths.</p>
+          <p><a href="../specs/invoice-receiving/SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#spain-original-and-faithful-copy-scenarios">SPEC026 / Spain public-original and private-copy exchange scenarios</a>. A private recipient retrieves the public original through its qualified receiving connection or authorised SPFE recovery; this is not proof of an SPFE push interface. A public recipient retrieves the original using authorised SPFE query/download access.</p>
+          <p><a href="../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md#spfe-lifecycle-states">SPEC029 / public states and reporting actions</a> · <a href="../specs/invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md#51-destination-and-obligation-rules">SPEC029 / destinations and applicability</a> · <a href="../specs/invoice-receiving/SPEC-SEI-025-invoice-retrieval-solution-summary.md#original-faithful-copy-and-status">SPEC025 / one invoice and separate evidence</a> · <a href="../context/RES-SEI-002-spain-public-platform-technical-evidence.md#pre-wsdl-and-supporting-evidence-reviewed-23-november-2026">RES-SEI-002 / reviewed evidence and limits</a></p>
+        </details>
+        <script>
+          (() => {
+            const panel = document.getElementById('hub-view-ppfe');
+            const find = id => panel.querySelector(`#ppfe-${id}`);
+            const stages = ['Ready to issue', 'Dispatch original and copy', 'Buyer receives original', 'Buyer decides', 'Record reportable fact', 'Submit lifecycle report', 'Read saved SPFE evidence', 'Recover only unresolved work', 'Query SPFE again'];
+            let stage = 0;
+            let playback = null;
+            function pause() {
+              window.clearInterval(playback);
+              playback = null;
+              find('play').setAttribute('aria-pressed', 'false');
+              find('play-label').textContent = stage === stages.length - 1 ? 'Replay journey' : 'Play journey';
+              find('play-icon').hidden = false;
+              find('pause-icon').hidden = true;
+              find('play-status').textContent = stage === stages.length - 1 ? 'Simulation complete. No external requests were sent.' : 'Simulation paused. No external requests are sent.';
+            }
+            stages.forEach((label, index) => {
+              const item = document.createElement('li');
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.textContent = `${index + 1}. ${label}`;
+              button.addEventListener('click', () => { stage = index; pause(); render(); });
+              item.append(button);
+              find('steps').append(item);
+            });
+            function render() {
+              const route = find('route').value;
+              const privateOnly = route === 'private-private';
+              const publicBuyer = route === 'private-public';
+              const buyerPlace = publicBuyer ? 'the buyer application using SPFE' : 'PPFE B';
+              const acceptanceSource = publicBuyer ? 'the buyer application' : 'PPFE B';
+              const reporter = publicBuyer ? 'the authorised buyer application' : 'the authorised recipient reporting party through PPFE B';
+              const stageNames = [...stages];
+              if (!privateOnly) {
+                stageNames[1] = 'Submit original through SPFE';
+                stageNames[2] = publicBuyer ? 'Buyer retrieves public original' : 'PPFE retrieves public original';
+              }
+              find('route-description').textContent = `Olivo Supplies sells goods to Costa Retail. INV-123 totals EUR 1,210. ${privateOnly ? 'The original travels A to B between PPFEs; a separate faithful copy goes A to SPFE.' : publicBuyer ? 'Seller PPFE A submits the original through SPFE. Costa accesses that public original; no separate faithful copy is required.' : 'The seller issues through SPFE. Costa receives the public original through PPFE B; no separate faithful copy is required.'}`;
+              find('route-rule').textContent = privateOnly ? 'Original: A to B. Copy: A to SPFE separately. Recipient reports: authorised party through B to SPFE. These are separate actions, not a sequential original-delivery route.' : `Original: seller ${publicBuyer ? 'PPFE A' : 'application'} to SPFE; ${publicBuyer ? 'buyer application' : 'PPFE B'} initiates authorised discovery/download. No separate faithful copy. Recipient reports: ${reporter} to SPFE; response and status consultation remain separate.`;
+              find('copy-outcome').disabled = !privateOnly;
+              find('public-file-label').textContent = privateOnly ? 'Faithful copy / SPFE' : 'Public original / SPFE';
+              const actor = (id, title, detail) => { find(id).querySelector('strong').textContent = title; find(id).querySelector('span').textContent = detail; };
+              actor('seller', route === 'public-private' ? 'Seller / uses SPFE' : 'Seller / PPFE A', privateOnly ? 'Olivo Supplies. Sends original to B and faithful copy to SPFE.' : 'Olivo Supplies. Submits the original through SPFE; no extra copy.');
+              actor('buyer', publicBuyer ? 'Buyer / uses SPFE' : 'Buyer / PPFE B', publicBuyer ? 'Costa Retail. Retrieves public original and records decisions in its authorised application.' : privateOnly ? 'Costa Retail. Receives the private original; records decisions and payment facts.' : 'Costa Retail. PPFE B initiates authorised retrieval of the public original; records decisions and payment facts.');
+              actor('public', 'Public platform / SPFE', privateOnly ? 'Holds the faithful copy. Receives recipient reports and answers authorised queries.' : 'Holds the original. Answers authorised retrieval and status requests. Receives recipient reports.');
+              find('first-link').querySelector('span').textContent = privateOnly ? 'Original A to B' : 'Original to SPFE';
+              find('second-link').querySelector('span').textContent = privateOnly ? 'Reports B to SPFE' : publicBuyer ? 'Buyer retrieves original' : 'B retrieves original';
+              find('network').replaceChildren(find('seller'), find('first-link'), find(privateOnly ? 'buyer' : 'public'), find('second-link'), find(privateOnly ? 'public' : 'buyer'));
+              find('network').setAttribute('aria-label', privateOnly ? 'Original A to B; copy A to SPFE separately; recipient reports B to SPFE.' : `Seller submits original to SPFE. ${publicBuyer ? 'Buyer application' : 'PPFE B'} initiates retrieval from SPFE; recipient reports return to SPFE.`);
+              const scenario = find('scenario').value;
+              const acceptedOnly = scenario === 'accepted';
+              const rejected = scenario === 'rejected';
+              const copyFailed = privateOnly && find('copy-outcome').value === 'failure';
+              const outcome = find('report-outcome').value;
+              const recovered = stage >= 7;
+              const copyReady = stage >= 2 && (!copyFailed || recovered);
+              const reportNeeded = !acceptedOnly && stage >= 4;
+              const reportAdmitted = reportNeeded && ((stage >= 5 && copyReady && outcome === 'success') || recovered);
+              const fact = rejected ? 'Buyer commercially rejected INV-123. The invoice is not cancelled.' : acceptedOnly || stage < 4 ? 'Buyer explicitly accepted INV-123. Not yet paid.' : 'Paid in full: EUR 1,210. Buyer acceptance remains recorded.';
+              const descriptions = [
+                'Seller checks invoice data, route, authority and required copy coordination. Both PPFEs are assumed ready. This is one business invoice, not an original invoice plus a second payable copy.',
+                'Seller dispatches the original A to B and separately submits the faithful UBL copy A to SPFE as coordinated work. Neither dispatch alone proves buyer receipt, commercial acceptance or successful public-copy admission.',
+                'PPFE B makes the original available to Costa. Platform receipt is not a buyer decision. The independent copy response is now known; a rejected copy does not undo the private delivery evidence.',
+                rejected ? 'Costa records commercial rejection in PPFE B, with a rejection date and reason. Preserve the private decision and communicate it to the issuer under the qualified private contract. No automatic SPFE update is assumed.' : 'Costa explicitly accepts in PPFE B. Preserve that buyer decision and communicate it to the issuer under the qualified private contract. There is no matching explicit ACCEPT report in the reviewed SPFE event set.',
+                acceptedOnly ? 'No payment has occurred. Acceptance alone creates no report in the reviewed SPFE event set. Do not send PAYMENT or invent an acceptance event.' : rejected ? 'Keep the saved rejection and queue a REJECTION report for the same invoice identity. This reports the decision; it does not cancel the invoice or create another invoice.' : 'Costa records a full effective payment, with the required dates. Queue PAYMENT for the same invoice identity. This records a payment fact; the walkthrough does not initiate a bank transfer.',
+                acceptedOnly ? 'No public acceptance report is sent. SPFE does not receive the explicit PPFE acceptance click through CustomerInvoiceEvents.' : !copyReady ? 'Hold the lifecycle report while the referenced invoice presence in SPFE is unconfirmed. The copy owner corrects the copy failure; the reporting owner keeps the saved decision or payment and its deadline visible.' : outcome === 'success' ? 'The authorised reporting party submits the recipient event to CustomerInvoiceEvents. SPFE admits the report and returns a submission response. That response is not a callback to other applications.' : outcome === 'failure' ? 'SPFE confirms the report failed. Keep the buyer decision or payment fact unchanged. Record the error and correct only the failed report; do not resend the original invoice or repeat a completed private communication.' : 'The request times out. SPFE may already have processed it. Record the outcome as unknown, not rejected. Reconcile this exact attempt before considering another submission.',
+                'Another authorised application reads its earlier saved SPFE observation. It is out of date and cannot prove the latest private buyer decision or the result of a recent report. SPFE has not pushed a lifecycle webhook.',
+                acceptedOnly ? (copyFailed ? 'The copy owner corrects and successfully completes the copy submission in this simulated recovery. No explicit acceptance report is created.' : 'No reporting repair is needed. Retain the explicit acceptance evidence from PPFE B; public presumption is a different kind of evidence.') : `Simulated recovery: ${copyFailed ? 'the copy owner corrects and successfully completes the copy submission, then the reporting party sends the held event. ' : outcome === 'unknown' ? 'the reporting owner reconciles the exact timed-out attempt and confirms it was already admitted; no resend occurs. ' : outcome === 'failure' ? 'the reporting owner corrects the confirmed failure, rechecks eligibility and successfully sends only the failed report. ' : 'the reporting owner retains the already admitted report; nothing is resent. '}Actual lookup, replay and provider capabilities still require qualification.`,
+                acceptedOnly ? 'An authorised application queries SPFE. In this example there is no rejection or later rectifying invoice, so the public view is presumed accepted. Keep the explicit acceptance click sourced to PPFE B, not SPFE.' : `An authorised application queries SPFE and obtains the admitted ${rejected ? 'rejection' : 'payment'} information. Save its source and observation time. A product may then notify its users; that notification is not SPFE initiating a webhook.`
+              ];
+              if (!privateOnly) {
+                descriptions[0] = 'Seller checks invoice data, route and authority for public original exchange. The scenario assumes qualified SPFE access and the selected receiving path. No separate faithful copy is needed.';
+                descriptions[1] = `${publicBuyer ? 'Seller PPFE A' : 'The seller application'} submits the original to SPFE for exchange, not as a faithful copy. Submission alone is not proof of admission, buyer retrieval or commercial acceptance.`;
+                descriptions[2] = `The public original is admitted in this simulated case. ${publicBuyer ? 'The authorised buyer application' : 'PPFE B acting with recipient authority'} initiates SPFE discovery and file download and makes the original available to Costa. This is retrieval, not an SPFE webhook. No separate copy is created.`;
+                descriptions[3] = `Costa records ${rejected ? 'commercial rejection, including its date and reason' : 'explicit acceptance'} in ${buyerPlace}. ${rejected ? 'The recipient reporting obligation remains separate until the report is admitted.' : 'There is no matching explicit ACCEPT report in the reviewed SPFE set; preserve the buyer decision separately from public presumption.'} The issuer communication path must be qualified; no automatic bidirectional status synchronisation is assumed.`;
+                descriptions[6] = 'An authorised application reads saved SPFE evidence from T1. Even though SPFE holds the original, this local snapshot is stale for later buyer actions and reports. It is not a new SPFE query or callback.';
+                if (acceptedOnly) descriptions[7] = `No public acceptance report needs recovery. Retain the explicit acceptance evidence from ${acceptanceSource}; public presumption is a different kind of evidence.`;
+                descriptions[8] = acceptedOnly ? `An authorised application queries SPFE. The example public view is presumed accepted. Explicit acceptance remains sourced to ${acceptanceSource}, not inferred from that public presumption.` : descriptions[8];
+              }
+              find('report-outcome').disabled = acceptedOnly;
+              find('stage-number').textContent = `INV-123 / Stage ${stage + 1}`;
+              find('stage-title').textContent = stageNames[stage];
+              find('stage-description').textContent = descriptions[stage];
+              find('business').textContent = stage === 0 ? 'Prepared; no issuance claimed.' : stage < 3 ? 'Issued; buyer decision and payment not yet recorded.' : fact;
+              find('private').textContent = stage < 1 ? 'Not dispatched.' : stage < 2 ? 'Original transmission pending.' : stage < 3 ? `Original ${privateOnly ? 'received' : 'retrieved from SPFE'} and made available; no buyer decision yet.` : `${rejected ? 'Rejection' : 'Acceptance'} recorded in ${buyerPlace}; ${publicBuyer ? 'issuer communication requires the qualified public-route procedure' : 'issuer communication assumed successful under the qualified contract'}. No repeat on public-report recovery.`;
+              find('copy').textContent = !privateOnly ? stage < 1 ? 'Public original not submitted. Separate faithful copy: not required.' : stage < 2 ? 'Original submission pending. Separate faithful copy: not required.' : 'Public original admitted and retrieved in this simulation. Separate faithful copy: not required.' : stage < 1 ? 'Not submitted.' : stage < 2 ? 'Separate submission pending.' : copyReady ? `Faithful copy admitted${copyFailed ? ' after simulated correction' : ''}. Still a copy, not a second payable invoice.` : 'Copy rejected. Owner: seller copy-submission party. Private delivery and business facts remain recorded.';
+              find('report').textContent = !reportNeeded ? acceptedOnly && stage >= 3 ? 'No explicit acceptance report exists in the reviewed set.' : 'No recipient report queued yet.' : reportAdmitted ? `${rejected ? 'REJECTION' : 'PAYMENT'} admitted${recovered && outcome !== 'success' ? ' after simulated recovery / reconciliation' : ''}.` : !copyReady ? 'Held: qualify SPFE invoice presence and resolve copy failure. Reporting owner retains deadline and recovery.' : stage < 5 ? `${rejected ? 'REJECTION' : 'PAYMENT'} queued; not yet admitted.` : outcome === 'unknown' ? 'Unknown: timeout; reconcile original attempt before retry.' : 'Failed: correct and recover only this report. Business fact unchanged.';
+              find('observation').textContent = stage < 2 ? 'No SPFE observation yet.' : stage < 8 ? `Saved at T1: ${copyFailed ? 'copy not admitted; invoice lifecycle presence unconfirmed' : `${privateOnly ? 'copy' : 'original'} admitted; no buyer rejection or payment report observed then`}. ${stage >= 3 ? 'Stale for the later buyer action; no automatic refresh.' : 'Not proof of explicit acceptance.'}` : acceptedOnly ? 'Queried at T2: presumed accepted, not an explicit buyer acceptance event. Payment not established.' : `Queried at T2: ${rejected ? 'recipient rejection' : 'recipient full payment'} observed. Source: SPFE. Same business invoice.`;
+              find('next-owner').textContent = stage === 8 ? 'Application retains both source histories and query time. No unresolved work remains in this simulated branch.' : stage >= 5 && !acceptedOnly && !reportAdmitted ? 'Reporting owner resolves only the held, failed or uncertain public action; copy owner resolves any copy failure. Keep the business fact.' : stage === 7 ? 'Authorised application queries SPFE for current evidence; private events use their qualified provider channel.' : 'Continue to the next stage; each action retains its own evidence and owner.';
+              if (!privateOnly && stage >= 5 && stage < 8 && !acceptedOnly && !reportAdmitted) find('next-owner').textContent = `${reporter} resolves only the failed or uncertain recipient report. Keep the admitted original and the saved business fact; no copy submission is needed.`;
+              find('progress').textContent = `${stage + 1} / ${stages.length}`;
+              find('previous').disabled = stage === 0;
+              find('next').disabled = stage === stages.length - 1;
+              find('steps').querySelectorAll('button').forEach((button, index) => { button.textContent = `${index + 1}. ${stageNames[index]}`; if (index === stage) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current'); });
+              find('seller').dataset.active = String(stage <= 2 || (stage === 7 && copyFailed));
+              find('buyer').dataset.active = String(stage >= 2 && stage <= 5);
+              find('public').dataset.active = String(stage === 1 || stage === 2 || stage >= 5);
+              const events = [
+                [0, 'T+00', 'Invoice prepared', 'PRIVATE ONLY / data, route and authority checks; no lifecycle report.', 'private'],
+                [1, 'T+01', 'Original transmitted A to B', 'PRIVATE ONLY / transport progress; not buyer acceptance.', 'private'],
+                [1, 'T+01', 'Faithful copy submitted A to SPFE', 'COPY OBLIGATION / separate from lifecycle reporting and private delivery.', 'copy'],
+                [2, 'T+02', 'Original received and made available', 'PRIVATE ONLY / receiving platform evidence; no public lifecycle report.', 'private'],
+                [2, 'T+02', copyFailed ? 'SPFE rejects the faithful copy' : 'SPFE admits the faithful copy', 'COPY RESULT / not a buyer acceptance or rejection decision.', 'copy'],
+                [3, 'T+03', rejected ? 'Buyer commercially rejects in PPFE B' : 'Buyer explicitly accepts in PPFE B', rejected ? 'MANDATORY WHEN APPLICABLE / REJECTION reporting required, with date and reason; not yet admitted.' : 'PRIVATE DECISION / no explicit ACCEPT report to SPFE.', rejected ? 'mandatory' : 'private'],
+                [4, 'T+04', acceptedOnly ? 'No payment recorded' : rejected ? 'Recipient rejection report queued' : 'Buyer records full effective payment: EUR 1,210', acceptedOnly ? 'NO PUBLIC EVENT / do not invent PAYMENT or ACCEPT.' : `MANDATORY WHEN APPLICABLE / ${rejected ? 'REJECTION' : 'PAYMENT'}; one invoice, separate public outcome.`, acceptedOnly ? 'private' : 'mandatory'],
+                [5, 'T+05', acceptedOnly ? 'No acceptance report sent' : !copyReady && stage < 7 ? 'Public report held: invoice presence unconfirmed' : copyFailed ? 'Public report held at T+05 pending copy recovery' : outcome === 'success' ? 'SPFE admits the recipient report' : outcome === 'unknown' ? 'Public report times out; outcome unknown' : 'SPFE confirms recipient report failure', acceptedOnly ? 'PRIVATE ACCEPTANCE RETAINED / no matching public report type.' : 'REPORTING EVIDENCE / submission response is not a webhook; the buyer fact is unchanged.', 'report'],
+                [6, 'T+06', 'Application reads saved SPFE evidence from T1', 'LOCAL READ / stale evidence, not a new SPFE event or current-state query.', 'private'],
+                [7, 'T+07', acceptedOnly ? copyFailed ? 'Copy corrected; no acceptance report created' : 'No public acceptance report to recover' : copyFailed ? 'Copy corrected; held recipient report admitted' : outcome === 'unknown' ? 'Original timed-out attempt reconciled: already admitted' : outcome === 'failure' ? 'Only the failed report corrected and admitted' : 'Known success retained; no resend', 'SIMULATED RECOVERY / keep earlier private success and business facts; do not resend completed actions.', 'report'],
+                [8, 'T+08', 'Application queries SPFE and saves T2 evidence', acceptedOnly ? 'QUERY RESPONSE / presumed acceptance, not proof of the PPFE acceptance click.' : `QUERY RESPONSE / public ${rejected ? 'rejection' : 'full-payment'} evidence refreshed; not an SPFE-initiated callback.`, 'query']
+              ];
+              if (!privateOnly) {
+                events[0][3] = 'PREPARATION / public original exchange; no separate faithful copy.';
+                events[1] = [1, 'T+01', `${publicBuyer ? 'PPFE A' : 'Seller application'} submits original to SPFE`, 'ORIGINAL SUBMISSION / not a faithful copy and not a lifecycle report.', 'original'];
+                events[2] = [1, 'T+01', 'Separate faithful copy not required', 'PUBLIC EXCHANGE / SPFE handles original issuance or interconnection.', 'original'];
+                events[3] = [2, 'T+02', 'SPFE admits the original', 'ORIGINAL RESULT / not buyer acceptance, rejection or payment.', 'original'];
+                events[4] = [2, 'T+02', `${publicBuyer ? 'Buyer application' : 'PPFE B'} retrieves the public original`, 'AUTHORISED PULL / query and file download; not an unsolicited SPFE push.', 'query'];
+                events[5][2] = `Buyer ${rejected ? 'commercially rejects' : 'explicitly accepts'} in ${buyerPlace}`;
+                events[5][3] = rejected ? 'MANDATORY WHEN APPLICABLE / recipient REJECTION required; recording the decision alone does not establish public report admission.' : 'BUYER DECISION / no explicit ACCEPT report. Keep source evidence separate from SPFE presumed acceptance.';
+                if (acceptedOnly) events[7][3] = 'BUYER ACCEPTANCE RETAINED / no matching public report type.';
+                events[9][3] = 'SIMULATED RECOVERY / keep successful original exchange and buyer facts; do not resend completed actions.';
+                if (!acceptedOnly) events[6][3] += ` Reporting actor: ${reporter}.`;
+                if (acceptedOnly) events[10][3] = 'QUERY RESPONSE / presumed acceptance, not proof of an explicit acceptance click in the buyer application.';
+              }
+              find('event-list').replaceChildren(...events.filter(event => event[0] <= stage).map(event => {
+                const item = document.createElement('li');
+                const time = document.createElement('time');
+                time.textContent = event[1];
+                const content = document.createElement('div');
+                const title = document.createElement('strong');
+                title.textContent = event[2];
+                const routing = document.createElement('span');
+                routing.dataset.route = event[4];
+                routing.textContent = event[3];
+                content.append(title, routing);
+                item.append(time, content);
+                return item;
+              }));
+              if (playback) find('play-status').textContent = `Simulation running / ${stageNames[stage]}. No external requests are sent.`;
+              else find('play-label').textContent = stage === stages.length - 1 ? 'Replay journey' : 'Play journey';
+            }
+            ['route', 'scenario', 'report-outcome', 'copy-outcome'].forEach(id => find(id).addEventListener('change', () => { stage = 0; pause(); render(); }));
+            find('previous').addEventListener('click', () => { stage = Math.max(0, stage - 1); pause(); render(); });
+            find('next').addEventListener('click', () => { stage = Math.min(stages.length - 1, stage + 1); pause(); render(); });
+            find('reset').addEventListener('click', () => { stage = 0; pause(); render(); });
+            find('play').addEventListener('click', () => {
+              if (playback) { pause(); return; }
+              if (stage === stages.length - 1) stage = 0;
+              find('play').setAttribute('aria-pressed', 'true');
+              find('play-label').textContent = 'Pause journey';
+              find('play-icon').hidden = true;
+              find('pause-icon').hidden = false;
+              find('play-status').textContent = 'Simulation running. No external requests are sent.';
+              playback = window.setInterval(() => {
+                if (panel.hidden || document.hidden) { pause(); return; }
+                stage = Math.min(stages.length - 1, stage + 1);
+                if (stage === stages.length - 1) pause();
+                render();
+              }, 2500);
+              render();
+            });
+            new MutationObserver(() => { if (panel.hidden && playback) pause(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+            document.addEventListener('visibilitychange', () => { if (document.hidden && playback) pause(); });
+            render();
+          })();
+        </script>
+      </section>
+
       <section class="hub-view" id="hub-view-invoice-record" role="tabpanel" hidden>
         <div class="hub-page-head">
           <div class="hub-page-copy"><p class="hub-kicker">Receiving · proposed customer experience</p><h1>Sage connects the files.<br>The customer acts on one invoice.</h1><p>The customer chooses an invoice by supplier, number and amount. Sage shows its available files, checks action eligibility and keeps each communication result.</p></div>
@@ -1805,7 +2076,7 @@
 
       const saved = window.openai && window.openai.widgetState && window.openai.widgetState.modelContent;
       const state = {
-        view: window.location.hash === '#invoice-record' ? 'invoice-record' : saved && ['map','journey','onboarding','exchange','example','invoice-record','switch','fields'].includes(saved.view) ? saved.view : 'example',
+        view: ['#invoice-record', '#ppfe'].includes(window.location.hash) ? window.location.hash.slice(1) : saved && ['map','journey','onboarding','exchange','example','invoice-record','ppfe','switch','fields'].includes(saved.view) ? saved.view : 'example',
         mapRoute: saved && ['public','private','sage','accountant'].includes(saved.mapRoute) ? saved.mapRoute : 'public',
         journeyStage: saved && journey[saved.journeyStage] ? saved.journeyStage : 'identify',
         onboardMode: saved && ['single','batch'].includes(saved.onboardMode) ? saved.onboardMode : 'single',

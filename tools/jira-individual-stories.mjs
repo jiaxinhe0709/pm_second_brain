@@ -126,6 +126,12 @@ async function checkOldTarget(journey, issue, config) {
 }
 
 export async function main(args = process.argv.slice(2)) {
+  if (args.includes('--live')) {
+    try {
+      await fs.access(path.join(root, '.jira-story-review.local/outcome-consolidation/journal.json'));
+      throw new Error('Outcome consolidation exists. Do not restore individual-story payloads; use the current outcome review.');
+    } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  }
   const journey = args[0];
   const scope = scopes[journey];
   assert.ok(scope, 'Select onboarding, sending, receiving, lifecycle or offboarding');

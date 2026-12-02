@@ -25,97 +25,97 @@
       "id": "STORY-SEI-SND-012", "journey": "sending", "key": "EIM-7002",
       "title": "Sending - Prepare an invoice for public submission",
       "sources": ["STORY-SEI-SND-001", "STORY-SEI-SND-002", "STORY-SEI-SND-003", "STORY-SEI-SND-004"],
-      "context": "Before sending, the authorised product must establish the permitted sender connection and intended recipient, check invoice data and any required approval, and prepare the final public UBL file. Hold affected work when identity, routing, content or approval is unresolved, and return a safe next action.\n\nA supplied accessPointId or connectionId is not readiness evidence. Preserve the final issued content and the distinction between technical representation repair and fiscal correction. Qualify the Spain UBL profile, mappings and rules; schema media types alone do not prove compliance."
+      "context": "A business needs to prepare a new invoice or a rectifying invoice for sending through Spain's public platform. Before sending, the product checks the sender, recipient, invoice data and any required approval, then prepares the final UBL file. Missing or invalid information must be corrected before submission.\n\nThis story prepares the invoice; it does not send it. Sending, correcting an already issued invoice and cancelling an earlier public submission are separate actions covered by their own stories."
     },
     {
       "id": "STORY-SEI-SND-013", "journey": "sending", "key": "EIM-6745",
       "title": "Sending - Submit an invoice and return a reliable result",
       "sources": ["STORY-SEI-SND-005", "STORY-SEI-SND-006", "STORY-SEI-SND-007", "STORY-SEI-SND-008"],
-      "context": "An authorised product needs to submit one prepared invoice, transfer its declared files, and learn the evidenced result and safe next action. Keep uploads, invoice resource creation, command acknowledgement and public-platform outcomes distinct. A 201 resource result or 202 acknowledgement is not proof of public admission or recipient delivery.\n\nREQUEST may initiate sending; PUBLISH records an observation and must not echo a new send command. Preserve the invoice identity, issued bytes and successful file transfers during recovery. Use the supported idempotency and reconciliation behaviour instead of creating another invoice or changing route after an uncertain result."
+      "context": "A business needs to send a prepared invoice through Spain's public platform and know whether the submission succeeded, failed or is still awaiting a result. The product transfers the invoice files, submits the invoice and returns the confirmed result or the next action. Uploading a file or acknowledging a request does not prove that the public platform accepted the invoice.\n\nIf a transfer fails or a response is lost, recover the same submission without sending another invoice. Correcting issued invoice content and cancelling an earlier submission are separate stories."
     },
     {
       "id": "STORY-SEI-SND-014", "journey": "sending", "key": "EIM-7007",
       "title": "Sending - Correct an issued invoice",
       "sources": ["STORY-SEI-SND-009"],
-      "context": "An authorised business may need to correct an issued invoice even when the original was not rejected. Prepare a separately numbered rectifying invoice that references the original, then use normal REQUEST sending. Preserve the original content and independent lifecycle.\n\nDo not confuse fiscal correction with representation-only repair or assume that every rectification is a CREDIT_NOTE. The pinned APIs do not define a separate correctInvoice operation."
+      "context": "A seller needs to correct an invoice that has already been issued. The correction is a separately numbered rectifying invoice that refers to the original and goes through the normal sending flow. The original invoice remains unchanged, and each invoice keeps its own history. A prior rejection is not required.\n\nThis is not cancellation of the original submission or repair of a file format. The applicable Spain rules determine the rectifying invoice type; not every correction is a credit note."
     },
     {
       "id": "STORY-SEI-SND-015", "journey": "sending", "key": "EIM-6998",
       "title": "Sending - Cancel an eligible public submission",
       "sources": ["STORY-SEI-SND-010"],
-      "context": "Where the approved Spain rules and supported contract permit it, an authorised actor can request cancellation of an eligible earlier public submission and obtain its evidenced result. Keep the original invoice and distinguish a pending or failed attempt from confirmed cancellation.\n\nThis remains conditional on the public eligibility rules, permissions and command binding. It is not cancellation of a buyer payment or rejection report, and it does not establish a TBAI or VERI*FACTU fiscal void."
+      "context": "A business needs to request cancellation of an earlier public-platform submission where the Spain rules and supported contract allow it. The product checks that the action is permitted, requests cancellation and shows whether it is confirmed, failed or still pending. The original invoice and its evidence remain available; a request alone must not mark it as cancelled.\n\nThis does not correct invoice content, cancel a buyer payment or rejection report, or establish a TBAI or VERI*FACTU fiscal void. The capability remains conditional on confirmed eligibility and contract support."
     },
     {
       "id": "STORY-SEI-SND-016", "journey": "sending", "key": "EIM-6999",
       "title": "Sending - Handle a required PDF companion",
       "sources": ["STORY-SEI-SND-011"],
-      "context": "If the agreed Spain scope requires a PDF companion, the authorised product needs to handle it through the qualified recipient channel while preserving its link to the invoice. Track the companion result separately from public UBL submission and recover only the affected work.\n\nThis is a conditional capability. An application/pdf attachment does not establish a separate delivery channel, legal applicability, or recipient-delivery proof. Do not invent that contract or make this a prerequisite where the obligation is not established."
+      "context": "A recipient may need a PDF companion as well as the invoice sent through the public platform. Where this requirement and a supported recipient channel are confirmed, the product handles the PDF and keeps it linked to the same invoice. Its delivery result is separate from the public UBL submission result, so a failed PDF transfer must not cause another invoice submission.\n\nThis capability remains conditional. A PDF attachment alone does not establish a delivery obligation, a supported channel or proof of recipient delivery."
     },
     {
       "id": "STORY-SEI-RCV-013", "journey": "receiving", "key": "EIM-6747",
       "title": "Receiving - Collect and capture valid public invoices",
       "sources": ["STORY-SEI-RCV-001", "STORY-SEI-RCV-003", "STORY-SEI-RCV-004", "STORY-SEI-RCV-005"],
-      "context": "For a permitted business and environment, collect public invoices and preserve the exact source file or approved immutable reference. Check the recipient, integrity, safety and received format before dependent processing, while keeping originals, copies, corrections and repeated observations distinct.\n\nRecover collection gaps or a missing original only through qualified public access. Preserve successful capture, do not create another ERP invoice from a repeated observation, and do not resolve conflicts by overwriting evidence. Phase 1 intake does not invoke Phase 3 receiving conversion."
+      "context": "A business needs to retrieve invoices received through Spain's public platform without confusing an original invoice file with a copy. The product saves the source evidence, checks the intended recipient and file, and establishes the original or copy relationship from that evidence. A repeat or a copy must not become another business invoice; a separately numbered correction remains a separate invoice.\n\nIf a required original is missing, recover it only through approved public access. Keep uncertain file roles or failed checks unresolved rather than overwriting evidence. Phase 1 receiving does not convert files through the Phase 3 conversion flow."
     },
     {
       "id": "STORY-SEI-RCV-014", "journey": "receiving", "key": "EIM-6748",
       "title": "Receiving - Find, inspect and download received invoices",
       "sources": ["STORY-SEI-RCV-006", "STORY-SEI-RCV-007", "STORY-SEI-RCV-008"],
-      "context": "An authorised product needs to find saved invoices, inspect their details and available file roles, and download a permitted saved public UBL. These are stored-resource access operations, not a new public-source acquisition or ERP accounting action.\n\nFollow the documented query restrictions and links.next until absent. Results have no guaranteed order or consistent snapshot; reconcile repeated boundaries without losing changes. Keep metadata access separate from attachment URL generation, and check authorisation and availability for each file download."
+      "context": "A business needs to find a received invoice, inspect its details and download the correct saved file. The result must distinguish an original from a copy where that relationship is established; an attachment label alone is not proof. Only files available to the currently authorised caller may be downloaded.\n\nListing, opening or downloading saved invoices does not collect them again from the public platform or import them into ERP. Follow the supported search and paging rules so that repeated results do not hide invoices or create duplicates."
     },
     {
       "id": "STORY-SEI-RCV-015", "journey": "receiving", "key": "EIM-7013",
       "title": "Receiving - Deliver an invoice to ERP reliably",
       "sources": ["STORY-SEI-RCV-009", "STORY-SEI-RCV-010"],
-      "context": "A permitted ERP needs to receive an eligible captured invoice without duplicate import when delivery or confirmation is uncertain. Retain the delivery identity and evidence, and reconcile a lost confirmation before repeating an effect. ERP accounting, supplier creation and matching remain ERP responsibilities.\n\nConfirm to the public source only if a verified contract requires confirmation and only after its required durable boundary. Source confirmation is not proof of ERP accounting or invoice acceptance. Neither an ERP-receipt endpoint nor a general source-acknowledgement command is established by the pinned branch."
+      "context": "A business needs a captured and checked invoice to reach its ERP once, even if delivery is repeated or the confirmation is lost. Use the saved invoice identity to establish what was delivered before attempting another import. ERP accounting, supplier creation and matching remain ERP responsibilities.\n\nConfirm receipt to the public source only where a verified requirement and contract require it, and only after the required saving or delivery step is complete. Source confirmation does not mean that ERP accounting succeeded or that the buyer accepted the invoice. The exact delivery and confirmation contracts still need qualification."
     },
     {
       "id": "STORY-SEI-RCV-016", "journey": "receiving", "key": "EIM-7015",
       "title": "Receiving - Preserve permitted historical invoice access",
       "sources": ["STORY-SEI-RCV-012"],
-      "context": "An authorised business needs permitted access to earlier saved invoices and evidence, including after relevant setup changes. Distinguish access to retained content from the continued ability to collect new public data.\n\nCheck the applicable authority, availability and retention conditions rather than assuming permanent access or restoring a removed route. Ending public services and agreeing post-exit terms remain Offboarding outcomes."
+      "context": "A business may still need earlier invoices and their evidence after its public-platform setup changes or its services end. Preserve permitted access to the saved originals, copies and history under the applicable authority and retention conditions. Do not present an unavailable original as available merely because a copy remains.\n\nAccess to saved history does not restore permission to collect or submit new invoices. Agreeing exit terms and ending public access belong to the Offboarding stories."
     },
     {
       "id": "STORY-SEI-LIF-009", "journey": "lifecycle", "key": "EIM-6758",
       "title": "Lifecycle - Retrieve invoice status and history",
       "sources": ["STORY-SEI-LIF-001", "STORY-SEI-LIF-002", "STORY-SEI-LIF-008"],
-      "context": "An authorised product needs current invoice outcomes and their evidence history. Collect and reconcile public observations, preserve the distinction between a business state and an operation attempt, and return the evidence without treating an acknowledgement as final success.\n\nKeep confirmed invoice cancellation separate from an attempted cancellation and from cancellation of a buyer report. Derived acceptance remains conditional on a verified rule, start event and calendar. The workshop four-day wording does not authorise a legal timer or automatic buyer acceptance."
+      "context": "A business needs to know what has happened to an invoice and see the evidence behind its current status. Collect the available public results and retain their history. Show a pending or failed attempt separately from the confirmed business outcome. A cancellation request is not a cancelled invoice, and cancelling a buyer report is not cancelling the invoice.\n\nDo not infer buyer acceptance from elapsed time unless the rule, start event and calendar are verified. The workshop four-day wording does not authorise an automatic acceptance timer."
     },
     {
       "id": "STORY-SEI-LIF-010", "journey": "lifecycle", "key": "EIM-6749",
       "title": "Lifecycle - Report an authorised buyer rejection",
       "sources": ["STORY-SEI-LIF-003", "STORY-SEI-LIF-006"],
-      "context": "Where the Spain obligation and actor authority are established, the buyer needs to report an invoice rejection and obtain the evidenced result. Use the accepted status record and immutable statusId with its exact status and statusAttributes snapshot for REPORT_STATUS; acknowledgement is not the final public result.\n\nREQUEST may initiate reporting, while PUBLISH must not echo another command. Recover an uncertain attempt using its stable identity and saved snapshot, not by resending the invoice or inventing a replacement event. The same recovery controls apply to buyer payment reporting and report correction."
+      "context": "A buyer needs to report that it rejects an invoice where the Spain obligation and the caller's authority are confirmed. The product sends the rejection report and shows whether the public result is confirmed, failed or pending. Acknowledging the request does not mean that the public platform accepted the report.\n\nIf the result is uncertain, recover the same report without creating another rejection or resending the invoice. Keep the saved report details unchanged during recovery. Recording an observation must not send the report again."
     },
     {
       "id": "STORY-SEI-LIF-011", "journey": "lifecycle", "key": null,
       "title": "Lifecycle - Report full effective buyer payment",
       "sources": ["STORY-SEI-LIF-004"], "shared_controls": ["STORY-SEI-LIF-006"],
-      "context": "Where the Spain obligation and payment conditions are established, an authorised buyer needs to report full effective payment and obtain the evidenced result. Payment evidence is not bank processing or ERP posting; applicability, prepaid exceptions, dates and amount predicates remain qualified decisions.\n\nPreserve the accepted statusId and exact report snapshot across retries. A 201 status record or 202 command acknowledgement does not prove public acceptance. Apply the shared report-recovery controls without resending the invoice or executing a PUBLISH as a new command."
+      "context": "A buyer needs to report that an invoice has been paid in full where the Spain obligation and payment conditions are confirmed. The product reports the full effective payment and returns its confirmed, failed or pending public result. This reports a payment; it does not make the payment or post it in ERP.\n\nApplicability, prepaid exceptions, dates and amounts still need qualification. If a response is lost, recover the same saved report without changing its details, reporting another payment or resending the invoice."
     },
     {
       "id": "STORY-SEI-LIF-012", "journey": "lifecycle", "key": null,
       "title": "Lifecycle - Cancel or replace an earlier buyer report",
       "sources": ["STORY-SEI-LIF-005"], "shared_controls": ["STORY-SEI-LIF-006"],
-      "context": "An authorised buyer needs to correct an earlier payment or rejection report through the supported cancellation and replacement rules. Preserve the earlier evidence, target the correct prior event, and do not send a dependent replacement before its required cancellation result is established.\n\nThis does not cancel the invoice, undo actual payment or manufacture buyer acceptance. Keep each action's immutable status identity and exact snapshot, and reconcile uncertain outcomes before repeating an effect. Qualify CANCELPAYMENT and CANCELREJECTION bindings before activation."
+      "context": "A buyer may need to withdraw or correct an earlier payment or rejection report. Where the supported Spain rules allow it, cancel the identified report and submit a replacement only after its required cancellation result is confirmed. Keep the earlier report and the replacement linked in the history.\n\nThis does not cancel the invoice, undo the actual payment or establish buyer acceptance. If a result is uncertain, establish what happened before repeating the action. The cancellation and replacement contract must be confirmed before this behaviour is enabled."
     },
     {
       "id": "STORY-SEI-OFF-008", "journey": "offboarding", "key": "EIM-7022",
       "title": "Offboarding - Agree exit scope and earlier invoice duties",
       "sources": ["STORY-SEI-OFF-001", "STORY-SEI-OFF-002"],
-      "context": "Before ending public access, the authorised business and responsible parties must agree the selected client, services, environment and effective boundary. Identify earlier invoices, reports and unfinished work, and keep each remaining duty assigned and accessible.\n\nDo not interpret an exit request as authority to erase evidence, abandon earlier duties or remove another client's access. Resolve ownership and required continuity before the dependent stop or release action."
+      "context": "A business wants to stop using selected public-platform services through Sage, or an accountant needs to end access for one client. Before anything stops, agree which client, services and environment are affected and when the exit takes effect. Identify unfinished invoices and reports, and agree who will complete each remaining duty.\n\nEnding services must not abandon earlier invoice obligations, delete evidence or remove another client's access. The agreed scope and responsibilities must be clear before access is stopped."
     },
     {
       "id": "STORY-SEI-OFF-009", "journey": "offboarding", "key": "EIM-7025",
       "title": "Offboarding - End selected public access safely",
       "sources": ["STORY-SEI-OFF-003", "STORY-SEI-OFF-004", "STORY-SEI-OFF-007"],
-      "context": "At an agreed boundary, stop new selected public work and release only the Sage access in scope, while preserving required earlier duties and unaffected clients or services. Return what is confirmed, pending or failed, and reconcile uncertain effects before repeating a removal.\n\nChanging an address date is not proof of a complete stop or exit. The pinned API defines no address DELETE or complete offboarding operation. Qualify the actual stop and release mechanisms, contain unsafe access, and do not invent a deregistration contract or restore removed access as an automatic repair."
+      "context": "At the agreed exit time, the business needs Sage to stop new work for the selected public-platform services and remove only the access included in the exit. Earlier invoice duties and unrelated clients or services must remain protected. Show which stop or removal actions are confirmed, pending or failed.\n\nIf a result is uncertain, establish what was stopped before repeating an action. Changing an address date alone does not prove that access has ended. The supported stop and release process still needs qualification; do not assume public deregistration, delete evidence or automatically restore removed access."
     },
     {
       "id": "STORY-SEI-OFF-010", "journey": "offboarding", "key": "EIM-7026",
       "title": "Offboarding - Hand over evidence and agree post-exit access",
       "sources": ["STORY-SEI-OFF-005", "STORY-SEI-OFF-006"],
-      "context": "The authorised business needs the agreed invoice evidence handover and clear post-exit access, retention and responsibility terms. State what was included, excluded or unavailable and who owns any outstanding action; an export attempt is not proof of receipt or completeness.\n\nKeep retained evidence access separate from the ability to submit, collect or report new work. The pinned APIs do not establish a complete offboarding export or post-exit access contract, and exit does not by itself authorise deletion."
+      "context": "After ending public-platform services, the business still needs the agreed invoice records and evidence, plus clear terms for later access. Hand over the agreed material, identify anything missing or unavailable, and name who must resolve it. Agree what remains accessible, for how long and under whose responsibility.\n\nA handover attempt does not prove that the recipient received a complete set. Access to retained records does not allow new sending, collection or reporting. The handover and post-exit access process still needs qualification, and ending services does not by itself authorise deletion."
     }
   ]
 }

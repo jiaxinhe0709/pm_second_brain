@@ -6,7 +6,7 @@ status: draft
 owner: Jiaxin He
 product: spain-e-invoicing
 created: 2026-10-22
-updated: 2026-11-23
+updated: 2026-12-02
 reviewers: []
 related:
   - SPEC-SEI-009
@@ -143,7 +143,7 @@ This section owns the business meanings and reporting classification. Labels des
 
 The table covers all eight reporting actions in the reviewed Annex II, plus presumed acceptance. A cancellation is an action on an earlier communication, not another payment or commercial state. **Mandatory** applies only when the reporting duty is effective for the business and invoice. **Conditional correction** identifies a correction path for an earlier report, not a routine report for every invoice. SPFE-S02 Articles 7–8 and Annex II; ES-RD10 Article 12; SPFE-S22.
 
-| SPFE state or action | Actor / basis | Meaning | Reporting requirement | Source |
+| SPFE state or action | Actor / basis | Meaning | Mandatory / optional / correction | Source |
 |---|---|---|---|---|
 | Presumed accepted | Derived view | Acceptance is presumed in the absence of rejection or a later rectifying invoice, under the applicable rule. | No separate acceptance report. Preserve the distinction from explicit buyer approval. | SPFE-S02 Article 7.1 |
 | Paid in full | Recipient | Recipient reports full effective payment. | Mandatory when the recipient reporting duty applies; the qualifying prepaid-invoice exception is in §5.1. | SPFE-S02 Articles 7.1/7.4; Annex II I.1 |
