@@ -6,7 +6,7 @@ status: draft
 owner: Jiaxin He
 product: spain-e-invoicing
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-03
 reviewers: []
 related:
   - PRD-SEI-107
@@ -14,6 +14,7 @@ related:
   - PRD-SEI-225
   - SPEC-SEI-004
   - SPEC-SEI-011
+  - SPEC-SEI-054
   - GLO-SEI-001
 confluence:
   publish: false
@@ -44,6 +45,44 @@ PRD107 already covers onboarding errors and recovery. PRD215 covers shared resil
 | OPS-R09 Protect investigation evidence | Apply least privilege, tenant/client and environment isolation to search, detail, audit and recovery. Mask tax identifiers and invoice content for the viewer's role. Keep secrets, private keys and raw sensitive payloads out of logs, messages and ordinary support exports. Preserve safe correlation and protected evidence references. | OPS-S02 NFR3/4/6; OPS-S03 correlation |
 
 Operation safety classes and reconciliation-first recovery remain in [PRD225 — Operation safety classes](../../prds/PRD-SEI-225-operations-resilience-support-reconciliation.md#operation-safety-classes). Retry budgets, numerical limits and escalation periods must be qualified per operation. The stakeholder's reported **six-day retention** is an unverified implementation concern. INT-ERR01's **six-day support guidance** is a different, code-specific source statement. Neither defines the required retention period, retry window or Spain reporting allowance. OPS-S03/04.
+
+### 2.1 Common outcome classifications
+
+**PROPOSAL:** These classifications describe an action's outcome and expected next action. They are not API values or codes. OPS-R03 separately governs cause classification. Business constraints and waiting states are not necessarily system failures. Keep previous successful effects and all relevant blockers visible. Mark uncertain causes as uncertain. The owning stage defines eligibility and recovery.
+
+| Classification | Meaning and expected next action |
+|---|---|
+| Success | The named action has a confirmed successful result. Continue any remaining independent work. |
+| In progress | The request was accepted and its result is not final. Check the existing request. |
+| Waiting for trigger | Nothing has failed and no request has been accepted yet. Work waits for its trigger. Show it as waiting; no action is needed. |
+| Partial result | A selection has mixed results. Show each item's result and next action separately. |
+| Prerequisite not met | Required setup, permission, approval or capability is missing. Complete or wait for that condition before acting. |
+| Business rule | The state or input does not permit the action, or requires another business action. Explain the permitted next action. |
+| Validation error | Request or document checks found malformed, missing or invalid data. Show the findings and correction owner. Hold dependent work. |
+| Authentication/configuration error | Access, credentials, a certificate or configuration is invalid for this action. Identify the problem and its correction owner. |
+| Platform rejection | An external platform explicitly refused the action or document. Preserve the reason and show the permitted next action. |
+| Technical/transient error | A service or dependency failed. Apply the operation's recovery rule before repeating work. |
+| Unknown outcome | An external action may have happened but its result is unconfirmed. Reconcile the original action before conflicting work. |
+
+### 2.2 Minimum troubleshooting information
+
+**PROPOSAL:** Authorised support staff must be able to retrieve the information below together for any e-invoicing journey. The table groups the existing OPS-R01–09 requirements; it does not define API fields or a new interface. Apply OPS-R09 to every item. Stage documents add only journey-specific information.
+
+| Information group | Retrieve under the existing requirement |
+|---|---|
+| Search | Customer-known identifiers and permitted matches, without requiring internal IDs first. OPS-R01. |
+| Company, environment and affected object | The represented company, environment, object reference and relevant version. OPS-R01/02. |
+| Requested action and relevant route | The action, requester and applicable connection or destination. OPS-R02/04/05. |
+| Last confirmed processing step | The last evidenced step, its state and any failed checkpoint. OPS-R03–05. |
+| Request, attempt and event timestamps | Request, attempt, progress and response times. Keep event time separate from observation time. OPS-R03/04. |
+| External response and known cause | Safe exact response evidence, source/version, response level where supplied, and confirmed versus suspected cause. OPS-R03. |
+| Previous attempts and correlation | Original request, retries, duplicates, diagnostic references and possible earlier external effects. OPS-R04–06. |
+| Current result and independent effects | Each affected item's result, independent successful effects and unresolved outcomes. OPS-R04/07/08. |
+| Next action, responsible party and escalation | Permitted action, blocker, responsible person or team, and escalation owner. OPS-R03/05/08. |
+
+**PROPOSAL:** This is the required investigation baseline, not a statement of current tool coverage. Mark missing evidence as not available or not defined. Existing implementation evidence must identify which items are available and which need further work. Retention and tool qualification remain under §5. No complete Ops Tooling view is confirmed.
+
+**FACT (user-supplied source; not independently checked):** The Ops Tooling input reports customer-service agents and Enablement in production, and ERP developers and Enablement in staging. It asks for searches starting from a customer-known identifier, such as an invoice number. Source: the [Admin Portal Use Cases](https://sage365.sharepoint.com/sites/sf-et-adminportals/_layouts/15/Doc.aspx?sourcedoc=%7B4665C6E9-20CB-47DB-AAFF-E55EE46DF75E%7D&file=Admin%20Portal%20Use%20Cases.docx&action=default), Ops Tooling team; version/section not supplied. These are investigation needs, not verified deployed capabilities.
 
 ## 3 Stakeholder request coverage
 

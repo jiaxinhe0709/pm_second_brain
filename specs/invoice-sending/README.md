@@ -1,6 +1,6 @@
 # Invoice sending
 
-[Sending error handling — SPEC050](../error-handling/SPEC-SEI-050-invoice-sending-error-handling.md) covers stage-specific investigation and recovery. [All stage error-handling documents](../error-handling/README.md).
+[SPEC048 — shared operational rules](../error-handling/SPEC-SEI-048-shared-error-handling-and-operational-support.md#2-common-operational-requirements) owns common classifications and diagnostics. [SPEC050 — sending-stage recovery](../error-handling/SPEC-SEI-050-invoice-sending-error-handling.md) owns investigation, recovery, SPFE interpretation and recovery acceptance. [SPEC054 — sending scenarios and ERP feedback](SPEC-SEI-054-invoice-sending-error-handling-and-troubleshooting.md) applies those rules to concrete cases and additional Ops Tooling evidence. These error-handling views are unpublished drafts. [All stage error-handling documents](../error-handling/README.md).
 
 Review sending through three specification views and a separate API reference, following [customer onboarding and connectivity](../onboarding-and-connectivity/README.md). All four draft views are authorised for Confluence publication and are based on SPEC-SEI-007 and the supplied FR sending evidence.
 

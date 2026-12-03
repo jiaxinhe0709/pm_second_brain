@@ -6,10 +6,11 @@ status: draft
 owner: Jiaxin He
 product: spain-e-invoicing
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-03
 reviewers: []
 related:
   - SPEC-SEI-048
+  - SPEC-SEI-054
   - PRD-SEI-215
   - PRD-SEI-225
   - SPEC-SEI-023
@@ -29,6 +30,10 @@ Support must identify which sending action failed, establish its actual effect a
 
 Apply [SPEC048 OPS-R01–09 — common operational requirements](SPEC-SEI-048-shared-error-handling-and-operational-support.md#2-common-operational-requirements) and the stage-specific operational requirements below. ERR-S01/02.
 
+### Relationship to SPEC048 and SPEC054
+
+**PROPOSAL:** [SPEC048 common classifications](SPEC-SEI-048-shared-error-handling-and-operational-support.md#21-common-outcome-classifications) and [minimum troubleshooting information](SPEC-SEI-048-shared-error-handling-and-operational-support.md#22-minimum-troubleshooting-information) apply across journeys. This document owns sending-stage investigation, recovery rules, SPFE interpretation and recovery acceptance. [SPEC054 sending scenarios and ERP feedback](../invoice-sending/SPEC-SEI-054-invoice-sending-error-handling-and-troubleshooting.md#4-scenario-catalogue) applies those rules to concrete cases. Functional and contract authority remains with the documents cited above.
+
 ## 2 Failure investigation and permitted recovery
 
 | ID / condition | Evidence visible to authorised Support/Engineering | Permitted next action and owner |
@@ -40,7 +45,17 @@ Apply [SPEC048 OPS-R01–09 — common operational requirements](SPEC-SEI-048-sh
 | ERR-SND-05 Invoice cancellation is refused or uncertain | Show exact earlier invoice/action, original/copy role, eligibility evidence, response and any unresolved attempt. | Apply SPEC023 withdrawal/correction boundaries and cancellation eligibility. Sending owner reconciles the exact cancellation; do not repeat sending or a lifecycle report as repair. |
 | ERR-SND-06 Incident affects a batch or automatic sending | Search by dataset, route, time, invoice/error status and external reference. Preserve per-invoice and per-action progress. | Operations uses OPS-R07 on eligible failed actions only; completed invoices/actions stay outside the recovery selection. |
 
+### 2.1 Same requests and corrected revisions
+
+**PROPOSAL:** For sending recovery, repeating the same request means using the same request identity and the same input. Any change to request data, a file or a representation requires a corrected revision, even if fiscal data is unchanged. Keep the revision linked to the earlier action. A rectifying invoice remains a separately issued invoice. Apply [SPEC023 recovery](../invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md#exceptions-errors-and-recovery), lines 138–159, and [SPEC024](../invoice-sending/SPEC-SEI-024-invoice-sending-sequence-and-reuse-assessment.md), lines 169–184.
+
+**PROPOSAL:** Repeat only with current permission and evidence that repetition cannot duplicate an earlier effect. Reconcile possible external effects first. A configuration-only fix can permit repetition when input is unchanged and the applicable stage rule allows it. A required corrected revision cannot be replaced by repetition of unchanged input. Submit only after prerequisites are met when no request was accepted. These distinctions apply to ERR-SND-01–06; they do not override the owning functional rules. Retry intervals and limits remain unqualified.
+
+### 2.2 SPFE error interpretation
+
 Use [SPEC011 — SPFE response and error matrix](../SPEC-SEI-011-public-platform-connector-solution-specification.md#spfe-response-and-error-matrix) for source-dependent classifications. Keep exact source codes and their operation/version bindings. INT-ERR01 applies only where its selected contract is qualified. Neither a message-resource key nor an HTTP status alone proves the external effect or safe replay. ERR-S02–04.
+
+**PROPOSAL — Phase 1 SPFE feedback:** Apply the rule above to ERP feedback for platform rejection and technical/transient error. Mark an absent code or unconfirmed binding as not defined. Preserve the whole-request or invoice-level response where supplied. Use the [SPEC011 business/technical mapping](../SPEC-SEI-011-public-platform-connector-solution-specification.md#business-and-technical-error-mapping) and original business/technical messages identified in REF ERR-S04. A message-list key is not automatically a returned code.
 
 ## 3 Spain use and reuse qualification
 
