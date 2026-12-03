@@ -1,6 +1,6 @@
 # Error handling and operational support
 
-Start with [SPEC048 — Shared error handling and operational support](SPEC-SEI-048-shared-error-handling-and-operational-support.md). It owns proposed search, diagnostic history, version visibility, portal actions and bulk controls. Stage documents identify the additional evidence, safe next action, owner and acceptance coverage. Functional rules and external code catalogues stay in their existing owning specs.
+Start with [SPEC048 — Shared error handling and operational support](SPEC-SEI-048-shared-error-handling-and-operational-support.md). It owns proposed common outcome classifications, minimum troubleshooting information, search, diagnostic history, version visibility, portal actions and bulk controls. Stage documents identify the additional evidence, safe next action, owner and acceptance coverage. Functional rules and external code catalogues stay in their existing owning specs.
 
 ## Stage documents
 
@@ -8,7 +8,7 @@ Start with [SPEC048 — Shared error handling and operational support](SPEC-SEI-
 |---|---|---|
 | Onboarding and connection/configuration changes | [SPEC004 — Onboarding failure and reconciliation](../SPEC-SEI-004-onboarding-failure-and-reconciliation-solution-specification.md#operational-investigation-and-recovery) | SPEC038/039; certificate controls in SPEC001 |
 | Transformation and validation | [SPEC049 — Transformation and validation error handling](SPEC-SEI-049-transformation-and-validation-error-handling.md) | SPEC005/008/015 |
-| Invoice sending, including cancellation requests | [SPEC050 — Invoice sending error handling](SPEC-SEI-050-invoice-sending-error-handling.md) | SPEC023/024/043 |
+| Invoice sending, including cancellation requests | [SPEC050 — sending-stage investigation, recovery, SPFE interpretation and acceptance](SPEC-SEI-050-invoice-sending-error-handling.md); [SPEC054 — concrete sending scenarios, ERP feedback and additional diagnostics](../invoice-sending/SPEC-SEI-054-invoice-sending-error-handling-and-troubleshooting.md) | SPEC023/024/043 |
 | Invoice receiving, retrieval, download and ERP handoff | [SPEC051 — Invoice receiving and retrieval error handling](SPEC-SEI-051-invoice-receiving-and-retrieval-error-handling.md) | SPEC026/027/042 |
 | Invoice lifecycle and reporting | [SPEC052 — Invoice lifecycle and reporting error handling](SPEC-SEI-052-invoice-lifecycle-and-reporting-error-handling.md) | SPEC029/030/041 |
 | Offboarding, disconnection and exit recovery | [SPEC053 — Customer offboarding error handling](SPEC-SEI-053-customer-offboarding-error-handling.md) | SPEC032/033 |
