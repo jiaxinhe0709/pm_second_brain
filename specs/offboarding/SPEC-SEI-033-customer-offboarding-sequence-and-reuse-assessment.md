@@ -6,7 +6,7 @@ status: draft
 owner: Jiaxin He
 product: spain-e-invoicing
 created: 2026-10-22
-updated: 2026-11-23
+updated: 2026-12-03
 reviewers: []
 related:
   - SPEC-SEI-003
@@ -158,8 +158,8 @@ The detailed public retrieval/reporting contracts stay in their owning feature s
 |---|---|---|
 | GAP-01 Removal scope and provider sequence | Pin the actual version/build and country/provider contract; qualify address/direction/whole-connection removal, notice, dates, receiving propagation and shared dependencies. | Connector/Routing/provider owners; blocks affected automated cutoff/release. OFF-Q04. |
 | GAP-02 Completion and reconciliation | Demonstrate action correlation, state freshness, asynchronous completion, timeouts, absent-address ambiguity, partial effects and retry safety. | API/Operations/provider owners; no `202`-to-complete shortcut. OFF-A05/23. |
-| GAP-03 Entity, relationship and post-exit access | Qualify dataset/entity/address mapping, delegate authority, platform versus product contract, independent credentials and actual restricted login/access. | Identity, dataset, Product/Commercial/Security owners; blocks unsupported partial release or historical/export access promise. OFF-A13/20. |
-| GAP-04 Export and accepted custody | Demonstrate inventory coverage, exact originals/copies, events/receipts, secure resumable delivery, manifest integrity, delta generation, destination import and data disposition. | Records, retrieval, DTS and destination owners; blocks complete-export or transferred-custody claim. OFF-Q05; OFF-A18/19/25. |
+| GAP-03 Entity, relationship and post-exit access | Qualify dataset/entity/address mapping, delegate authority, platform versus product contract and independent credentials. [Annex A](#annex-a-evidence-historical-data-export-after-disconnection) records ERP/product decisions to be determined: post-cancellation access, copy/export period and duration, customer communication (available information, channel and duration), and PPFE arrangements agreed with each platform. | Identity, dataset, Product/Commercial/Security for dependency qualification; accountable post-exit access/export owner TBD in PRD-SEI-243. Blocks unsupported partial release or historical/export access promises. OFF-A13/20. |
+| GAP-04 Export and accepted custody | [Annex A](#annex-a-evidence-historical-data-export-after-disconnection) records per-invoice retrieval evidence, not a proven complete offboarding export. ERP/product must determine post-cancellation export scope, internal processing-history retention/export and duration, and bulk-export scope under OFF-Q05 and draft OFR12. Technical unknowns remain byte-for-byte retention and retrieval of original invoice/source files, in-flight/retry-queued invoices at cutoff, and SPFE historical coverage pending Compliance confirmation. Qualify agreed inventory coverage, originals/copies, events/receipts, secure resumable delivery, manifest integrity, deltas, destination import and disposition. | Records, retrieval, DTS and destination for capability qualification; accountable post-exit access/export owner TBD. Blocks complete-export or transferred-custody claims. OFF-Q05; OFF-A18/19/25. |
 | GAP-05 Earlier duties and time periods | Resolve OFF-Q01/02/03/06 with product terms, legal roles, applicable rights, retention schedules, permitted actors/channels and operational escalation. | Product/Operations/Legal/Tax/Privacy/Security/providers; blocks dependent expiry, credential release or deletion. OFF-A16/17/21/22. |
 | GAP-06 Current Spain evidence and isolation | Qualify authoritative receiving change sequence, public access/representation, cross-provider work and applicable effective dates. Keep all local rules out of another country's defaults. | Spain Compliance and platform owners; blocks affected activation. OFF-A10/24. |
 
@@ -194,3 +194,111 @@ These checks are evidence requirements, not executed tests. API documentation al
 | SPFE-S11/17 | [CustomerInvoiceEvents.wsdl](<../../context/WSDL servicios web - PRE_23_11_26/CustomerInvoiceEvents.wsdl>) and [SupplierInvoiceEvents.wsdl](<../../context/WSDL servicios web - PRE_23_11_26/SupplierInvoiceEvents.wsdl>), PRE release 23 November 2026; named operations/bindings. | Event submission contracts. No post-switch authority allocation. |
 
 The original-file inventory and authority limits remain in [RES-SEI-002](../../context/RES-SEI-002-spain-public-platform-technical-evidence.md). The local examples and English extracts are reading aids, not proof of field-mapping completeness or implementation readiness. Copy-right and privacy sources, with their limits, are in SPEC-SEI-032 REF beside the owning behaviour.
+
+## Annex A Evidence: Historical Data Export After Disconnection
+
+**Scope:** Spain e-invoicing historical export only. Current state: December 2026. This annex records evidence; it does **not** define retention periods, post-cancellation commercial policy, PPFE arrangements, or a target solution.
+
+### A.1 Evidence summary
+
+| Area | Current evidence | After disconnection | Classification |
+|---|---|---|---|
+| **Invoice files / original payloads** | Inspected shared Domain Services code supports per-invoice Query → Retrieve → attachment download for authorised customers. [RES-SEI-012 §2 C01/C07](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table). The FR guide documents original/source attachment retention ([INT-RCV01, Polling, formats, and extracted data](<../../context/FR API/Receiving/receive-e-invoice-guide-extract.md#polling-formats-and-extracted-data>)), but **whether original invoice/source files are retained and retrievable byte-for-byte remains unresolved**. The hashing/provenance controls in [SPEC-SEI-008 Part 2 §2, UM-05/06](../SPEC-SEI-008-spain-ubl-mapper-migration-to-dts-solution-specification.md#2-runtime-lifecycle) and source-capture/read controls in [SPEC-SEI-010 Part 2, RSD-04/07](../SPEC-SEI-010-consult-and-download-ubl-from-public-platform-for-einvoices-received.md#activity-lifecycle) are **draft design evidence, not implemented behaviour**. They do not demonstrate byte-for-byte retention and retrieval in the current Spain implementation. SPFE technical documentation describes invoice query/download services; it does not verify Sage implementation in Spain. | Sage API availability after disconnection is not established. | **Existing shared retrieval / Draft preservation design / Spain implementation unverified** |
+| **Historical invoices** | Historical invoices can be queried/listed through existing shared Domain Services mechanisms, subject to documented query/pagination constraints. [RES-SEI-012 §2 C07](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table). | Whether the ERP/application continues to expose them after cancellation is an ERP/product decision. | **Existing shared capability / Spain applicability unconfirmed** |
+| **Lifecycle / status history** | Inspected shared Domain Services code exposes invoice history/status information. [RES-SEI-012 §2 C09](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table). SPFE documentation describes final issuer/recipient states, not necessarily Sage's complete intermediate processing history. | Exportability after disconnection is not established. | **Existing shared capability / Spain applicability unconfirmed** |
+| **Receipts / acknowledgements** | The FR retrieval guide documents some lifecycle/processing evidence ([INT-RCV01 §3.1](<../../context/FR API/Receiving/receive-e-invoice-guide-extract.md#31-retrieve-the-new-e-invoice>)). No evidence shows a complete exit package containing all receipts/acknowledgements (not found in the sources reviewed for this annex: RES-SEI-012, INT-RCV01/03, SPEC-SEI-016, SPEC-SEI-010). | Not proven exportable after disconnection. | **Unclear** |
+| **Processing / audit evidence** | Inspected shared Sage code and the documented FR Retrieve API expose processing information including status/error history, timestamps and technical identifiers used for processing/support. [RES-SEI-012 §2 C09/C22](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table); [INT-RCV03](<../../context/FR API/Receiving/retrieve-e-invoice.openapi.json>), `components.schemas.invoiceHistoryItem`, including `meta.createdAt`. | Whether this internal history is retained/exportable after disconnection, and for how long, remains to be determined. | **Inspected shared code / FR API documentation / Spain implementation unverified** |
+| **Errors / rejections** | Inspected shared code exposes processing/error history. [RES-SEI-012 §2 C09/C21](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table). | Post-disconnection exportability is not established. | **Existing shared capability / Spain applicability unconfirmed** |
+| **Attachments** | Inspected shared code and the FR retrieval guide describe invoice-related attachments/download links. [RES-SEI-012 §2 C07](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table); [INT-RCV01 §4](<../../context/FR API/Receiving/receive-e-invoice-guide-extract.md#4-download-invoice-attachments>). | Continued availability after disconnection depends on application/access behaviour. | **Existing shared capability / FR API documentation / Spain implementation unverified** |
+| **In-flight / retry-queued work** | SPEC-SEI-032 discusses unfinished work/cutover handling, but this is proposal material. **Current implementation behaviour for invoices still processing or queued for retry at cutoff remains unknown.** | No implemented behaviour has been evidenced for completion before export, export as pending, later delta export, handover, or retained access until completion. | **Not found / Proposal** |
+| **Bulk export** | User multi-file/ZIP export is **outside the initial public-platform receiving proposal, pending Product assessment (RSD-G09)**: [SPEC-SEI-016, Source intake and download scope, ZIP row](../archive/SPEC-SEI-016-invoice-receiving-retrieval-and-download-solution-specification.md#source-intake-and-download-scope); [SPEC-SEI-010, Open decisions and production gates, RSD-G09](../SPEC-SEI-010-consult-and-download-ubl-from-public-platform-for-einvoices-received.md#open-decisions-and-production-gates). No implemented offboarding bulk-export capability has been evidenced (not found in the sources reviewed for this annex: RES-SEI-012, INT-RCV01/03, SPEC-SEI-016, SPEC-SEI-010). | Not proven. | **Draft scope proposal / Implementation not evidenced** |
+| **Completeness evidence** | Existing pagination/query mechanisms do not demonstrate that an exit export contains every required invoice, event, receipt and processing record. Manifest/count/hash concepts appear in SPEC-SEI-032 only. | Not proven. | **Not found / Proposal** |
+
+**Current expectation:** after cancellation the customer usually keeps read-only access to data in the application; API access is not planned unless legally required. To be confirmed per ERP/application. This is not confirmed behaviour.
+
+**Evidence limits:** [RES-SEI-012 §1](../../research/private-platform-integration/01-sage-current-capabilities.md#1-summary) records code inspection on 23 November 2026, not verified production deployment. INT-RCV01 is supplied FR guide evidence received 22 October 2026. INT-RCV03 is supplied OpenAPI `1.0.0`, received 13 November 2026 ([snapshot register](<../../context/FR API/Receiving/openapi-source-snapshots.json>)). These sources do not confirm Spain or post-cancellation availability.
+
+### A.2 What appears available elsewhere
+
+#### SPFE
+
+Evidence supports invoice query/download and final-state information independently of Sage's normal invoice retrieval path.
+
+The remaining pending question is whether SPFE provides the customer with sufficient historical information after leaving Sage, particularly the extent of historical/status information available.
+
+#### PPFE
+
+No common behaviour should be assumed.
+
+A customer may stop using Sage while continuing with the same private platform through another application. Historical access/export therefore **needs to be agreed with each platform**.
+
+### A.3 Information that appears Sage-specific
+
+The strongest candidate for information that may not be reproducible from SPFE/PPFE is **Sage processing evidence**, including where evidenced:
+
+- intermediate processing/status history;
+- errors and retry information;
+- processing timestamps;
+- trace/correlation identifiers;
+- routing/processing metadata;
+- unfinished or retry-queued processing state at cutoff.
+
+These records may therefore matter more to an offboarding assessment than duplicating invoice documents already obtainable from another authoritative platform.
+
+Whether this internal processing history is retained/exportable after disconnection, and for how long, remains an **ERP/product decision to be determined**.
+
+### A.4 Decisions still to be made
+
+These are **ERP/product decisions, not open technical questions**:
+
+1. Whether post-cancellation access is provided by each ERP/application.
+2. Whether customers receive a period in which they can obtain a copy of their data.
+3. The duration and commercial conditions of any such period. The duration may need to align with each private platform's own access/retention policy, so it may differ by platform.
+4. Whether an ERP/application provides a historical export after cancellation.
+5. **Whether Sage internal processing history is retained/exportable after disconnection and for how long.**
+6. **Who is accountable for post-exit access and export; PRD-SEI-243 currently records the owner as TBD.**
+7. **How the ERP/application informs the customer what historical information remains available, through which channel, and for how long.**
+8. What PPFE access/export arrangements apply — **to be agreed with each private platform**.
+9. Offboarding export scope, including any bulk export, under **OFF-Q05 and draft OFR12**. RSD-G09 concerns user multi-file/ZIP export in the public-platform receiving proposal only ([SPEC-SEI-010, Open decisions and production gates, RSD-G09](../SPEC-SEI-010-consult-and-download-ubl-from-public-platform-for-einvoices-received.md#open-decisions-and-production-gates)).
+10. How long Sage retains the customer's e-invoices and related records after disconnection (subject to legal/retention constraints).
+
+The previous **90-day period is not an approved policy or requirement** and must not be used as current behaviour. It came from a draft proposal for transition assistance / self-service export.
+
+### A.5 Information still unknown
+
+#### Original-file fidelity
+
+- **Unknown:** whether original invoice/source files are retained and retrievable **byte-for-byte**, rather than reconstructed or re-serialised for retrieval.
+- This affects whether an export can be evidenced as containing the actual original file.
+
+**Draft design evidence:** [SPEC-SEI-008 Part 2 §2, UM-01/05/06/08](../SPEC-SEI-008-spain-ubl-mapper-migration-to-dts-solution-specification.md#2-runtime-lifecycle) proposes source/digest capture, exact-byte hashes, immutable result provenance and checksum-verified transfer for transformation inputs/results. [SPEC-SEI-010 Part 2, RSD-04/07](../SPEC-SEI-010-consult-and-download-ubl-from-public-platform-for-einvoices-received.md#activity-lifecycle) proposes source-byte capture and integrity checks on stored-file reads; [Part 3, RSD-D04/D06](../SPEC-SEI-010-consult-and-download-ubl-from-public-platform-for-einvoices-received.md#data-and-ownership) separates source and derived artefacts. These are proposed design controls, not evidence of implemented byte-for-byte retention and retrieval in Spain. They do not establish a Spain legal requirement for such preservation.
+
+#### In-flight / retry-queued invoices
+
+- **Unknown:** how the **current implementation** handles invoices that are still processing or queued for retry when disconnection occurs.
+- No current evidence establishes whether they are completed before cutoff, exported as pending, processed later, handed over, or made available through a later retrieval.
+
+#### SPFE
+
+- **Pending:** what historical information remains directly available to the customer through SPFE independently of Sage, particularly whether the available information is sufficient beyond invoice documents and final states.
+- Confirmation remains pending with Compliance.
+
+Post-cancellation access duration, export windows and PPFE arrangements are **not included here as technical unknowns** because the latest clarification establishes them as ERP/product decisions to be determined.
+
+### A.6 Evidence-based conclusion
+
+Shared Domain Services code supports **per-invoice retrieval**. Spain implementation coverage and post-disconnection availability remain unverified. [RES-SEI-012 §2 C07](../../research/private-platform-integration/01-sage-current-capabilities.md#2-capability-table); the A.1 evidence limits apply.
+
+What is **not currently evidenced** is an implemented mechanism that can, after disconnection:
+
+1. export the relevant historical dataset as an offboarding dataset rather than normal invoice-by-invoice retrieval;
+2. include Sage-specific processing/history evidence where required;
+3. demonstrate whether exported original files are the **byte-for-byte originals**;
+4. deal demonstrably with **in-flight and retry-queued records** at cutoff; and
+5. prove export completeness through an inventory, reconciliation, counts, hashes, or equivalent evidence.
+
+A.1 records the separate receiving ZIP/export scope decision. Offboarding export scope remains subject to OFF-Q05 and draft OFR12. No implemented offboarding bulk-export capability has been evidenced in the sources reviewed for this annex.
+
+Therefore, **additional capability may be required**, but the exact requirement cannot yet be determined solely from the technical evidence. It depends on the ERP/product decisions above, the unresolved original-file and in-flight-processing questions, and the remaining SPFE evidence.
+
+SPEC-SEI-032's export package, manifest and transition concepts remain **proposal material**, not evidence that those capabilities exist today.

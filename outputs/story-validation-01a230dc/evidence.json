@@ -5815,12 +5815,25 @@
     "All source stories, workbooks, specs, document statuses and publication settings are preserved. Findings and acceptance examples are proposals, not approved changes."
   ],
   "follow_up": {
-    "date": "2026-12-01",
+    "date": "2026-12-03",
     "example_story": "STORY-SEI-SND-013",
     "preview": "sending-story-example.html",
-    "status": "local example pending user review",
+    "status": "Sending drafts rewritten using the agreed outcome and template",
     "changed_outcomes": 1,
     "unchanged_outcomes": 18,
-    "note": "Original review source hashes and findings are preserved as a pre-edit snapshot. Only the Sending portions of F01/F03 are addressed by this example; other stories and disclosed qualification gates remain."
+    "note": "All 26 earlier core review items have an explicit scenario or dependency owner. The core outcome includes confirmed results and recovery. The batch outcome is a separate local candidate; no new notification story is assumed.",
+    "scenario_count": 10,
+    "candidate": "STORY-SEI-SND-017",
+    "candidate_scenarios": 6
+  },
+  "product_source_correction": {
+    "recorded_on": "2026-12-03",
+    "workbook_scope": [
+      "Sage 50",
+      "Sage 200"
+    ],
+    "sage_active_input": "work/story-review/product-inputs.json",
+    "comparison": "work/story-review/product-input-comparison.html",
+    "limit": "Earlier workbook row counts are not an assessment of Sage Active coverage."
   }
 }

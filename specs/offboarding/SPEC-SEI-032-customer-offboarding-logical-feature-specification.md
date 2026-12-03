@@ -6,7 +6,7 @@ status: draft
 owner: Jiaxin He
 product: spain-e-invoicing
 created: 2026-10-22
-updated: 2026-11-10
+updated: 2026-12-03
 reviewers: []
 related:
   - SPEC-SEI-003
@@ -123,20 +123,39 @@ If destination state becomes uncertain during propagation, stop only the unsafe 
 
 Before authorisation, the customer and Operations must see current and destination operators; selected entities/directions; requested and observed cutoff; commercial end date; each remaining action/channel; support hours and response/escalation terms; support end/review date; archive custodian and copy-request channel; export scope/readiness/expiry; fees or contractual limits; provider notice requirements; and the next action/owner for unresolved items. Dates must name their start event and time zone. OFF-R09/12.
 
+The table maps the ERP/product choices to [SPEC-SEI-031 open decisions](SPEC-SEI-031-customer-offboarding-solution-summary.md#7-decisions-needed-before-a-customer-commitment) where they fit. Evidence: [SPEC-SEI-033 Annex A](SPEC-SEI-033-customer-offboarding-sequence-and-reuse-assessment.md#annex-a-evidence-historical-data-export-after-disconnection).
+
+These are ERP/product decisions to be determined. This specification does not set them.
+
+| Decision mapping | ERP/product decision to be determined |
+|---|---|
+| OFF-Q01 | Whether post-cancellation historical access is provided, how it is provided and for how long. |
+| OFF-Q01/03 | Whether customers receive a period to obtain a copy of their data, its duration and commercial conditions, subject to applicable copy rights. |
+| OFF-Q01 | Whether a transition support/self-service export period is offered, its duration and commercial conditions. The 90-day period is only a draft option. The duration may need to align with each private platform's own access/retention policy, so it may differ by platform. |
+| OFF-Q05 | Whether a historical export is offered after cancellation and its scope. |
+| OFF-Q03/05 | Whether Sage internal processing history is retained/exportable after disconnection and for how long. |
+| New – not yet in SPEC-SEI-031 | Who is accountable for post-exit access and export. [PRD-SEI-243](../../prds/PRD-SEI-243-customer-offboarding-and-provider-exit.md) records the owner as TBD. |
+| New – not yet in SPEC-SEI-031 | How the ERP/application informs the customer what historical information remains available, through which channel and for how long. It must provide this information once the decisions are made. OFF-R09/12. |
+| OFF-Q02/05 | PPFE historical access/export arrangements, to be agreed with each private platform. No common behaviour is assumed. |
+| OFF-Q05 | Agree offboarding export scope under draft OFR12, including any bulk export. RSD-G09 covers user multi-file/ZIP export in the public-platform receiving proposal only. |
+| OFF-Q03 | How long Sage retains the customer's e-invoices and related records after disconnection, subject to legal/retention constraints. No retention period is set here. |
+
 ### Proposed planning periods
 
-These are candidates for OFF-Q01 and PRD-SEI-243, not approved requirements or existing service levels.
+These are candidate options from a draft proposal for OFF-Q01 and PRD-SEI-243, not approved policy, requirements or existing service levels.
 
 | Item | Candidate | Why this boundary is separate |
 |---|---|---|
 | Planned preparation | 30 calendar days before intended cutoff; shorter by explicit agreement or emergency process. | Allows destination and inventory work. It cannot override a provider's evidenced notice requirement. |
-| Transition support and self-service export | 90 calendar days after observed cutoff for the affected scope. | Provides a bounded assistance/access offer. Staged cutovers have separately recorded dates. The commercial end may differ. |
+| Transition support and self-service export | Draft option: 90 calendar days after observed cutoff for the affected scope. | The offer depends on the ERP/product decision above. Duration may vary to align with each private platform's access/retention policy. Staged cutovers have separately recorded dates. The commercial end may differ. |
 | Unresolved historical obligations | Until completion or evidenced handover; review at least every 30 calendar days and before any earlier due date. | A fixed account expiry cannot decide legal authority or make an unpaid invoice disappear. |
 | Copy access, records and credentials | No common duration proposed. Use the applicable approved schedule or actual dependency end. | They have different purposes and triggers. REF-COPY; REF-PRIVACY. |
 
 OFF-R12 requires a recorded decision before any of these durations becomes a customer promise. OFF-Q01 must also decide reminder timings, support response targets, charges and the authority for extensions. Do not infer those terms from the candidate periods.
 
 ### When a period expires
+
+These proposed expiry controls depend on the agreed ERP/product support, access and export arrangements. Applicable legal rights and duties still apply.
 
 | Condition | Required result | Next action |
 |---|---|---|
@@ -153,6 +172,8 @@ The copy-right baseline is four years from each invoice's issue under Article 2 
 ## 5 Export and evidence handover
 
 ### Scope and package
+
+The package, manifest and transition concepts in this section are proposals conditional on the section 4 ERP/product decisions. They are not evidence of implemented behaviour.
 
 An authorised customer must be able to obtain the agreed evidence under OFR12. Agree the package before cutoff. For product-only cancellation or a partial exit, a verified continuing archive can avoid an unnecessary bulk transfer, but the customer must still have the permitted export/copy path. Record whether delivery is to the customer, an authorised destination or an accepted archive custodian. REF-PRODUCT; OFF-R13.
 

@@ -1,0 +1,196 @@
+Sage 50 - eInvoicing onboarding
+
+RUN THE JAVASCRIPT
+figma-prototipos.js is a Figma plugin, not a browser or Node.js entry point.
+In Figma desktop, open a Design file, then use Plugins > Development > Import plugin
+from manifest and select manifest.json in this folder. Run the imported plugin.
+The original design file is optional. Without its template nodes, the plugin creates
+the proposals on the current page using built-in screen dimensions and buttons.
+It uses Inter when Segoe UI is unavailable. If a reused library button has an
+unavailable font, it creates a plain editable button instead.
+For the interactive browser demo, open prototipos-einvoicing.html directly.
+Generator regression checks: node --test tests/prototype-einvoicing.test.mjs
+(run from the repository root). These use a Figma API double; editor verification
+is still needed for the generated visual layout and presentation interactions.
+
+REVIEW
+Open prototipos-einvoicing.html in a browser. Both proposals start with eInvoicing off,
+the company disconnected from SXP, and all five invoice platforms disconnected.
+
+SXP ONBOARDING
+The cloud-services wizard is recreated from the supplied onboarding image, in English:
+Welcome → Company details → Sage account (Verify) → Connection (Connect) → success (Accept).
+The sidebar, black Sage header, read-only company fields, account verification, log,
+progress bar and success confirmation follow the supplied reference. Demonstration data
+replaces the example company's details. Account verification and connection are simulated.
+The Next button requires account verification. Platform settings remain locked until the
+success confirmation is accepted. Cancelling the wizard leaves eInvoicing off.
+Cancelling or navigating back invalidates pending verification callbacks. Connection
+progress disables navigation and cancellation until the success confirmation is accepted.
+No invoice platform is connected automatically by completing SXP onboarding.
+Disabling/re-enabling eInvoicing after SXP connection does not repeat onboarding.
+
+PLATFORMS AND BULK SETUP
+Compact table and Selector + details support five platforms, public platform first.
+Certificates are configured at company level before platform connections.
+The public platform uses company certificates; private platforms also require username/password.
+The certificate is not read, uploaded or stored. All API results are simulated.
+Connect and Disconnect update the connection state independently for each platform.
+Saving an enabled company opens Customers / Suppliers bulk setup. Domestic businesses
+are selected by default, with Public platform and customer format UBL. All row values
+are editable. Customer formats: UBL, Facturae, EDIFACT, CII. Suppliers have no format column.
+Platform choices are connected platforms. An unavailable public default must be replaced
+for selected rows before Accept. Accept applies both tabs; Cancel discards only bulk edits.
+Changes can also be made later in Customer maintenance and Supplier maintenance.
+
+FIGMA IMPORT
+Keep manifest.json and figma-prototipos.js together, then in Figma desktop use:
+Plugins > Development > Import plugin from manifest. Run Sage 50 - eInvoicing onboarding.
+The plugin adds editable English screens under Néstor → eInvoicing when the original
+template is available; otherwise it uses the current page. It reuses the local library
+text button when available. It recreates the wizard from the supplied image and no longer depends
+on locating the cloud-services frame. It replaces its earlier generated proposal boards
+and preserves the original company maintenance screen.
+The Figma file has not been modified directly: the connector plan limit remains reached.
+The plugin passes syntax and generator regression checks but has not been visually verified in Figma.
+The HTML supports arbitrary combinations of connections and contact edits; Figma state
+screens demonstrate individual transitions, with illustrative dropdown choices.
+
+COMPANY SAVE ACTION
+Save replaces Edit in the top-left company toolbar and keeps the same save/bulk-setup flow.
+The previous bottom OK button has been removed.
+
+CERTIFICATE AND PLATFORM USAGE UPDATE
+Five platforms including Public platform. Initial state remains disabled, no certificates, no connections.
+Certificates use Compact table only, with two visible rows and vertical scrolling for additional certificates.
+Add certificate reuses the file picker and offers a demo certificate for reviewing multiple entries.
+Only file names and display labels are kept in memory; files are not read or transmitted.
+Both public and private platforms support Send, Receive or Send & receive.
+Every selected direction requires a previously configured certificate; both directions may share one.
+Private platforms additionally require username and password. Passwords remain only in the open draft.
+Connection edits and cancellation preserve previous settings until committed. In-use certificates cannot
+be removed until reassigned or the referencing platforms are disconnected.
+The main platform table includes Platform usage. Selector views also show usage and assignments.
+The native Figma plugin includes editable certificate proposals and illustrative usage/assignment screens;
+its state routes do not implement arbitrary combinations. Use the HTML for full interactive behaviour.
+
+LATEST REFINEMENT
+Certificates now use only Compact table. The table always has at least two rows, even empty,
+and a fixed-height viewport with a sticky header and vertical scrolling beyond two certificates.
+Add certificate includes Certificate password (optional for unprotected certificates).
+The prototype records only whether a password was supplied; it does not retain the password.
+Private connection is a two-step flow: Authentication (username/password, Next), then Usage
+and certificates. Authentication is required before the second step. Back returns to authentication;
+Cancel leaves the existing connection unchanged. Authentication is simulated.
+
+LATEST AUTHENTICATION FLOW
+Private platform setup now opens one configuration screen with Authentication status,
+Platform usage and Certificates by usage. Credentials configured / Credentials not configured
+indicates readiness. Configure credentials / Change credentials opens a separate form with
+username and password. Save credentials returns to platform configuration; Cancel, X and Escape
+discard only the credential form edits and preserve usage/certificate selections.
+Connecting requires configured credentials. Configuration changes, including credential status,
+are committed when Connect / Save connection is selected; cancelling platform setup preserves
+the previous configuration. Existing connections reopen with Credentials configured.
+
+LATEST BULK ROUTING UPDATE
+Customers: Sending platform lists connected company platforms supporting Send or Send & receive.
+Suppliers: Receiving platform lists connected company platforms supporting Receive or Send & receive.
+Both default to Public platform; an unavailable public default is flagged and must be changed for
+selected rows. Private customer platforms reveal Format (default UBL) and Destination platform
+(default Public platform). Private supplier platforms reveal Origin platform (default Public platform).
+The same 15-item directory is used for destination and origin, including the five configurable company
+platforms. Public rows require neither a format nor routing platform. Returning to private resets the
+defaults. Tabs preserve draft edits; Accept validates direction eligibility and private-only fields.
+Additional directory platform names are placeholders. Figma includes illustrative public/private snapshots.
+
+LATEST LAYOUT UPDATE
+Company maintenance, service dialogs, bulk setup and the SXP wizard now use fixed outer dimensions
+for the current viewport. Content scrolls internally; headers and footer actions remain anchored.
+Feedback, certificate assignment directions and credential status reserve space when not displayed.
+Bulk Customers always includes Format and Destination platform columns. Suppliers always includes
+Origin platform and reserves the same horizontal grid; there is no supplier format field.
+Public-platform rows show Not required in private-only columns. Switching public/private platforms
+does not change the table widths, row heights, dialog size or footer position.
+
+LATEST COMPACT LAYOUT
+Company maintenance no longer shows SXP connection text, certificate counts/help text, platform
+help text, public-platform highlighting/subtitle or connected-platform totals. Spacing and row
+heights are compact, with no outer company content scrollbar at standard desktop sizes. The
+certificate list retains its dedicated scrollbar for more than two certificates.
+Each dialog now has its own content-sized envelope, including room for conditional fields and
+feedback, so switching options does not resize it. Sending/receiving certificate slots are stacked
+vertically. Smaller viewports retain internal scrolling when required to keep controls accessible.
+
+LATEST MODAL FLOW
+Platform connection windows no longer include demo footnotes, Simulate error buttons or inline
+error placeholders. They are compacted for their maximum content footprint. Validation errors
+open a separate frontmost Error window with Accept, leaving the current form and its edits intact.
+Credentials and certificates opened from a platform appear in a separate layer above that platform.
+The underlying platform remains visible and inert. Cancel, X and Escape close only the frontmost
+child and return to the same connection draft. Saving credentials or adding a certificate updates
+the platform draft and returns to connection setup. Errors can overlay either the platform or child.
+The demonstration remains simulated; no passwords or certificate contents are sent to a service.
+
+THIRD COMPANY LAYOUT · SEND / RECEIVE
+The Send / Receive proposal groups selected platforms by invoice direction, with Add platform in
+each group. Multiple platforms can be selected per direction, including the same platform in both.
+Public-platform configuration selects a company certificate for that direction. Private-platform
+configuration requires credentials and a company certificate for the selected direction.
+Saving adds the platform to the relevant group; Cancel preserves previous settings. Removing it
+from one group preserves its configuration in the other group. Direction membership synchronises
+with the two earlier proposals and with the eligible sending/receiving options in bulk setup.
+Private credentials are shared for the same platform across both directions. The initial state
+remains disabled and requires SXP onboarding before configuration. Native Figma adds illustrative
+editable screens for this proposal; use the HTML for fully stateful interaction.
+
+PRIVATE PLATFORM CERTIFICATES
+The Send / Receive proposal now requires a company certificate for private platforms too.
+Each direction stores its own certificate; saving requires both configured credentials and a valid
+certificate selection. Adding certificates and editing credentials still use overlay dialogs.
+
+SXP STATUS CHOICE ON ACTIVATION
+Every time Enable eInvoicing is checked, a compact Company SXP connection dialog offers two
+buttons: Company already connected to SXP, and Company not connected to SXP.
+Already connected enables company settings immediately, with no wizard. Not connected opens
+the existing onboarding wizard and keeps settings disabled until it completes. Neither option
+connects any invoice platform automatically. Closing or escaping the choice leaves activation off.
+
+DEFAULT CERTIFICATE, SAGE CERTIFICATE AND FILE SIGNING
+Add company certificate includes Set as default certificate, initially checked when no default exists.
+The table shows a Default checkbox. Marking a default clears the previous default; unmarking permits
+no default. New platform assignments propose the default company certificate. Existing valid explicit
+assignments are preserved when editing, so changing the company default does not rewrite connections.
+Each assignment selector offers Sage certificate or any configured company certificate, labelled Default
+where applicable. Sage certificate can be selected even when the company has no uploaded certificates.
+All three proposals include Sign the eInvoicing file before sending, initially unchecked, for sending
+configurations. This flag is saved per platform; receiving-only edits preserve existing sending choices.
+The prototype models Sage certificate selection and file signing; no real signing service is called.
+
+SEPARATE CERTIFICATE SOURCE
+Each applicable direction has two mutually exclusive radio buttons: Sage certificate or Company
+certificate. The dropdown contains company certificates only and is disabled while Sage is selected.
+The company dropdown remains visible to reserve layout space. Switching back restores the previously
+chosen company certificate or suggests the default. Certificate source and assignments are independent
+for sending and receiving, in all three proposals. Existing configured Sage selections reopen as Sage.
+
+DEFAULT CERTIFICATE QUESTION
+The add-certificate form no longer contains a default checkbox. After Add certificate, if no
+default exists, a frontmost question asks whether the new certificate should be the default.
+Yes adds it as default. No adds it without a default; the next addition asks again if none exists.
+If a default already exists, the new certificate is added without prompting and without changing it.
+Escape dismisses the question back to the populated form without adding anything. The maintenance
+table's Default checkboxes remain available. The question also works above nested certificate dialogs.
+
+GROUP PLATFORM REMOVAL
+Send and Receive each have Add platform and Remove platform buttons with matching styling.
+Individual platform rows retain only Configure. Remove platform opens a compact selector containing
+only platforms selected for that direction. Cancel or X preserves the configuration; confirming
+removes only the selected direction. The group button is disabled when that direction has no platforms.
+
+ROW SELECTION FOR PLATFORM REMOVAL
+Send and Receive rows are selectable without checkboxes, with a green selected-row highlight.
+Each group retains its own selection. Remove platform acts immediately on that group's selected
+row, without opening a picker, and is disabled when no row is selected. Selection clears when its
+row is removed; configuration in the opposite direction is preserved. Keyboard users can select
+with Enter/Space and move selection with Up/Down arrows. Configure also selects its row.

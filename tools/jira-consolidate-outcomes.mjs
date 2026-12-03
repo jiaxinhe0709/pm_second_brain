@@ -16,6 +16,11 @@ export function outcomeFile(outcome) {
   return `${documentDirectory}/${outcome.id}-${slug}.md`;
 }
 
+export function candidateFile(outcome) {
+  assert.match(outcome.id, /^STORY-SEI-[A-Z]+-\d+$/);
+  return outcomeFile(outcome).replace('/outcomes/', '/candidates/');
+}
+
 export function validateManifest(manifest, stories) {
   assert.equal(manifest.epic_key, 'EIM-6909');
   assert.equal(manifest.groups.length, 19);
@@ -71,6 +76,8 @@ export function renderOutcome(group, byId) {
     }
   }
   const review = group.local_review;
+  const reviewCoverage = {};
+  let baselineScenarioCount = scenarios.length;
   if (review) {
     const api = new Set(review.api_scenarios);
     const gaps = new Set(review.gap_scenarios);
@@ -89,24 +96,60 @@ export function renderOutcome(group, byId) {
       for (const keyword of ['GIVEN', 'WHEN', 'THEN']) assert.match(addition.body, new RegExp(`^${keyword} `, 'm'));
       scenarios.push({ name: `[${addition.category}] ${addition.name}`, body: addition.body.replace(/\n/g, '  \n') });
     }
+    baselineScenarioCount = scenarios.length;
+    if (review.scenario_plan) {
+      const mapping = new Map();
+      const claim = (number, disposition) => {
+        assert.ok(Number.isInteger(number) && number > 0 && number <= baselineScenarioCount, `${group.id}: invalid covered scenario`);
+        assert.ok(!Object.hasOwn(reviewCoverage, number), `${group.id}: scenario ${number} has more than one owner`);
+        reviewCoverage[number] = disposition;
+      };
+      const revised = review.scenario_plan.map((item, index) => {
+        assert.ok(['API contract', 'Business control'].includes(item.category), `${group.id}: design questions belong in dependencies`);
+        assert.ok(typeof item.name === 'string' && item.name.trim() && !/[\r\n]/.test(item.name));
+        for (const keyword of ['GIVEN', 'WHEN', 'THEN']) assert.match(item.body, new RegExp(`^${keyword} `, 'm'));
+        assert.ok(Array.isArray(item.covers) && item.covers.length);
+        for (const number of item.covers) {
+          claim(number, { kind: 'scenario', scenario: index + 1 });
+          mapping.set(number, index + 1);
+        }
+        return { name: `[${item.category}] ${item.name}`, body: item.body.replace(/\n/g, '  \n') };
+      });
+      for (const item of review.dependencies_coverage || []) {
+        assert.ok(item.target && item.reason && review.notes?.includes(item.target), `${group.id}: missing dependency trace`);
+        claim(item.number, { kind: 'dependency', target: item.target, reason: item.reason });
+      }
+      assert.equal(Object.keys(reviewCoverage).length, baselineScenarioCount, `${group.id}: review scenario coverage is incomplete`);
+      for (const [id, numbers] of Object.entries(coverage)) {
+        coverage[id] = numbers.map(number => {
+          assert.ok(mapping.has(number), `${group.id}: component acceptance must retain an owning scenario`);
+          return mapping.get(number);
+        });
+      }
+      scenarios.splice(0, scenarios.length, ...revised);
+    }
   }
+  const decisionHeading = review?.use_story_template ? 'Dependencies and open decisions' : 'Notes & References';
+  const coverageHeading = review?.use_story_template ? 'References and product coverage' : 'ERP use cases';
   const notes = review?.notes === undefined
     ? [...new Set(inputs.flatMap(item => item.parts['Notes & References'].split('\n')).filter(line => line.trim()))]
     : [review.notes];
   const erp = review?.erp_use_cases === undefined ? [...new Set(inputs.map(item => item.parts['ERP use cases']))] : [review.erp_use_cases];
   const body = ['## Context', '', '**Draft for review.**', '', group.context, '', '## Acceptance Criteria', '',
     ...scenarios.flatMap((scenario, index) => [`### Scenario ${index + 1} - ${scenario.name}`, '', scenario.body, '']),
-    '## Notes & References', '',
+    `## ${decisionHeading}`, '',
     ...(review ? ['**Local review only. Not approved for Jira publication.**', '',
-      'API contract scenarios describe the pinned feature-branch contract, not verified deployment. Business control scenarios state product requirements; they are not claims of a documented endpoint. Contract gap scenarios require an agreed interface or mapping before implementation.', '',
-      'API examples assume authentication, dataset permission and valid path identifiers. Documented JSON request bodies use application/vnd.api+json. Include Idempotency-Key where required; this alone does not prove a replay guarantee beyond the documented operation.', '',
+      ...(review.use_story_template
+        ? ['API contract checks cite the pinned contract. Business control checks state required outcomes. Neither label proves deployment; missing contracts and qualification evidence are listed below.', '']
+        : ['API contract scenarios describe the pinned feature-branch contract, not verified deployment. Business control scenarios state product requirements; they are not claims of a documented endpoint. Contract gap scenarios require an agreed interface or mapping before implementation.', '',
+          'API examples assume authentication, dataset permission and valid path identifiers. Documented JSON request bodies use application/vnd.api+json. Include Idempotency-Key where required; this alone does not prove a replay guarantee beyond the documented operation.', '']),
       review.boundary, ''] : []),
     ...notes, '',
-    `Source components: ${group.sources.join(', ')}. These are coverage inputs, not separate delivery stories.`,
+    ...(group.sources.length ? [`Source components: ${group.sources.join(', ')}. These are coverage inputs, not separate delivery stories.`] : [group.source_note]),
     ...(group.shared_controls?.length ? [`Shared control references: ${group.shared_controls.join(', ')}. Their applicable scenarios are included above.`] : []),
-    '', '## ERP use cases', '', ...erp.flatMap(text => [text, ''])].join('\n').trim() + '\n';
+    '', `## ${coverageHeading}`, '', ...erp.flatMap(text => [text, ''])].join('\n').trim() + '\n';
   const markers = group.sources.map(id => `Source story ID: ${id}`).join('\n');
-  const description = renderDescription(body.replace('\n## ERP use cases\n', `\n${markers}\n\n## ERP use cases\n`), group.id);
+  const description = renderDescription(body.replace(`\n## ${coverageHeading}\n`, `\n${markers}\n\n## ${coverageHeading}\n`), group.id);
   assert.ok(description.length <= 32767, `${group.id}: description exceeds Jira limit`);
   for (const { story, parts } of inputs) {
     assert.ok(parts['Notes & References'].includes('https://confluence.sage.com/'));
@@ -115,9 +158,9 @@ export function renderOutcome(group, byId) {
   }
   if (review?.updated) assert.match(review.updated, /^\d{4}-\d{2}-\d{2}$/, `${group.id}: invalid review date`);
   const markdown = ['---', `id: ${group.id}`, `title: ${group.title}`, 'type: story-draft', 'status: draft', 'owner: Jiaxin He',
-    'created: 2026-11-30', `updated: ${review?.updated || '2026-11-30'}`, 'related:', ...group.sources.map(id => `  - ${id}`),
+    `created: ${group.created || '2026-11-30'}`, `updated: ${review?.updated || '2026-11-30'}`, 'related:', ...(group.related || group.sources).map(id => `  - ${id}`),
     'confluence:', '  publish: false', '  page_id: ""', '---', '', `# ${group.title}`, '', body].join('\n');
-  return { body, markdown, description, coverage, scenario_count: scenarios.length, hash: digest(markdown) };
+  return { body, markdown, description, coverage, review_coverage: reviewCoverage, baseline_scenario_count: baselineScenarioCount, scenario_count: scenarios.length, hash: digest(markdown) };
 }
 
 export async function loadOutcomes() {
@@ -132,7 +175,15 @@ export async function loadOutcomes() {
     assert.equal(localReview.jira_push_approved, false);
     assert.deepEqual(Object.keys(localReview.stories).toSorted(), manifest.groups.map(group => group.id).toSorted());
   }
-  return { manifest, stories, byId, local_review: localReview, outcomes: manifest.groups.map(original => {
+  const candidates = (localReview?.candidates || []).map(candidate => {
+    assert.ok(!byId.has(candidate.id) && !manifest.groups.some(group => group.id === candidate.id), 'Candidate ID already exists');
+    assert.equal(candidate.key, null, 'A new local candidate has no Jira key');
+    assert.deepEqual(candidate.sources, [], 'Product candidates do not re-own component source markers');
+    assert.ok(candidate.related?.length && candidate.source_note);
+    return { ...candidate, ...renderOutcome(candidate, byId) };
+  });
+  assert.equal(new Set(candidates.map(item => item.id)).size, candidates.length);
+  return { manifest, stories, byId, local_review: localReview, candidates, outcomes: manifest.groups.map(original => {
     const review = localReview?.stories[original.id];
     const group = review ? { ...original, context: review.context || original.context, local_review: review } : original;
     return { ...group, ...renderOutcome(group, byId) };

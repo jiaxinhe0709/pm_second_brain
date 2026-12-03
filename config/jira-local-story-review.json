@@ -66,7 +66,7 @@
         3,
         4
       ],
-      "boundary": "The product creates and reads invoice resources. The Global API sends `SEND_INVOICE` commands to the Spain connector. The two POST operations use `application/vnd.api+json` and their own `Idempotency-Key`. Their acknowledgements have different meanings: `201` creates a resource; `202` accepts a connector command. Neither proves public acceptance. Scenarios 17–24 add business acceptance and qualification checks; they do not claim new API fields or deployed support.",
+      "boundary": "This story is complete only when the original submission has an evidenced result or an owned unresolved outcome and safe recovery path. `201` confirms resource creation; `202` confirms connector-command acceptance. Neither alone proves public acceptance. Product-generated UBL is the input under NOTE-SEI-002 S8. Ten scenarios cover the core outcome; examples vary one operation or decision. The earlier numbered review remains traceable in the local review source.",
       "replacements": {
         "1": "GIVEN the invoice POST in Scenario 5 returned `201` with `data.id` and attachment upload references\nWHEN the product records the creation result\nTHEN it retains `datasetId`, `accessPointId`, `data.id` and each returned attachment reference with the prepared invoice revision\nAND retains `sourceInvoiceId` when supplied, so recovery can identify the original request\nAND does not display creation or an `uploadUrl` as confirmed public acceptance.",
         "2": "GIVEN the product retained `data.id` and an `uploadUrl` for the declared attachment\nAND the selected binary-transfer contract and completion evidence are qualified under SND-G03/04\nWHEN the product transfers the exact prepared file through that contract\nTHEN it records the transfer result against the same invoice, attachment and file hash\nAND keeps public submission pending until the required file checks and public result are established.\n\nNo binary-transfer HTTP response is specified by the pinned invoice POST.",
@@ -85,8 +85,8 @@
         "15": "GIVEN an invoice-create response was lost before the product retained `data.id`\nAND the product retained the exact original `sourceInvoiceId`\nWHEN the authorised product calls `GET /datasets/{datasetId}/e-invoices` using the supported exact `sourceInvoiceId` filter\nTHEN the Global API returns its documented query result within the authenticated submitting-system and access-point scope\nAND the product verifies the original request identity and revision before using a matching resource\nAND zero, multiple, conflicting or unproved matches keep the original effect unresolved under SND-G04; they do not authorise a new invoice POST.",
         "16": "GIVEN authority for the represented business or sending action was withdrawn after preparation\nWHEN another protected execution is assessed\nTHEN that new execution is blocked\nAND completed or possibly completed external actions retain their original invoice, route and attempt references\nAND only a currently authorised owner can continue reconciliation or permitted recovery."
       },
-      "updated": "2026-12-01",
-      "context": "A business needs to send an invoice through Spain's public platform and see whether the platform accepted it, refused it or has not yet returned a confirmed result.\n\nIf sending is interrupted, continue the same submission. Keep completed work and do not send a second invoice because a response was lost. Show what happened, what must happen next and who must act.\n\nThis story starts with a prepared invoice. Preparing or correcting invoice content and cancelling an earlier submission belong to separate stories.",
+      "updated": "2026-12-03",
+      "context": "A business needs to send a prepared invoice through Spain's public platform and know whether the platform accepted it, refused it or has not yet confirmed the result.\n\nIf a transfer fails or a response is lost, the product must recover the same submission without sending the invoice twice. It must show the confirmed result or explain what is still unknown, who must act and what happens next.\n\nThe product supplies the completed invoice file. Sending several invoices together uses the batch story; correcting issued content and cancelling an earlier submission keep their own rules.",
       "scenario_titles": {
         "1": "Retain the created invoice and upload references (success)",
         "2": "Upload the declared attachment (success)",
@@ -134,7 +134,7 @@
         {
           "category": "Contract gap",
           "name": "Hold execution without qualified replay or result evidence (failure)",
-          "body": "GIVEN the selected build has no qualified end-to-end request-identity control or no mapping that correlates public results to the original action\nWHEN the product assesses readiness to enable submission or recover an uncertain request\nTHEN the affected execution remains blocked under SND-G04/05/07\nAND the API and Operations owners must supply the applicable identity/replay contract, input binding, supported observation, result/error mapping and race/restart test evidence\nAND the documented connector-command replay guarantee is not accepted as proof of invoice-create or external SPFE replay safety.\n\nThis is a qualification gate. It does not define an additional endpoint, status field or HTTP response."
+          "body": "GIVEN the selected build has no qualified end-to-end request-identity control or no mapping that correlates public results to the original action\nWHEN the product assesses readiness to enable submission or recover an uncertain request\nTHEN the affected execution remains blocked under SND-G04, SND-G05 and SND-G07\nAND the API and Operations owners must supply the applicable identity/replay contract, input binding, supported observation, result/error mapping and race/restart test evidence\nAND the documented connector-command replay guarantee is not accepted as proof of invoice-create or external SPFE replay safety.\n\nThis is a qualification gate. It does not define an additional endpoint, status field or HTTP response."
         },
         {
           "category": "Business control",
@@ -144,11 +144,134 @@
         {
           "category": "Business control",
           "name": "Keep another invoice independent of a failed submission (alternative)",
-          "body": "GIVEN one invoice's submission failed or remains unresolved\nAND another invoice has its own identity and passes the required authority, preparation and route checks\nWHEN the product submits the second invoice\nTHEN the first invoice remains visible with its original result, next action and owner\nAND the second invoice can proceed independently under its own submission identity\nAND neither action repeats or hides the other invoice's external effects.\n\nSource: SPEC-SEI-023 OUT-A24. The product supplies each invoice separately; this scenario does not define a bulk API."
+          "body": "GIVEN one invoice's submission failed or remains unresolved\nAND another invoice has its own identity and passes the required authority, preparation and route checks\nWHEN the product submits the second invoice\nTHEN the first invoice remains visible with its original result, next action and owner\nAND the second invoice can proceed independently under its own submission identity\nAND neither action repeats or hides the other invoice's external effects.\n\nSource: SPEC-SEI-023 OUT-A24. This checks per-invoice outcomes within the sending process. Sage Active batch handoff is assessed separately in Scenario 25; no single-call or bulk-call pattern is selected here."
+        },
+        {
+          "category": "Contract gap",
+          "name": "Qualify the Sage Active batch handoff (integration)",
+          "body": "GIVEN Sage Active has prepared UBL 2.5 files for several invoices in the selected business and environment\nAND its supplied plan calls for batch sending with a separate outcome for each invoice\nWHEN the product and API owners qualify the handoff under SND-G03/04/06\nTHEN define the caller, supported operation or call sequence, request limits and each invoice's stable identity, revision and file binding\nAND define confirmed, refused and unresolved item results so a failed item cannot repeat an accepted item\nAND retain traceability without assuming that the customer must name the batch\nAND qualify the supplied creation-day target's date basis, cutoff, time zone, outage handling and capacity before claiming that target is met.\n\nSource: Sage Active plan supplied 3 December 2026; EBNC-75945 and the batch considerations. Product grouping, API calls and SPFE transport batches are separate choices. No bulk endpoint, batch identifier field or legal deadline is established by this scenario."
+        },
+        {
+          "category": "Contract gap",
+          "name": "Qualify Sage Active Notification Service integration (integration)",
+          "body": "GIVEN Sage Active requires Notification Service subscription and submission-result updates\nWHEN the product, API and Notification Service owners qualify that integration under SND-G05/07\nTHEN define subscription creation/removal, current business/environment permission, event identity and correlation to the original invoice and submission attempt\nAND define how duplicate, late, missed or unauthorised events are handled without another invoice submission\nAND qualify an authorised saved-result read after a missed notification using the original invoice ID\nAND keep subscription acceptance, notification delivery and confirmed public acceptance as separate results.\n\nSource: Sage Active plan supplied 3 December 2026; Notification Service subscription, status update reception and EBNC-75576. The plan supplies no subscription endpoint, event payload or delivery guarantee."
         }
       ],
-      "notes": "Scenario numbers 1–16 retain the original component traceability. They are independent checks, not the execution order. Scenarios 17–24 address the missing public-result and repeated-request checks identified by the local validation.\n\n| Source | Exact scope used here | Limit |\n|---|---|---|\n| [SPEC-SEI-023 — OUT-11–15; OUT-A08/18/20/22/24](../../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md#6-functional-acceptance) · [published view](https://confluence.sage.com/pages/viewpage.action?pageId=937951484) | Final-file checks, original-action recovery, independent outcomes, repeated requests and evidence correlation. | Proposed functional controls; no new wire response or implementation approval. |\n| [SPEC-SEI-024 — sequence and reuse assessment](../../../specs/invoice-sending/SPEC-SEI-024-invoice-sending-sequence-and-reuse-assessment.md) · [published view](https://confluence.sage.com/pages/viewpage.action?pageId=937951488) | Sections 2.1–2.3, 3.2 and 3.4: submission, result recovery, errors and reuse. | Qualify actual build coverage and retry ownership. |\n| [SPEC-SEI-043 — sending API reference](../../../specs/invoice-sending/api-reference/SPEC-SEI-043-invoice-sending-api-reference.md) · [published view](https://confluence.sage.com/pages/viewpage.action?pageId=937965432) | Invoice/file handling and proposed response/error mapping. | Older France evidence and Spain proposals do not override the pinned branch contract. |\n| [Spain OpenAPI — commit c2dfbd0, 30 November 2026](https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/spain-einvoicing.api.yaml) | Invoice POST/GET/query; commands POST; `SendInvoiceRequest`, `SendInvoiceConnectorCommandAttributes`, `InvoiceHistoryItemResponse`. | Feature-branch contract evidence, not deployment proof. Binary-transfer results and public-result correlation remain unqualified. |\n| [External webhook contract — same commit](https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/webhooks-einvoicing-external.yaml) | Notification observation and recovery boundary. | A Sage webhook is not an AEAT webhook or proof of public acceptance. |\n\n| Gate | Evidence needed before the affected path is enabled | Accountable roles |\n|---|---|---|\n| SND-G02 | Qualified public route and represented-business/access-point binding. A schema-null `accessPointId` cannot establish readiness. | API / Spain Integration |\n| SND-G03 | Required attachments, exact final bytes, safety/validation checks and the actual execution trigger. Assess existing DTS as the preferred transformation reuse candidate; qualify its build, contracts, Spain mappings/rules and operations. | Format / DTS / API |\n| SND-G04 | Product request identity, input binding, race/restart handling, invoice-create discovery, binary upload recovery and safe-repeat limits. | API / Operations |\n| SND-G05 | Source authentication and matching of the public result to the business, environment, invoice and original attempt. | API / Lifecycle / Integration |\n| SND-G06 | ERP issuance/preparation handoff under OUT-Q03, including partial or lost results. | Product / API |\n| SND-G07 | Exact public admission/refusal and error mappings, supported profile/media binding, and the next action for each supported result. Keep Spain rules isolated from other countries. | API / Spain Integration / Validation |\n\nNo fixed retry interval or public-success status literal is selected here. Correction of issued fiscal content follows the owning correction story. Invoice cancellation and separate PDF delivery keep their own contracts and results.",
-      "erp_use_cases": "| ERP cases — CUSTOMER INVOICE ISSUANCE | Coverage and boundary |\n|---|---|\n| CII.1.3; CII.4.1, CII.4.3; CII.7.1 | Per-invoice submission and result, including confirmed public success/refusal and an unresolved effect. Multi-invoice UI and automatic scheduling remain product concerns. |\n| CII.1.4, CII.1.5, CII.1.7, CII.1.8; CII.4.4, CII.4.5, CII.4.7, CII.4.8; CII.7.2, CII.7.3, CII.7.5, CII.7.6 | Credential/outage recovery dependency. Establish the original effect before retry. Source wording about login credentials does not establish SPFE username/password authentication. Certificate repair remains Onboarding work. |\n\nThe workbook has no exact partial-upload, concurrent-request or public-result-correlation row. Those checks come from SPEC-SEI-023 OUT-A18/20/22/24. They are not new ERP scope or evidence of a bulk API."
+      "notes": "**Done boundary:** resource creation, file transfer, public result observation and recovery belong to this outcome. A successful acknowledgement alone does not complete the story. Preparation must respect [NOTE-SEI-002 S8 — product-generated UBL](../../../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s8); no draft-generation API or mandatory transformation is introduced here.\n\n| Dependency / decision | Evidence needed and blocked behaviour | Roles to confirm |\n|---|---|---|\n| SND-G02 | Supported public route, represented-business/access-point binding and required permission. Schema acceptance cannot prove readiness. | API / Spain Integration |\n| SND-G03 | Accepted product-generated files, profile/identity/safety checks and exact execution trigger. If transformation is required, assess existing DTS first and qualify its build, contracts, mappings, Spain rules and operations. | API / Validation / Integration; DTS where required |\n| SND-G04, SND-G05 and SND-G07 | End-to-end request identity/concurrency, safe file recovery, original-result lookup, public-result correlation and error/next-action mapping. Without applicable evidence, dependent execution/recovery remains held. These gates replace the former design-qualification scenario. | API / Integration / Operations / Lifecycle |\n| SND-G06 / OUT-Q03 | Product issuance and completed-file handoff, including lost/partial results. Product generation ownership is settled by S8; any remaining older preparation passages need alignment, not automatic adoption. | Product / API |\n| [STORY-SEI-SND-017 — Sage Active batch outcome](../candidates/STORY-SEI-SND-017-send-a-sage-active-invoice-batch.md) | Separate candidate for grouping, per-invoice results and partial-batch recovery. No bulk request shape or release is assumed. | Sage Active / API / Operations |\n| [Q20.2 — ERP result delivery](../../../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q20-2) | Assess existing Notification Service subscription, scope, correlation and missed-event recovery for Active; confirm other ERP response needs. No subscription endpoint or new notification service is introduced here. | Product / API / Events |\n\nRoles above are proposed contacts, not accepted assignments. Request/command replay are separate contracts. No retry interval, complete status enum, public deadline or deployment readiness is inferred. Correction and cancellation remain their owning stories.",
+      "erp_use_cases": "| Source / product | Supported behaviour | Limit |\n|---|---|---|\n| [SPEC-SEI-023 — OUT-11–15; OUT-A08/18/20/22/24](../../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md#6-functional-acceptance) · [published view](https://confluence.sage.com/pages/viewpage.action?pageId=937951484) | Final-file checks, original-action recovery, independent outcomes, concurrency and evidence. | Proposed functional rules; latest product-generation ownership is in NOTE-SEI-002 S8. |\n| [SPEC-SEI-024 — sequence/reuse](../../../specs/invoice-sending/SPEC-SEI-024-invoice-sending-sequence-and-reuse-assessment.md) · [SPEC-SEI-043 — API assessment](../../../specs/invoice-sending/api-reference/SPEC-SEI-043-invoice-sending-api-reference.md) | Sections 2.1–2.3 and 3.2/3.4: handoff, files, results, errors and recovery. | Source conflicts and implementation qualification stay open. |\n| [Spain API — commit c2dfbd0, 30 November 2026](https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/spain-einvoicing.api.yaml) | Invoice POST/GET/query, commands POST; `SendInvoiceRequest`, `SendInvoiceConnectorCommandAttributes`, `InvoiceHistoryItemResponse`. | Contract evidence, not deployment proof. Binary transfer and final public-result mappings remain gated. |\n| [External webhook — same commit](https://github.com/Sage/ds-eInvoicing/blob/c2dfbd0cbe65d89fea138fef0cfb854851c49793/doc/webhooks-einvoicing-external.yaml) | Notification observation boundary. | A Sage webhook is not an AEAT webhook or proof of public acceptance. |\n| Sage 50/200 — CUSTOMER INVOICE ISSUANCE: CII.1.3; CII.4.1, CII.4.3; CII.7.1 | Per-invoice sending and result within manual, multiple-invoice or automatic product flows. | Workbook provenance is Sage 50/200. Product selection/scheduling and external packaging remain separate decisions. |\n| Sage 50/200 — CUSTOMER INVOICE ISSUANCE: CII.1.4, CII.1.5, CII.1.7, CII.1.8; CII.4.4, CII.4.5, CII.4.7, CII.4.8; CII.7.2, CII.7.3, CII.7.5, CII.7.6 | Credential/outage recovery dependency; original effects established before any repeat. | Source login wording does not prove SPFE username/password authentication. Certificate repair belongs to Onboarding. |\n| Sage Active — supplied EBNC-75945 under EBNC-52971; Notification Service/result-reception rows; [input comparison](../product-input-comparison.html) | Completed product-generated UBL, invoice submission and result visibility. | Batch coordination is STORY-SEI-SND-017. Subscription and response contracts remain Q20.2. Product V1/V2 is separate from programme phases. |\n\nThis rewrite accounts for all 26 earlier review items: 23 map to the ten scenarios above; three design/integration items map to the named dependencies. The source ledger is in `config/jira-local-story-review.json`. Workbook counts do not establish Sage Active coverage.",
+      "use_story_template": true,
+      "scenario_plan": [
+        {
+          "name": "Create or validate the invoice resource (Scenario Outline)",
+          "category": "API contract",
+          "body": "GIVEN the caller has the role and dataset permission required for the selected operation\nAND it supplies `Idempotency-Key` and `Content-Type: application/vnd.api+json`\nWHEN it calls `POST /datasets/{datasetId}/e-invoices` with `data.type = e-Invoice` and the request variant below\nTHEN the Global API returns the documented response for that variant\nAND a successful result retains `data.id`, `datasetId`, `accessPointId`, the prepared revision and returned attachment upload references\nAND resource creation is not recorded as public acceptance.\n\n| Caller and request variant | HTTP result | Required effect |\n|---|---|---|\n| Authorised product; `operation = REQUEST`; selected public `accessPointId`; `attachments` with required `filename` and supported `mimetype` | `201` | Create the resource for the sending flow and retain `sourceInvoiceId` when supplied. |\n| Authorised connector; valid `operation = PUBLISH` body for an acquired invoice | `201` | Record the resource without creating a `SEND_INVOICE` command. |\n| Required `operation`, `attachments` or `accessPointId` property is omitted, or a declared attachment lacks `filename` or `mimetype` | `400` | Return the documented validation failure; no successful creation is asserted. Test each missing field separately. |\n\nThe schema permits null `accessPointId`; a ready non-null public selection is a separate qualified business condition under SND-G02. PUBLISH is a command-loop guard, not another receiving deliverable in this story.",
+          "covers": [
+            1,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "Transfer the declared prepared file (success)",
+          "category": "Business control",
+          "body": "GIVEN the product retained `data.id` and a valid `uploadUrl` for a declared attachment\nAND the file-transfer contract and completion checks are qualified under SND-G03/04\nWHEN the product transfers the exact prepared file\nTHEN transfer evidence remains bound to that invoice, attachment, revision and file hash\nAND the required safety, profile and request-to-file checks must pass before dependent external execution\nAND upload completion is not recorded as public acceptance.",
+          "covers": [
+            2
+          ]
+        },
+        {
+          "name": "Recover only the affected file transfer (Scenario Outline)",
+          "category": "Business control",
+          "body": "GIVEN one declared transfer is affected while the existing invoice resource and confirmed successful transfers are retained\nWHEN the product evaluates the original file binding, current permission and available recovery evidence\nTHEN it applies the supported outcome below without creating another invoice resource or repeating a confirmed successful transfer.\n\n| Transfer condition | Required next action |\n|---|---|\n| Confirmed failure with a qualified safe-resume method | Resume only the affected attachment under its original invoice identity. |\n| Confirmed URL expiry with a qualified renewal method | Obtain permitted renewed access for the same saved file binding. |\n| Lost response, unknown effect or no qualified recovery method | Keep the transfer unresolved with its references, missing evidence and API/Operations owner; do not guess completion or retry unsafely. |\n\nBinary-transfer HTTP results and renewal operations remain SND-G03/04 decisions; invoice POST does not define them.",
+          "covers": [
+            3,
+            4
+          ]
+        },
+        {
+          "name": "Accept or replay the connector send command (Scenario Outline)",
+          "category": "API contract",
+          "body": "GIVEN the Global API has the accepted `eInvoiceId` and the required pre-execution file checks passed\nAND it supplies the required headers and a `ConnectorCommand` with `commandType = SEND_INVOICE`, `eInvoiceId` and `extendedAttributes`\nWHEN it calls `POST /datasets/{datasetId}/accesspoints/{accessPointId}/commands`\nTHEN the connector applies the documented command-key behaviour below\nAND an acknowledgement remains distinct from the final public result.\n\n| Command identity and input | HTTP result | Queue/execution effect |\n|---|---|---|\n| New `Idempotency-Key` and valid command | `202` | Accept the original asynchronous command. |\n| Accepted key repeated with identical payload | Original acceptance result | Return that result without enqueueing another command. |\n| Accepted key reused with changed payload | `409` | Do not execute changed input under the original identity. |\n\nThis replay contract does not establish invoice-create or external SPFE replay safety.",
+          "covers": [
+            8,
+            13,
+            14
+          ]
+        },
+        {
+          "name": "Return the evidenced public result (Scenario Outline)",
+          "category": "Business control",
+          "body": "GIVEN result interpretation and correlation are qualified under SND-G05/07\nWHEN the product evaluates public evidence against the original business, environment, invoice identity, final revision and submission attempt\nTHEN it exposes the supported outcome below with its evidence time and original action reference\nAND it records a matched result once, preserves issued content and keeps technical admission separate from buyer decisions and payment.\n\n| Evidence | Result and safe next action |\n|---|---|\n| Reliable matched public acceptance | Show confirmed public acceptance; preserve that fact if a later observation fails. |\n| Reliable matched public refusal | Retain the original source response and return the qualified correction, platform-recovery or support action. Do not convert it into buyer commercial rejection. |\n| Only API acknowledgement, timeout, failed observation or incomplete evidence | Keep the original effect unresolved; show missing evidence, evidence age, next reconciliation action and owner. Do not create another submission or change the route. |\n\nNeither `201`, `202`, webhook delivery nor `operationStatus = COMPLETED` alone establishes public acceptance. No new public-success status literal is selected here.",
+          "covers": [
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "name": "Read the relevant processing attempt (success or failure)",
+          "category": "API contract",
+          "body": "GIVEN the product is authorised for `datasetId` and retained the invoice ID\nWHEN it calls `GET /datasets/{datasetId}/e-invoices/{e-invoiceId}?includeAttachments=false`\nTHEN the Global API returns its documented `200` resource with available `currentStatus` and `history`, omits `attachments` and skips download-URL generation\nAND the product evaluates the matching attempt rather than array order or the HTTP success of the read\nAND an item with `operationStatus = ERROR` exposes available `errorCode` and the qualified next action while the last independently confirmed business result remains retained.",
+          "covers": [
+            9,
+            10
+          ]
+        },
+        {
+          "name": "Recover the original request after a lost result (Scenario Outline)",
+          "category": "Business control",
+          "body": "GIVEN a creation response or later result was lost and the product retains its original request context\nWHEN it uses the documented read appropriate to the identity it still knows\nTHEN recovery follows the evidence below and never treats a failed or empty lookup as proof that a new send is safe.\n\n| Retained identity and observation | Read / recovery outcome |\n|---|---|\n| Invoice ID known; notification missed or repeated | Authorised detail GET with `includeAttachments=false`; reconcile the available history under the original identity. |\n| Invoice ID known; detail GET returns documented `404` | Keep the original submission unresolved and owned. Do not create a replacement resource solely to repair the read. |\n| Invoice ID lost; exact `sourceInvoiceId` retained | Use the supported exact source-ID query. It is scoped to the authenticated submitting system and access point. Reuse a match only after the original identity/revision is proved. |\n| Source query fails or yields zero, multiple or conflicting/unproved matches | Keep the effect unresolved under SND-G04 with an evidence-check action; do not issue another invoice POST. |\n\nNotification completeness, ordering and any request-key discovery beyond this query remain unqualified.",
+          "covers": [
+            11,
+            12,
+            15
+          ]
+        },
+        {
+          "name": "Prevent repeated or changed final requests from creating another send (Scenario Outline)",
+          "category": "Business control",
+          "body": "GIVEN SND-G04 has qualified product-request identity, final-input binding and concurrent/restart recovery\nWHEN manual, automatic or concurrent callers submit the same qualified final identity\nTHEN the product preserves the original request and applies the rule below before external execution.\n\n| Input under that identity | Required result |\n|---|---|\n| Same business, revision, file hash, selected route and action purpose | Resolve to existing work and its result or unresolved original attempt; only one external invoice action can execute. |\n| Changed content, destination or purpose | Return an owned conflict/revision decision without overwriting the original or bypassing uncertainty with a fresh key. |\n\nAn `Idempotency-Key` or `sourceInvoiceId` alone does not prove this guarantee. The product-request conflict HTTP representation remains open; do not copy command `409` behaviour into invoice POST.",
+          "covers": [
+            20,
+            21
+          ]
+        },
+        {
+          "name": "Hold unmatched or contradictory result evidence (failure)",
+          "category": "Business control",
+          "body": "GIVEN evidence is for another business/environment, cannot be matched to the original action, conflicts with confirmed facts, or arrives late or more than once\nWHEN the product verifies that evidence before changing the displayed submission result\nTHEN unmatched/conflicting evidence cannot advance the outcome and remains only within its permitted investigation scope\nAND repeated matched evidence cannot create another external execution\nAND arrival order alone cannot erase a later confirmed fact\nAND unresolved interpretation returns the original-result check and its owner under SND-G05.",
+          "covers": [
+            23
+          ]
+        },
+        {
+          "name": "Keep blocked work isolated and preserve prior effects (failure or alternative)",
+          "category": "Business control",
+          "body": "GIVEN one request is blocked by withdrawn authority or an unmet invoice-specific check\nWHEN another protected execution is assessed\nTHEN the affected new action is blocked and its reason and owner remain visible\nAND completed or possibly completed effects retain their original invoice, route and attempt references for a currently authorised recovery owner\nAND another independent invoice that passes its own checks can proceed under its own identity\nAND neither request repeats, hides or changes the other invoice's effects.",
+          "covers": [
+            16,
+            24
+          ]
+        }
+      ],
+      "dependencies_coverage": [
+        {
+          "number": 22,
+          "target": "SND-G04, SND-G05 and SND-G07",
+          "reason": "The former design-qualification scenario is an explicit readiness gate, not another sending outcome."
+        },
+        {
+          "number": 25,
+          "target": "STORY-SEI-SND-017",
+          "reason": "Batch handoff and partial results have a separate local product-outcome candidate."
+        },
+        {
+          "number": 26,
+          "target": "Q20.2",
+          "reason": "Notification Service integration is a dependency requiring reuse/contract assessment; no new shared notification story is assumed."
+        }
+      ]
     },
     "STORY-SEI-SND-014": {
       "api_scenarios": [2,4], "gap_scenarios": [6],
@@ -259,5 +382,62 @@
       "api_scenarios": [], "gap_scenarios": [1,2,3,4],
       "boundary": "The pinned APIs do not define a complete evidence export, archive package, handover receipt, custody acceptance, renewed export link or post-exit entitlement operation. Define those interfaces and owners before API implementation. An invoice download is not proof of complete export, accepted custody or transfer of earlier duties. Retention and deletion remain governed by their owning Records rules."
     }
-  }
+  },
+  "candidates": [
+    {
+      "id": "STORY-SEI-SND-017",
+      "journey": "sending",
+      "key": null,
+      "created": "2026-12-03",
+      "title": "Sending - Send a Sage Active invoice batch",
+      "sources": [],
+      "related": [
+        "STORY-SEI-SND-013",
+        "NOTE-SEI-002"
+      ],
+      "source_note": "Source input: Sage Active planning table supplied 3 December 2026; EBNC-75945 and batch considerations. This is a separate local candidate, not another owner of the 44 component source markers.",
+      "context": "A Sage Active business needs to send several prepared invoices together and see what happened to each one. If only some invoices fail or their results are missing, successful submissions must remain complete while the affected invoices are recovered.\n\nThe business should not need to manage technical package identifiers. Sage Active supplies the completed invoice files. The way the product groups requests and the public platform receives packages still needs agreement.",
+      "local_review": {
+        "updated": "2026-12-03",
+        "use_story_template": true,
+        "api_scenarios": [],
+        "gap_scenarios": [],
+        "boundary": "This candidate defines the batch outcome around STORY-SEI-SND-013. Product selection, API call grouping and SPFE transport packages are separate concerns. The candidate does not choose a bulk endpoint, add a coordinator service or commit a delivery release.",
+        "additional_scenarios": [
+          {
+            "category": "Business control",
+            "name": "Retain one sending identity and result for every selected invoice (success)",
+            "body": "GIVEN Sage Active supplies a permitted set of prepared UBL 2.5 invoices for the selected business and environment\nAND the batch handoff and capacity limits are qualified under Q30.4\nWHEN the product starts the supported sending process\nTHEN every accepted item retains its stable invoice/request identity, revision and file binding\nAND the product can account for each selected item's accepted, refused or unresolved handoff result\nAND a batch acknowledgement alone does not mark any invoice as publicly accepted."
+          },
+          {
+            "category": "Business control",
+            "name": "Keep successful and unsuccessful items independent (alternative)",
+            "body": "GIVEN the selected set contains invoices with confirmed public acceptance, confirmed refusal and unresolved results\nWHEN Sage Active displays batch progress\nTHEN it exposes the core sending result, evidence time and next action for each item\nAND an invoice's failure does not erase or repeat another invoice's known success\nAND unaccounted or unresolved items keep the batch incomplete rather than disappearing from the result."
+          },
+          {
+            "category": "Business control",
+            "name": "Recover only failed or unresolved items (recovery)",
+            "body": "GIVEN the original selection and each known invoice/result binding are retained\nWHEN the product resumes after a partial response, timeout or restart\nTHEN it first establishes the original effect for each affected item through STORY-SEI-SND-013\nAND only qualified remaining work may resume under the same item identity\nAND confirmed successful items are not reissued because a customer repeats the batch action."
+          },
+          {
+            "category": "Business control",
+            "name": "Prevent overlap from repeating the same invoice (failure or alternative)",
+            "body": "GIVEN manual, automatic or overlapping selections include the same prepared invoice revision\nWHEN each selection invokes the qualified sending handoff\nTHEN the core sending identity/concurrency rule applies to that invoice across the selections\nAND progress remains attributable to each customer selection without creating another external invoice action\nAND another authorised business or client remains isolated."
+          },
+          {
+            "category": "Business control",
+            "name": "Expose a risk to the agreed sending target (failure)",
+            "body": "GIVEN the product's creation-day target has an agreed date basis, time zone, cutoff, operating policy and evidenced capacity\nWHEN an outage, incomplete file or unresolved submission puts an item at risk of that target\nTHEN the product shows the affected item, retained evidence, next action and responsible owner\nAND does not hide the item, reset its creation/issue date or repeat a possible external effect to claim completion.\n\nUntil those target conditions are agreed, the dependency remains open; this scenario defines no legal deadline or delivery guarantee."
+          },
+          {
+            "category": "Business control",
+            "name": "Keep technical packaging out of customer input (success)",
+            "body": "GIVEN Sage Active has the invoice identities and the customer has selected the work to send\nWHEN supported API requests and public-platform packages are formed\nTHEN the process retains the correlation needed to return individual invoice results\nAND it does not require a customer-entered technical package identifier solely to provide that traceability\nAND external package size, certificate/authority grouping and partial admission follow only the qualified transport contract."
+          }
+        ],
+        "notes": "**Readiness:** this is a local product-integration candidate. Its functional outcome is defined; the batch binding and capacity evidence are still open. [STORY-SEI-SND-013 — core sending and recovery](../outcomes/STORY-SEI-SND-013-submit-an-invoice-and-return-a-reliable-result.md) owns individual invoice submission, result meaning and repeat safety.\n\n| Dependency / decision | Evidence needed / blocked behaviour | Roles to confirm |\n|---|---|---|\n| Q30.4 — handoff and capacity | Compare supported repeated per-invoice requests and any existing bulk capability. Agree limits, concurrent work, excess-demand handling and recovery before selecting the call shape. A new endpoint is not presumed. | Sage Active / API / Architecture / Operations |\n| Q30.8 — individual results | Agree the selected-item inventory, immediate/later results and correlation among customer selection, invoice, attempt and external package. No silent item loss. | Product / API / Events / Integration |\n| SND-G04 / SND-G06 | Prove the core per-invoice identity across batch/manual/automatic overlap and product handoff/restarts. | Product / API / Operations |\n| Creation-day planning target | Confirm the governing rule, date basis, time zone, cutoff, outages and capacity. No date or legal requirement is established by the pasted plan alone. | Product / Compliance / Operations |\n| Q20.2 / SND-G05 | Reuse and qualify Notification Service subscription/results with saved-read recovery. No notification endpoint or new service is assumed. | Product / API / Events |\n| SND-G02/07 — public transport | Qualify actual package limits, per-invoice authority, accepted file/profile, source-result mapping and partial admission. Product batching does not establish SPFE packaging or copy support. | Spain Integration / API |\n\nRoles are proposed contacts. The input plan's inconsistent dates and link mismatches remain in the product-input comparison. Private-platform exchange and accounting implementation are outside this public-platform candidate.",
+        "erp_use_cases": "| Source / product | Behaviour supported | Coverage limit |\n|---|---|---|\n| [NOTE-SEI-002 — Q30.4](../../../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-4), [Q30.8](../../../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q30-8), [S8](../../../specs/invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#s8) | Batch alternatives, per-invoice results and product-generated UBL. | Call shape, coordination responsibility, capacity and final results remain open. |\n| [SPEC-SEI-023 — OUT-A18/20/24 and OUT-SPFE-A04](../../../specs/invoice-sending/SPEC-SEI-023-invoice-sending-logical-feature-specification.md#6-functional-acceptance) | Repeat safety, partial/lost results and independent invoices; external admission checks. | Existing batch/authority/source conflicts remain unqualified. |\n| Sage Active — EBNC-75945 under EBNC-52971; batch and timing considerations in [the supplied plan record](../product-input-comparison.html) | Primary product input: send several invoices, retain individual results and recover partial completion. | Supplied planning input, not a live Jira contract or release commitment. V1/V2 does not identify a Domain Services phase. |\n| Sage 50/200 — CUSTOMER INVOICE ISSUANCE: CII.4.1–CII.4.8; CII.7.1–CII.7.6 | Adjacent multiple-invoice and automatic-flow evidence. | Does not establish that the Active workflow or its interface is identical; original row ownership stays with the existing core sources. |\n\nNo Jira issue key or Fix Version is allocated to this candidate."
+      }
+    }
+  ]
 }

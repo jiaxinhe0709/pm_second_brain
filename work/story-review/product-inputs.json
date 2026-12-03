@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-03",
+  "review_state": "local product-input reconciliation; not publication or implementation approval",
+  "sources": [
+    {
+      "id": "sage-50-200-workbook",
+      "product_scope": [
+        "Sage 50",
+        "Sage 200"
+      ],
+      "scope_basis": "User correction supplied 3 December 2026. The workbook is not a Sage Active use-case catalogue.",
+      "paths": [
+        "outputs/erp-domain-services-b814540b/erp-use-cases-concise-domain-service-mapping.xlsx",
+        "outputs/erp-domain-services-b814540b/erp-use-cases-domain-service-understanding.xlsx",
+        "outputs/erp-domain-services-b814540b/erp-use-cases-concise-domain-service-mapping.csv"
+      ],
+      "limit": "Existing ERP row IDs and earlier coverage totals retain this product provenance. Shared-platform relevance requires a separate requirement/spec mapping."
+    },
+    {
+      "id": "sage-active-user-plan",
+      "product_scope": [
+        "Sage Active"
+      ],
+      "source": "Planning tables and other-considerations list pasted by the user in this chat on 3 December 2026.",
+      "capture": "Summarised by capability below; not a live Jira export or a complete acceptance catalogue. No Jira issues were fetched.",
+      "limit": "Ticket labels, dates, versions, staffing and availability are reported planning inputs. Links, implementation coverage and delivery commitments are not independently verified."
+    }
+  ],
+  "planning_context": [
+    {
+      "scope": "Sage 50/200/Despachos",
+      "reported": "March demos; May customers; additional EU/other transactions through platforms.",
+      "limit": "These are the supplied product-planning notes; this does not assign the same scope or milestones to Sage Active."
+    },
+    {
+      "scope": "Sage Active",
+      "reported": "May pilots; September/October general rollout.",
+      "limit": "Month-only milestones in the supplied 2026–2027 planning context; no exact date or approved commitment inferred."
+    },
+    {
+      "scope": "Domain Services",
+      "reported": "Phase 1 public platform around March; Phase 2 private-platform connections around April; Phase 3 becoming a private platform. The dependency row says planned by March 2027.",
+      "limit": "Programme phases differ from product V1/V2. Availability and release allocation need delivery evidence."
+    }
+  ],
+  "capabilities": [
+    {
+      "topic": "Company setup and certificate choice",
+      "supplied_reference": "EBNC-52965; EBNC-76281 appears twice",
+      "expectation": "Public-platform company setup and certificate selection per company and per e-invoice.",
+      "story_candidates": [
+        "STORY-SEI-ONB-009",
+        "STORY-SEI-ONB-011",
+        "STORY-SEI-SND-012",
+        "STORY-SEI-SND-013"
+      ],
+      "assessment": "Existing setup/sending candidates are relevant; company configuration alone does not establish per-invoice certificate-selection support.",
+      "next_check": "Bind the selected eligible certificate/version to the invoice and environment; test replacement or expiry while accepted work waits. Qualify the actual contract."
+    },
+    {
+      "topic": "Sage certificate and private platforms",
+      "supplied_reference": "EBNC-76086; EBNC-75940; V2 rows",
+      "expectation": "Sage-certificate setup and private-platform setup/change/disconnection are listed under V2.",
+      "story_candidates": [
+        "STORY-SEI-ONB-009",
+        "STORY-SEI-ONB-011",
+        "STORY-SEI-OFF-009"
+      ],
+      "assessment": "The upper table also lists Sage-certificate setup tasks, so release scope is internally ambiguous. Active V2 is distinct from Domain Services Phase 2.",
+      "next_check": "Confirm initial certificate model and release allocations. Do not enable a Sage-operated certificate or private route solely from this plan."
+    },
+    {
+      "topic": "Product-generated UBL 2.5",
+      "supplied_reference": "EBNC-36221; EBNC-75629/75633/75634/75635",
+      "expectation": "Sage Active plans UBL 2.5 generation for sales invoices, advanced sales invoices and their credit notes.",
+      "story_candidates": [
+        "STORY-SEI-SND-012",
+        "STORY-SEI-SND-013",
+        "STORY-SEI-SND-014"
+      ],
+      "assessment": "Product generation is explicit. The platform must still qualify file identity, safety/profile and submission checks. This does not prove every source document maps to the current API document enum.",
+      "next_check": "Use the completed product-generated UBL as input. Map each document family and preserve exact bytes. Assess DTS only for required transformation; generation in DTS is not an Active default."
+    },
+    {
+      "topic": "Batch sending and creation-day target",
+      "supplied_reference": "EBNC-52971; EBNC-75945; other considerations",
+      "expectation": "Invoices are to be sent in batches no later than their creation day; the company may not need to identify the batches.",
+      "story_candidates": [
+        "STORY-SEI-SND-013",
+        "STORY-SEI-SND-017"
+      ],
+      "assessment": "This adds an Active business-process requirement. The existing single-invoice API does not prove complete batch support or require a new bulk endpoint by itself.",
+      "next_check": "Qualify product grouping, API call shape and external transport grouping separately. Define per-invoice results, partial failure, safe retry, stable identities, cutoff/time zone, outages and capacity. Treat creation-day timing as supplied planning input until its governing rule is established."
+    },
+    {
+      "topic": "Notifications and status reception",
+      "supplied_reference": "Notification Service subscription; status update reception; EBNC-75576",
+      "expectation": "Subscribe to Notification Service and receive invoice/payment result updates for submitted and received invoices.",
+      "story_candidates": [
+        "STORY-SEI-SND-013",
+        "STORY-SEI-LIF-009",
+        "STORY-SEI-RCV-014"
+      ],
+      "assessment": "Active explicitly expects notifications. Query/read recovery remains necessary; no subscription request or payload is supplied in the plan.",
+      "next_check": "Qualify subscription ownership, business/environment scope, event-to-invoice/attempt correlation, duplicate/late events, access loss and missed-notification recovery. Do not invent a subscription endpoint."
+    },
+    {
+      "topic": "Buyer payment and cancellation",
+      "supplied_reference": "EBNC-75636; sending payments V1 and payment cancellations V2",
+      "expectation": "Generate and send payment reporting; payment-report cancellation is marked V2 in the sending row.",
+      "story_candidates": [
+        "STORY-SEI-LIF-011",
+        "STORY-SEI-LIF-012"
+      ],
+      "assessment": "The UBL-generation row does not separate versions. A generated event document is distinct from a confirmed public report.",
+      "next_check": "Map PAYMENT and CANCELPAYMENT independently to the approved buyer action and source fields. Preserve payment facts and exact original targets. Confirm V1/V2 allocation without relabelling Domain Services phases."
+    },
+    {
+      "topic": "Optional seller settlement and unpaid reporting",
+      "supplied_reference": "EBNC-75676; sending settlements V1/cancellations V2; Sending unpaids",
+      "expectation": "Seller settlement/cancellation is described as optional. Unpaid reporting has no supplied release or detailed contract.",
+      "story_candidates": [
+        "STORY-SEI-LIF-009"
+      ],
+      "assessment": "Outgoing optional seller reporting remains a deferred platform candidate, STORY-SEI-LIF-007. Incoming seller evidence is a separate read/mapping concern.",
+      "next_check": "Qualify SETTLEMENT/CANCELSETTLEMENT and DEFAULT/CANCELDEFAULT separately from buyer PAYMENT. Confirm which actions Active will enable and when. Do not add them to core committed scope from this plan alone."
+    },
+    {
+      "topic": "Issuer invoice cancellation",
+      "supplied_reference": "Sending cancellations V2",
+      "expectation": "Invoice cancellation is listed for V2.",
+      "story_candidates": [
+        "STORY-SEI-SND-015",
+        "STORY-SEI-LIF-009"
+      ],
+      "assessment": "Separate from payment-report cancellation and credit-note creation. Current cancellation support is conditional.",
+      "next_check": "Retain exact earlier invoice/action identity, eligibility and confirmed result. Confirm product version separately from available public transport and Global API binding."
+    },
+    {
+      "topic": "Incoming UBL and copy import",
+      "supplied_reference": "EBNC-75573; ingestion/AP Automation question; other considerations",
+      "expectation": "Received invoices must be importable as original UBL or copy; UBL 2.5 import and AP Automation are to be assessed.",
+      "story_candidates": [
+        "STORY-SEI-RCV-013",
+        "STORY-SEI-RCV-014",
+        "STORY-SEI-RCV-015"
+      ],
+      "assessment": "Active intent conflicts with SPEC-SEI-026 copy-only-engineering-behaviour, which holds automatic ERP intake until the original passes checks. That rule is a selected product policy, not a universal legal assertion.",
+      "next_check": "Record an Active-specific intake policy and reconcile the owning product/spec rule before implementation. Define copy-first/later-original handling and action eligibility. This input does not silently approve a shared-policy overwrite or bookkeeping/VAT sufficiency."
+    },
+    {
+      "topic": "Duplicate arrivals from different platforms",
+      "supplied_reference": "Other considerations: same invoice twice",
+      "expectation": "Avoid creating two ERP invoices when the same invoice arrives from different platforms.",
+      "story_candidates": [
+        "STORY-SEI-RCV-013",
+        "STORY-SEI-RCV-015"
+      ],
+      "assessment": "Aligned with the shared identity/role/conflict controls. Private-source combinations still depend on the enabled route.",
+      "next_check": "Prove one business-invoice identity while retaining all source observations and file roles; test concurrent arrival, changed content and lost ERP receipt."
+    },
+    {
+      "topic": "File archiving and protection",
+      "supplied_reference": "EBNC-75778; inbound/outbound archiving considerations",
+      "expectation": "Store generated files and files received from Domain Services, protected from modification/deletion. Outbound wording exempts a transformed public copy because it is assumed available from SPFE.",
+      "story_candidates": [
+        "STORY-SEI-RCV-016",
+        "STORY-SEI-OFF-010"
+      ],
+      "assessment": "The all-files statement and outbound-copy exception need an explicit file-role inventory. Permanent external availability and unconditional no-deletion are not established. The ticket says SBD was checked, while the notes still ask for the check.",
+      "next_check": "Agree custodian and file set for original/generated/provider-transformed/public-copy files; qualify integrity, access, retrieval, holds and authorised retention/disposal. Record SBD implementation evidence. Do not set a perpetual retention rule or omit a file solely from an assumed external availability."
+    },
+    {
+      "topic": "Tax categories, new fields and legal activation",
+      "supplied_reference": "EBNC-75943 displayed with EBNC-76086 URL; EBNC-76489; new-fields rows",
+      "expectation": "Update tax/exemption data, analyse new company/third-party fields and control legal activation timing.",
+      "story_candidates": [
+        "STORY-SEI-SND-012",
+        "STORY-SEI-LIF-010",
+        "STORY-SEI-LIF-011"
+      ],
+      "assessment": "These are local product/data and rule-pack dependencies. The plan does not supply complete field mappings or the legal activation date.",
+      "next_check": "Map to the canonical Spain invoice/lifecycle requirements and qualified rules. Resolve ticket identity and required fields. Do not invent a legal date or API field from the planning labels."
+    }
+  ],
+  "source_anomalies": [
+    "EBNC-75941 links to EBNC-75945; EBNC-75943 links to EBNC-76086; EBNC-75940 links to EBNC-75945. Preserve displayed and linked identities until corrected; do not assume the destination issue is the intended story.",
+    "EBNC-76281 appears for both company setup and certificate selection. This may be intentional reuse; it is not proven to be two separate stories.",
+    "Several February/March dates are written as 2026 among late-2026/2027 activities. Do not silently change their year. The supplied 29/02/2026 is not a valid calendar date.",
+    "Sage-certificate work appears in the upper table and under V2. Payment/settlement document-generation rows do not separate versions as the sending rows do.",
+    "The archiving row reports SBD was checked, while the accompanying considerations still ask for the check. The underlying decision, file coverage and implementation evidence are not supplied."
+  ],
+  "application_rule": "Keep shared Domain Services behaviour separate from product-specific inputs. Retain Sage 50/200 ERP references, add separately labelled Active references, and reconcile conflicts at the owning rule. The previous 134 Phase 1 / 112 referenced-row counts measure only the Sage 50/200 workbook mapping; they do not establish Active coverage.",
+  "local_story_followup": {
+    "recorded_on": "2026-12-03",
+    "core": "STORY-SEI-SND-013",
+    "batch_candidate": "STORY-SEI-SND-017",
+    "notification": "Existing capability/contract assessment remains a dependency under NOTE-SEI-002 Q20.2. No new notification story is assumed."
+  }
+}

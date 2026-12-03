@@ -4,6 +4,10 @@
 
 This is the master review entry point for **19 business-outcome stories** across the five Phase 1 journeys. Start with [the current outcome index](outcomes/README.md). The 44 original component drafts remain coverage inputs, not separate delivery stories.
 
+**Product inputs — clarified 3 December 2026.** The ERP workbook and its case IDs are Sage 50/200 input. The separately supplied Sage Active plan adds its own integration and release needs; see [the product-input comparison](product-input-comparison.html) and [source record](product-inputs.json). Keep both product inputs when refining shared Domain Services stories. Earlier workbook coverage counts do not establish Sage Active coverage. Product V1/V2 and Domain Services Phases 1–3 are separate planning dimensions.
+
+**Sending refinement — 3 December 2026.** Use [the Sending story set](sending-story-set.html) and [the delivery story template](../../schema/STORY_TEMPLATE.md). The core Sending outcome has ten scenarios, including confirmed results and recovery. [STORY-SEI-SND-017 — Sage Active batch sending](candidates/STORY-SEI-SND-017-send-a-sage-active-invoice-batch.md) is a separate six-scenario local candidate with no Jira key or release allocation. The existing Jira consolidation remains 19 retained outcomes. Other journeys have not been rewritten to the new template.
+
 **Capability -> spec reference -> ERP cases -> applicable phase -> target version -> Jira ticket -> review status and open gates.**
 
 | Journey | Outcome | Current stories and coverage |
@@ -18,7 +22,7 @@ This is the master review entry point for **19 business-outcome stories** across
 
 Each outcome is a draft for delivery review, not approved implementation scope or proof of production readiness. Technical steps, normal failures and recovery are acceptance scenarios or engineering subtasks within the owning outcome. Cancellation, the PDF companion and derived-state rules retain their qualification gates. Optional seller reporting remains a separate gated local candidate, not committed core Lifecycle scope.
 
-The outcome drafts retain all acceptance scenarios, ERP references and open gates from the original 44 components, with optional seller reporting explicitly deferred. Shared environment and report-recovery checks remain in dependent outcomes. [The API evidence baseline](api-contract-baseline.json) pins the three contracts at commit c2dfbd0, 30 November 2026. A feature-branch schema is not deployment evidence and does not close business, public-platform or country-rule decisions absent from that contract.
+The outcome drafts retain acceptance coverage, ERP references and open gates from the original 44 components, with optional seller reporting explicitly deferred. Shared environment and report-recovery checks remain in dependent outcomes. [The API evidence baseline](api-contract-baseline.json) pins the three contracts at commit c2dfbd0, 30 November 2026. A feature-branch schema is not deployment evidence and does not close business, public-platform or country-rule decisions absent from that contract.
 
 The earlier seven-target descriptions and individual-story receipts are historical. The current [outcome mapping](outcomes/README.md) is authoritative for delivery review. Source IDs remain internal traceability. All 19 Jira summaries now match their outcome titles using Journey - Action and outcome, with no draft or source-ID prefixes. The explicit Correct action remains EIM-7007: prepare a separately numbered rectifying invoice and use normal sending without overwriting the original. The API does not define a separate correctInvoice operation.
 

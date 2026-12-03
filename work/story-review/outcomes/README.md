@@ -4,9 +4,13 @@
 
 **Current delivery review: 19 outcome stories under EIM-6909.** Review these stories instead of implementing the 44 historical component drafts separately.
 
+**Product input scope:** the existing ERP case references come from the Sage 50/200 workbook. The [Sage Active input comparison](../product-input-comparison.html) records the separate plan supplied on 3 December 2026, including batch sending, Notification Service integration, UBL 2.5 generation/import and archiving expectations. These are shared-platform story candidates, not a verified Sage Active backlog. Keep product references separate and reconcile conflicting rules in their owning spec.
+
+**Revised Sending drafts:** [read the core and batch stories together](../sending-story-set.html). STORY-SEI-SND-013 now has ten scenarios and retains the complete submission/result/recovery outcome. [STORY-SEI-SND-017 — Sage Active batch sending](../candidates/STORY-SEI-SND-017-send-a-sage-active-invoice-batch.md) has six scenarios and remains an additional local candidate. [The template](../../../schema/STORY_TEMPLATE.md) separates context, technical acceptance, dependencies and product coverage. The new candidate does not change the 19-issue Jira mapping.
+
 All retained issues were verified as New. All 19 Jira summaries now match the outcome titles after the separately approved Summary-only alignment. This is draft-for-review scope, not implementation approval. Descriptions, statuses, releases, Components, owners and other checked fields were unchanged by the naming update.
 
-Scenario numbers, component coverage references and open gates are retained. Scenario wording is revised locally for this review; it is not an approved change to Jira or proof of complete business or implementation coverage. The original component drafts remain unchanged for comparison. Shared environment-isolation and report-recovery checks remain in the relevant outcomes.
+Permanent IDs, component acceptance coverage and open gates are retained. The revised core Sending story consolidates 26 earlier review items into ten scenarios and three explicit dependencies; its source ownership ledger is in the local review configuration. Other scenario numbering is unchanged. These are local drafts, not an approved Jira change or proof of implementation. Original component drafts remain unchanged for comparison.
 
 The earlier Context-only update was published before this local review. The current drafts go further: Onboarding states the NIF, authority and valid-certificate prerequisites, and scenarios now distinguish documented API behaviour from business controls and missing contracts. These new revisions have not been pushed to Jira.
 
@@ -15,6 +19,8 @@ The earlier Context-only update was published before this local review. The curr
 - **API contract:** Check the named caller, operation, required input and observable response against the pinned API. This is contract evidence, not proof of deployment.
 - **Business control:** Check the rule and safe next action. Do not read it as an existing endpoint or a new HTTP response.
 - **Contract gap:** The request, response, event mapping or supporting capability still needs agreement. The story is not ready for API implementation on that point.
+
+The new template records contract design questions under **Dependencies and open decisions**. Older drafts still use Contract gap scenario labels until they are refined. A count above ten prompts a review of the outcome boundary, repetition and test-data variations; it does not automatically require another story.
 
 Start with [Onboarding - Establish public-platform setup](STORY-SEI-ONB-009-establish-public-platform-setup.md), then review the other stories in journey order below. Use the local story links; Jira still contains the last approved wording. Titles, permanent IDs, story counts, statuses and Confluence publication settings are unchanged.
 

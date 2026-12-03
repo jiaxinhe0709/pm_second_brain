@@ -10,8 +10,12 @@ test('all 19 local drafts are unapproved and every numbered scenario has an expl
   for (const outcome of outcomes) {
     assert.ok(outcome.body.includes('Not approved for Jira publication'));
     const original = renderOutcome(manifest.groups.find(group => group.id === outcome.id), byId);
-    assert.equal(outcome.scenario_count, original.scenario_count + (outcome.local_review.additional_scenarios?.length || 0));
-    assert.deepEqual(outcome.coverage, original.coverage);
+    assert.equal(outcome.baseline_scenario_count, original.scenario_count + (outcome.local_review.additional_scenarios?.length || 0));
+    if (outcome.local_review.scenario_plan) {
+      assert.equal(outcome.scenario_count, outcome.local_review.scenario_plan.length);
+      assert.equal(Object.keys(outcome.review_coverage).length, outcome.baseline_scenario_count);
+      for (const [id, numbers] of Object.entries(original.coverage)) assert.deepEqual(outcome.coverage[id], numbers.map(number => outcome.review_coverage[number].scenario));
+    } else assert.deepEqual(outcome.coverage, original.coverage);
     const headings = [...outcome.body.matchAll(/^### Scenario (\d+) - \[(API contract|Business control|Contract gap)\]/gm)];
     assert.equal(headings.length, outcome.scenario_count);
     for (const [index, heading] of headings.entries()) assert.equal(Number(heading[1]), index + 1);
@@ -23,8 +27,10 @@ test('local acceptance additions preserve source numbering and reject invalid sc
   const { outcomes, manifest, byId } = await loadOutcomes();
   const example = outcomes.find(item => item.id === 'STORY-SEI-SND-013');
   const original = manifest.groups.find(item => item.id === example.id);
-  assert.deepEqual(example.coverage, renderOutcome(original, byId).coverage);
-  assert.equal(example.scenario_count, 24);
+  const baseline = renderOutcome(original, byId);
+  for (const [id, numbers] of Object.entries(baseline.coverage)) assert.deepEqual(example.coverage[id], numbers.map(number => example.review_coverage[number].scenario));
+  assert.equal(example.scenario_count, 10);
+  assert.equal(example.baseline_scenario_count, 26);
   assert.equal(example.local_review.api_scenarios.includes(1), false, 'Retaining upload references is a business check, not another API response');
   const group = { ...original, context: example.context, local_review: structuredClone(example.local_review) };
   group.local_review.additional_scenarios[0].category = 'Implemented';
@@ -38,6 +44,32 @@ test('local acceptance additions preserve source numbering and reject invalid sc
   group.local_review = structuredClone(example.local_review);
   group.local_review.additional_scenarios[0].name = 'Invalid\n## Context';
   assert.throws(() => renderOutcome(group, byId), /invalid additional scenario title/);
+});
+
+test('a rewritten story cannot omit earlier acceptance or give it two owners', async () => {
+  const { outcomes, manifest, byId } = await loadOutcomes();
+  const example = outcomes.find(item => item.id === 'STORY-SEI-SND-013');
+  const original = manifest.groups.find(item => item.id === example.id);
+  const group = { ...original, context: example.context, local_review: structuredClone(example.local_review) };
+  group.local_review.scenario_plan[0].covers.pop();
+  assert.throws(() => renderOutcome(group, byId), /coverage is incomplete/);
+  group.local_review = structuredClone(example.local_review);
+  group.local_review.scenario_plan[1].covers.push(1);
+  assert.throws(() => renderOutcome(group, byId), /more than one owner/);
+});
+
+test('the separate batch candidate has no Jira key or component ownership', async () => {
+  const { candidates, outcomes } = await loadOutcomes();
+  assert.equal(candidates.length, 1);
+  const batch = candidates[0];
+  assert.equal(batch.id, 'STORY-SEI-SND-017');
+  assert.equal(batch.key, null);
+  assert.deepEqual(batch.sources, []);
+  assert.equal(batch.scenario_count, 6);
+  assert.equal(outcomes.some(item => item.id === batch.id), false);
+  for (const heading of ['Context','Acceptance Criteria','Dependencies and open decisions','References and product coverage']) assert.ok(batch.body.includes(`## ${heading}`));
+  assert.match(batch.markdown, /created: 2026-12-03/);
+  assert.match(batch.markdown, /publish: false/);
 });
 
 test('the local review keeps readiness, legal file roles and missing-operation limits explicit', async () => {
