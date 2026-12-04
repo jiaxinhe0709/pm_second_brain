@@ -14,6 +14,7 @@ Git is the system of record for product documents. Confluence is the publishing 
 - `prds/` — one file per product requirements document
 - [`specs/`](specs/README.md) — feature reading routes, shared capabilities and archived baselines, linked to the
   [shared e-invoicing glossary](context/GLO-SEI-001-e-invoicing-terminology.md)
+  - [Exchange e-invoice parent card](specs/NOTE-SEI-006-exchange-e-invoice-review.md) — start here for the Sending, Receiving and Lifecycle question cards and the four-route review agenda
   - [Customer onboarding and connectivity](specs/onboarding-and-connectivity/README.md) — primary review set, SPEC-SEI-037–039; earlier onboarding and provider-connectivity folders are retained in the archive
   - [Invoice sending feature folder](specs/invoice-sending/README.md) — draft summary, logical specification, sequence/reuse assessment and API reference authorised for Confluence publication, with FR sending evidence
   - [Invoice receiving feature folder](specs/invoice-receiving/README.md) — unpublished retrieval walkthrough, logical specification, sequences and detailed API reuse analysis; public/private view required, SPFE download required, private user download TBD

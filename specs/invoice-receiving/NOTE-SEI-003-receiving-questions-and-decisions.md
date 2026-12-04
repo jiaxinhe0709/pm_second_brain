@@ -5,9 +5,12 @@ type: note
 status: draft
 owner: Jiaxin He
 created: 2026-11-20
-updated: 2026-11-23
+updated: 2026-12-04
 related:
+  - NOTE-SEI-001
   - NOTE-SEI-002
+  - NOTE-SEI-006
+  - NOTE-SEI-007
   - SPEC-SEI-008
   - SPEC-SEI-025
   - SPEC-SEI-026
@@ -21,7 +24,197 @@ confluence:
 
 # Receiving questions and decisions
 
-This log records the 20 November requirements to prevent duplicate ERP invoices and save source files before conversion. It also records the 23 November original/copy research and clarification. ERP means the customer's business software. [SPEC026](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#copy-only-engineering-behaviour) owns the required behaviour; [SPEC027](SPEC-SEI-027-invoice-retrieval-sequence-and-reuse-assessment.md#4-open-engineering-decisions) owns engineering qualification. Evidence, product decisions and open questions keep separate states below.
+Use the receiving cards below for the business discussion. The existing register retains the 20 November requirements and 23 November original/copy clarification, with their question IDs and decision states. ERP means the customer's business software. SPFE is Spain's public e-invoicing platform. [SPEC026](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#copy-only-engineering-behaviour) owns the required behaviour; [SPEC027](SPEC-SEI-027-invoice-retrieval-sequence-and-reuse-assessment.md#4-open-engineering-decisions) owns engineering qualification. Recording a question or answer does not approve a design or prove implementation readiness.
+
+<a id="exchange-discussion-groups"></a>
+
+## Exchange e-invoice parent card
+
+Open [NOTE-SEI-006 — Exchange e-invoice end-to-end review](../NOTE-SEI-006-exchange-e-invoice-review.md) for the shared objective, four routes, agenda and links to all three child cards. This receiving card owns R01–R09 and the question register below.
+
+<a id="receiving-deep-dive-agenda"></a>
+
+## Receiving deep dive — scenarios, gaps and questions
+
+**Objective:** Agree how an authorised business obtains incoming invoices, accesses their files and receives each eligible invoice once in its ERP. Viewing, downloading, ERP receipt and buyer acceptance are separate outcomes. Use the [SPEC025 workflow](SPEC-SEI-025-invoice-retrieval-solution-summary.md#4-end-to-end-workflow) alongside the cards.
+
+**Suggested order:** Start with R01, then prioritise R02–R04 from the [2 December receiving follow-up](../onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#meeting-card-s04). Continue with R05–R09. Examples are fictional. Card labels organise the discussion; existing Q IDs remain the detailed register references.
+
+<a id="receiving-card-r01"></a>
+
+### R01 — Receive invoices while nobody is signed in
+
+**Business situation**
+
+Alba Retail has completed receiving setup. Supplier invoices arrive overnight. After an outage, Alba needs the invoices missed during the interruption.
+
+**Still to agree**
+
+- When does first collection start, and how much earlier history must it include?
+- What collection frequency and customer refresh controls are needed? How does the customer see the last successful collection and any gap?
+- After an outage, what confirms that the missing period has been recovered?
+
+**Already defined**
+
+Automatic public collection and recovery of missed items are required in [SPEC026 scenarios](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#2-scenarios-and-observable-outcomes). A failed collection is not an empty successful result. Each private provider's transfer method still needs confirmation. The effective time for adding receiving remains an [onboarding S05 question](../onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#meeting-card-s05).
+
+**ERP references:** SUPPLIER INVOICE RECEIPT SIR.1.1–1.4 / SIR.2.1–2.5 in the [saved use-case review](../../outputs/erp-domain-services-b814540b/erp-use-cases-concise-domain-service-mapping.csv). These cases do not settle collection frequency or history coverage.
+
+<a id="receiving-card-r02"></a>
+
+### R02 — The same invoice arrives through several platforms
+
+**Business situation**
+
+Delta Manufacturing receives INV-DEMO-002 through Provider A and SPFE. The original may arrive first, the copy may arrive first, or the same source may send an item again.
+
+**Still to agree**
+
+- Which receiving-platform combinations are permitted? Onboarding S04 owns that setup decision.
+- What evidence proves that two arrivals represent the same invoice? What happens when the content differs?
+- Can we demonstrate original-first, copy-first, repeated-original and simultaneous-arrival cases without creating a second ERP invoice?
+
+**Already defined**
+
+[Q14.1](#q14-1) owns duplicate and conflict questions. [Q14.2](#q14-2) owns file-role evidence. Keep each arrival's source and role. A corrective invoice must not be discarded merely because it refers to an earlier invoice. The [2 December outcome](../onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#meeting-card-s04) confirms the one-business-invoice goal; matching and permitted source combinations remain open.
+
+<a id="receiving-card-r03"></a>
+
+### R03 — Only the public copy is available
+
+**Business situation**
+
+Cobre Supplies can access a faithful copy in SPFE. Sage does not yet hold the original from its private receiving provider. The original arrives later.
+
+**Still to agree**
+
+- Did the 2 December proposal to use the original when available and the copy otherwise mean customer file access or automatic ERP intake?
+- Confirm whether the selected copy-access policy remains the intended product rule. If a change is requested, what evidence and PRD decision are needed?
+- What tells the customer that the original is still pending? When it arrives, how do we retain the same invoice and its history?
+
+**Already defined**
+
+[Q14.3](#q14-3) records permitted authorised copy view/download and automatic ERP intake pending the original and required checks. The [2 December clarification](../onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#meeting-outcomes-2026-12-02) did not replace that policy. Buyer-action eligibility belongs to [Q14.4](#q14-4) and the lifecycle discussion.
+
+<a id="receiving-card-r04"></a>
+
+### R04 — The original cannot be retrieved
+
+**Business situation**
+
+Encina Services sees an invoice reference or copy, but its private-provider access has expired. In another case, access works but the provider cannot return the original.
+
+**Still to agree**
+
+- Which checks distinguish an access problem, provider outage, missing file and uncertain delivery?
+- Which authorised alternative sources can be used? Who investigates, and when does the customer need to act?
+- After access is restored, how does collection resume without missing or repeating invoices?
+
+**Already defined**
+
+[Q14.5](#q14-5) owns original recovery. Missing access does not prove that the invoice was never delivered. Check recipient setup and the receiving provider before asking the sender to investigate unresolved delivery. Use [onboarding S05](../onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#meeting-card-s05) for the unresolved automatic-retrieval certificate and expiry rules.
+
+<a id="receiving-card-r05"></a>
+
+### R05 — The received file cannot yet be processed
+
+**Business situation**
+
+Faro Wholesale receives an unsupported format or a file that fails checks. In a separate case, saving the original fails before conversion can start.
+
+**Still to agree**
+
+- Which received formats and profiles are supported for the selected release and provider?
+- What does the customer see when a file is invalid, unsupported or still being checked? Who corrects the issue?
+- What work must wait if saving the original fails? Which safe file access remains available after a later processing failure?
+
+**Already defined / solution qualification**
+
+[Q16.1](#q16-1) owns preservation before conversion. [SPEC026 RCV-05/06](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#32-receiving-handoff) currently limits conversion to Phase 3 non-UBL-2.5 input; other formats in Phases 1–2 remain pending for format resolution. Assess existing DTS, Sage's Document Transformation Service, first for that conversion scope. Its actual build, accepted formats, Spain mappings and operations still need evidence. This is a reuse candidate, not proof of working support. Keep Spain rules separate from shared processing.
+
+<a id="receiving-card-r06"></a>
+
+### R06 — The ERP does not confirm receipt
+
+**Business situation**
+
+Horizonte Design's invoice passes receiving checks. Its ERP is unavailable, or it creates the invoice but the confirmation is lost.
+
+**Still to agree**
+
+- What does the ERP receive, and what exactly confirms successful handoff?
+- How does each ERP recover a missed notification or uncertain response without creating another invoice?
+- If an ERP import or posting step fails after handoff, what result and next action does the customer see?
+
+**Already defined**
+
+Use [Q14.1](#q14-1) for duplicate prevention and [SPEC026 receiving handoff](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#32-receiving-handoff) for confirmation and recovery. The [Sage Active/X3 question in NOTE-SEI-002 Q20.2](../invoice-sending/NOTE-SEI-002-sending-questions-and-decisions.md#q20-2) still needs receiving applicability confirmed. Source retrieval success does not establish ERP receipt or posting.
+
+**ERP references:** SUPPLIER INVOICE LIFECYCLE SIL.6–8 / SIL.19–21 contain import and local accounting cases. Confirm the handoff boundary with each ERP; these rows do not prove an implemented delivery contract.
+
+<a id="receiving-card-r07"></a>
+
+### R07 — An accountant or another product receives for the same business
+
+**Business situation**
+
+An accountant manages Alba and Cobre. Alba also uses different products for sending and receiving, with separate datasets for the same business.
+
+**Still to agree**
+
+- Which product or dataset is permitted to receive each invoice? Is delivery to several authorised products required?
+- How do we keep client permissions, invoices and recovery work separate?
+- If a receiving connection or target ERP changes, where do late invoices go, and who retains historical access?
+
+**Already defined**
+
+[Onboarding S09](../onboarding-and-connectivity/NOTE-SEI-001-onboarding-questions-and-decisions.md#meeting-card-s09) owns permitted dataset arrangements. Receiving must use the qualified mapping and hold an unclear target, as defined in [SPEC026 setup context](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#retrieval-setup-context). Preventing repeated delivery to one ERP does not decide whether several products may receive authorised deliveries.
+
+<a id="receiving-card-r08"></a>
+
+### R08 — View an invoice and download a saved file
+
+**Business situation**
+
+Lucía opens the received-invoice list, selects an invoice and chooses a file to download. The provider is temporarily offline, or a previously returned download link has expired.
+
+**Still to agree**
+
+- Which filters, details, file choices and collection-freshness information does each ERP need?
+- Can each enabled provider support authorised access to saved files? What happens when a link expires or a saved file is unavailable?
+- How does the customer distinguish a copy, original and generated readable file?
+
+**Already defined**
+
+[SPEC026 View invoice list → Select and open invoice → Download file](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#customer-list-open-and-download) owns this journey for sent and received invoices. Download is optional. Saved-content access does not require successful ERP delivery. Opening or downloading an invoice does not accept it.
+
+**ERP references:** SUPPLIER INVOICE RECEIPT SIR.1.5 / SIR.2.6 and SUPPLIER INVOICE LIFECYCLE SIL.1 / SIL.13–14 are related display/download cases; they do not cover every saved-file access condition.
+
+<a id="receiving-card-r09"></a>
+
+### R09 — An invoice already has a business status when it arrives
+
+**Business situation**
+
+Delta receives an invoice or copy after a payment or rejection has already been reported. Its original file may still be missing. Two platforms may show different status evidence.
+
+**Still to agree**
+
+- How are the file and status evidence matched to the same invoice, with their source and time?
+- What does the customer see while the sources disagree or status information is incomplete?
+- Which lifecycle checks resolve the discrepancy without changing a paid invoice to unpaid merely because original retrieval is pending?
+
+**Already defined**
+
+[Q14.6](#q14-6) owns the receiving/lifecycle evidence question. [SPEC029 status comparison](../invoice-lifecycle/SPEC-SEI-029-invoice-lifecycle-logical-feature-specification.md#general-status-comparison) owns business-state meanings. ERP-sheet age-based status wording needs qualification against that source; do not adopt it as a new automatic transition during receiving.
+
+**Record for each card:** Decision or remaining evidence; accountable owner; target date; affected Q/spec reference. Owners and dates are not assigned by this draft.
+
+<a id="lifecycle-discussion-outline"></a>
+
+## Lifecycle discussion
+
+The separate [Lifecycle child card — NOTE-SEI-007](../invoice-lifecycle/NOTE-SEI-007-lifecycle-questions-and-decisions.md#lifecycle-deep-dive-agenda) now owns the five discussion cases. Use it for business decisions, payment facts and reporting; keep the receiving dependencies in [Q14.4](#q14-4) and [Q14.6](#q14-6).
 
 ## Questions and decisions
 

@@ -1,5 +1,7 @@
 # Invoice receiving
 
+[Exchange e-invoice parent card — NOTE-SEI-006](../NOTE-SEI-006-exchange-e-invoice-review.md) · [Receiving child card — NOTE-SEI-003](NOTE-SEI-003-receiving-questions-and-decisions.md#receiving-deep-dive-agenda).
+
 [Receiving and retrieval error handling — SPEC051](../error-handling/SPEC-SEI-051-invoice-receiving-and-retrieval-error-handling.md) covers stage-specific investigation and recovery. [All stage error-handling documents](../error-handling/README.md).
 
 The customer can consult **sent and received** e-invoices through **Customer ↔ ERP ↔ Domain Service – E-Invoice Service**, using the existing E-Invoice API. [SPEC026 §2](SPEC-SEI-026-invoice-retrieval-logical-feature-specification.md#customer-list-open-and-download) owns that read journey. Automatic collection and processing in this folder apply to received invoices; sending keeps its own workflow.

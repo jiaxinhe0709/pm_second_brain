@@ -5,6 +5,10 @@ specification, and sequence/reuse assessment. Their combined predecessors are
 retained in the archive. Follow the folder links to their detailed rules,
 inventories, decisions and acceptance mappings when needed.
 
+## Exchange e-invoice review
+
+Start with [the parent card — NOTE-SEI-006](NOTE-SEI-006-exchange-e-invoice-review.md). It links the Sending, Receiving and Lifecycle child cards, the four exchange routes and the end-to-end walkthrough agenda.
+
 ## ERP use case questions
 
 [NOTE-SEI-005 — ERP use case questions and answers](NOTE-SEI-005-erp-use-case-questions-and-answers.md#question-matrix) records the six stakeholder questions, related use cases, Jiaxin's clarifications, supporting documents and open decisions. It includes the unconfirmed retrieval settings and Peppol model, and the required receiving/viewing period after disconnection whose duration remains open.

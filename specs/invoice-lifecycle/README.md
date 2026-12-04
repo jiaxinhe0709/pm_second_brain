@@ -1,5 +1,7 @@
 # Invoice lifecycle
 
+[Exchange e-invoice parent card — NOTE-SEI-006](../NOTE-SEI-006-exchange-e-invoice-review.md) · [Lifecycle child card — NOTE-SEI-007](NOTE-SEI-007-lifecycle-questions-and-decisions.md#lifecycle-deep-dive-agenda).
+
 [Lifecycle and reporting error handling — SPEC052](../error-handling/SPEC-SEI-052-invoice-lifecycle-and-reporting-error-handling.md) covers stage-specific investigation and recovery. [All stage error-handling documents](../error-handling/README.md).
 
 Choose the view for your audience. Business stakeholders start with SPEC028; engineers start with SPEC029 and follow its contract/reuse links. The views share the same requirement IDs and source evidence. Detailed behaviour stays in its owning file so that the business summary and engineering documents cannot become separate specifications.

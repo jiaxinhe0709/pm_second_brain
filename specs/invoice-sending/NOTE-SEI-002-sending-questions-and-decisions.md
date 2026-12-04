@@ -5,8 +5,9 @@ type: note
 status: draft
 owner: Jiaxin He
 created: 2026-11-20
-updated: 2026-12-01
+updated: 2026-12-04
 related:
+  - NOTE-SEI-006
   - NOTE-SEI-001
   - NOTE-SEI-003
   - NOTE-SEI-004
@@ -25,6 +26,8 @@ confluence:
 
 # Sending questions and decisions
 
+**Parent:** [Exchange e-invoice — NOTE-SEI-006](../NOTE-SEI-006-exchange-e-invoice-review.md). Use the parent for the four exchange routes and the shared agenda, and this card for sending questions and decisions.
+
 This note combines the sending inputs from 20 November 2026 with a 1 December review of the saved ERP Excel workbooks and current specifications. Use the discussion cases below for the deep dive. The register keeps its existing IDs; an older Open entry does not mean that every part still needs discussion.
 
 ERP means the customer's business software. SPFE is Spain's public e-invoicing platform. B2B means business to business. Selecting several invoices in the ERP, sending a request to Sage, and sending an invoice package to SPFE are separate steps. Ten invoices is an example. Mandatory grouping, a new bulk API and equivalence with France e-reporting are not agreed.
@@ -38,6 +41,8 @@ The table is the source for these questions. [SPEC024 SND-G01–09](SPEC-SEI-024
 **Agreed scope:** The product generates the completed UBL and supplies it to the sending capability. Our capability carries that file through the selected sender platform to the recipient platform and returns the evidenced result. UBL generation, templates and invoice creation remain with the product. This is Jiaxin's clarification on 1 December 2026, [S8](#s8).
 
 **Meeting order:** Discuss S01–S06 first. Cover S07–S08 for the selected release. S09 applies only if cancellation is included. Confirm the required ERP products and providers under [Q01 — release scope](../../work/spain-solution-review-questions.html#q01).
+
+**Session update, 3–4 December:** Use the [reviewed Samu question list](#samu-sending-questions) below alongside these cases. Jiaxin deferred X3's response-flow question on 3 December and confirmed leaving X3 and Sage Active out of this session on 4 December. Their product requirements remain open; the participating products' results must not be assumed to cover them. [S9](#s9), [S10](#s10).
 
 **Already recorded:** The product selects a ready, permitted sender connection; sender platform and recipient destination are separate. Local Product generates any required transitional PDF. File acceptance checks, signing, delivery and copy-result support still need their selected-provider contracts. Product generation does not establish those capabilities. [S7](#s7), [S8](#s8).
 
@@ -62,6 +67,27 @@ The saved Excel review covers all 90 CII rows. For this sending-channel discussi
 Keep these source corrections with the ERP owner: customer MCS.4.1/5.1 retains the old sender after a platform change; company MCS.4.1/4.2 describes credential changes but reports certificate outcomes. CII.2.1's Phase 1 private route conflicts with comparable Phase 2 cases. Excel Phase 3 templates are not automatically the repository's Phase 3 Sage-platform scope. [NOTE004 — source-table findings](../error-handling/NOTE-SEI-004-erp-error-handling-coverage-review.md#4-other-journey-and-source-table-findings).
 
 **Specification alignment:** PRD246 and SPEC022–024 retain earlier, broader preparation proposals. For this discussion, apply the product-generated UBL boundary in [S8](#s8); those preparation passages do not establish a generator or DTS dependency inside the sending channel. Broader specification and diagram alignment remains follow-up work.
+
+<a id="samu-sending-questions"></a>
+
+## Samu's sending questions — reviewed session list
+
+These prompts summarise Jiaxin's 3 December review of Samu's sending draft. They are not verbatim quotations. The original review labels Q1–Q9 are separate from the existing S01–S09 scenario labels and Q30/Q20 register IDs. [S9](#s9).
+
+| Review reference | Question or remaining check | Current position and owning detail |
+|---|---|---|
+| <a id="samu-q01"></a>Q1 — UBL ownership and checks | Can the sending channel rely on ERP validation, or must it perform additional checks before accepting and sending the supplied UBL? | ERP generation/validation ownership answered in Jiaxin's review; channel checks remain open. [Q30.10](#q30-10), [Q30.11](#q30-11). |
+| <a id="samu-q02"></a>Q2 — X3 response flow | What response and follow-up flow does X3 require? | Deferred from this session. Keep the open requirement under [Q20.2](#q20-2); do not infer coverage from Sage 50/200. |
+| <a id="samu-q03"></a>Q3a — Technical failure or rejection | At which step did failure occur? How does the ERP know whether submission took place, and when is repeating the request with the same invoice number safe? | Open. Separate failed checks, transmission failure and platform rejection. [Q20.1](#q20-1), [S06](#sending-card-s06). |
+| <a id="samu-q03b"></a>Q3b — Incorrect fiscal content | When amounts, tax or party details are wrong on an issued invoice, what corrective document or action is required? Does the answer depend on submission or acceptance? | Open for the selected scenarios. Keep technical recovery separate from fiscal correction; use [S09](#sending-card-s09) and its linked specification assessment. |
+| <a id="samu-q04"></a>Q4 — Recipient lookup and public fallback | Which provider supports qualified recipient lookup? What evidence permits a public route when no applicable private entry point exists? What happens after a timeout or ambiguous result? | Jiaxin's review proposes public fallback only after qualified absence and public-route readiness; this is not an approved route rule. Retain [S03](#sending-card-s03) for destination correction and the unresolved routing decision. |
+| <a id="samu-q05"></a>Q5 — Single versus batch | Are repeated single-invoice requests sufficient, or is batch support required? What sending times, volumes, limits and per-invoice results are needed? | Open. End-of-day sending is an expectation to confirm, not an agreed schedule or reporting allowance. [Q30.4](#q30-4), [Q30.5](#q30-5), [Q30.8](#q30-8). |
+| <a id="samu-q06"></a>Q6 — Acceptance by silence | What evidence supports the proposed acceptance-by-silence timer, and what effect would it have on cancellation availability? | Cross-topic question; [NOTE-SEI-007 L06](../invoice-lifecycle/NOTE-SEI-007-lifecycle-questions-and-decisions.md#lifecycle-card-l06) owns the remaining meaning/timer checks. Do not infer an acceptance timer from a payment-reporting period. |
+| <a id="samu-q07"></a>Q7 — Lost-response recovery | If the initial response is lost, can the ERP repeat the request with the same `Idempotency-Key` and recover the existing invoice ID without creating a duplicate? | Proposal to qualify, not proven replay behaviour. [Q30.9](#q30-9), [S06](#sending-card-s06). |
+| <a id="samu-q08"></a>Q8 — Original text pending | Recover Samu's original Q8 before assigning a topic or answer. | Included at Jiaxin's request. The retrieved review mentions Q8 but does not state its wording. It is not the same identifier as scenario S08. |
+| <a id="samu-q09"></a>Q9 — Original text pending | Recover Samu's original Q9 before assigning a topic or answer. | Included at Jiaxin's request. The retrieved review mentions Q9 but does not state its wording. It is not the same identifier as scenario S09. |
+
+Record answers against the linked existing Q/spec entry. Where none exists, add the evidence and decision beside the review reference above. [The parent question index](../NOTE-SEI-006-exchange-e-invoice-review.md#question-lists) provides the combined session view.
 
 ## Questions and decisions
 
@@ -123,3 +149,9 @@ Use the decision states in [NOTE-SEI-001](../onboarding-and-connectivity/NOTE-SE
 
 <a id="s8"></a>
 **S8 — Product-generated UBL and sending-channel scope:** Jiaxin He, direct clarification in this chat, 1 December 2026: the product generates the UBL and uses our sending capability to carry it from platform A to platform B. This is the agreed boundary for the current discussion. Generation, invoice creation and templates are product responsibilities. Exact channel acceptance checks, optional signing, supported routes, copy handling, response contracts and implementation coverage remain to qualify. Earlier PRD/spec preparation proposals must not be read as generator or transformation requirements for this scope. This entry records a product decision, not an external obligation or a claim of deployed support.
+
+<a id="s9"></a>
+**S9 — Samu draft and Jiaxin's review:** [Samu's draft announcement](https://teams.microsoft.com/l/message/19%3adceccc59-7e8c-4637-8a50-34cff0b27e2d_e4239928-ce99-4fb9-b36c-736bb1598971%40unq.gbl.spaces/1796215609781?context=%7B%22contextType%22:%22chat%22%7D), 2 December 2026; [Jiaxin's review](https://teams.microsoft.com/l/message/19%3adceccc59-7e8c-4637-8a50-34cff0b27e2d_e4239928-ce99-4fb9-b36c-736bb1598971%40unq.gbl.spaces/1796290812668?context=%7B%22contextType%22:%22chat%22%7D), 3 December 2026, Q1–Q7 and closing reference to Q8/Q9; read 4 December. Supports the discussion prompts, Q3 split, X3 deferral, product clarification and proposed routing/recovery questions. It is not the complete original draft or independent legal/API evidence. Q8/Q9 wording was not retrieved. Keep timing and action eligibility open against the owning specifications and external sources.
+
+<a id="s10"></a>
+**S10 — Session attendance boundary:** [Samu asks whether X3 and Sage Active are left out](https://teams.microsoft.com/l/message/19%3Adceccc59-7e8c-4637-8a50-34cff0b27e2d_e4239928-ce99-4fb9-b36c-736bb1598971%40unq.gbl.spaces/1796386523048?context=%7b%22contextType%22%3a%22chat%22%7d), 4 December 2026, 12:15 UTC; [Jiaxin confirms](https://teams.microsoft.com/l/message/19%3Adceccc59-7e8c-4637-8a50-34cff0b27e2d_e4239928-ce99-4fb9-b36c-736bb1598971%40unq.gbl.spaces/1796386531933?context=%7b%22contextType%22%3a%22chat%22%7d); read 4 December. This bounds the session only. It does not remove either product from delivery scope or prove common requirements across products.
